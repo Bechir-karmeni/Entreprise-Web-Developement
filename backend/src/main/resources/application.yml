@@ -31,6 +31,8 @@ app:
     jwt-expiration-ms: ${JWT_EXPIRATION:900000}
     refresh-token-secret: ${REFRESH_TOKEN_SECRET}
     refresh-token-expiration-ms: ${REFRESH_TOKEN_EXPIRATION:1209600000}
+    # Session cookies are only sent over HTTPS when true. Set COOKIE_SECURE=true in production.
+    cookie-secure: ${COOKIE_SECURE:false}
   google:
     # Client ID from Google Cloud Console (OAuth client, type Web). Empty = Google sign-in is off.
     client-id: ${GOOGLE_CLIENT_ID:}

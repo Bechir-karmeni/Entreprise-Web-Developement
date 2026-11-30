@@ -9,7 +9,6 @@ import type {
   UserSummary,
   VerifyEmailInput,
 } from "../types/auth";
-import { readSession, writeSession } from "./session";
 
 export type AuthStatus = "loading" | "authenticated" | "anonymous";
 
@@ -27,34 +26,41 @@ export interface AuthContextValue {
 
 export const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
+/** Older builds stored the tokens in localStorage under this key. Remove them so they no longer sit there. */
+const LEGACY_TOKEN_KEY = "dailyTracker.session";
+
+function removeLegacyTokens(): void {
+  try {
+    window.localStorage.removeItem(LEGACY_TOKEN_KEY);
+  } catch {
+    // Storage can be blocked. Nothing to remove then.
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserSummary | null>(null);
   const [status, setStatus] = useState<AuthStatus>("loading");
 
+  // The session cookies are set by the server; the response only says who is signed in.
   const applyResponse = useCallback((response: AuthResponse) => {
-    writeSession(response);
     setUser(response.user);
     setStatus("authenticated");
   }, []);
 
   const clearSession = useCallback(() => {
-    writeSession(null);
     setUser(null);
     setStatus("anonymous");
   }, []);
 
-  // On startup, restore the session. If the access token has expired, use the refresh token once.
+  // On startup, ask the server who is signed in (the browser sends the cookie). If the access cookie
+  // has expired, use the refresh cookie once.
   useEffect(() => {
     let cancelled = false;
+    removeLegacyTokens();
 
     async function restore() {
-      const session = readSession();
-      if (!session) {
-        setStatus("anonymous");
-        return;
-      }
       try {
-        const current = await authApi.me(session.accessToken);
+        const current = await authApi.me();
         if (!cancelled) {
           setUser(current);
           setStatus("authenticated");
@@ -62,13 +68,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       } catch (error) {
         if (!(error instanceof ApiError) || error.status !== 401) {
-          // Backend not reachable: keep the stored session and show the app.
+          // Backend not reachable: show the app as signed out.
           if (!cancelled) setStatus("anonymous");
           return;
         }
       }
       try {
-        const refreshed = await authApi.refresh(session.refreshToken);
+        const refreshed = await authApi.refresh();
         if (!cancelled) applyResponse(refreshed);
       } catch {
         if (!cancelled) clearSession();

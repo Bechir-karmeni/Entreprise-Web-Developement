@@ -5,11 +5,11 @@ export interface UserSummary {
   email: string;
 }
 
+/**
+ * Returned after a successful sign-in. The tokens are httpOnly cookies set by the server,
+ * so the page never sees them.
+ */
 export interface AuthResponse {
-  accessToken: string;
-  refreshToken: string;
-  tokenType: string;
-  expiresIn: number;
   user: UserSummary;
 }
 

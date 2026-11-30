@@ -13,20 +13,23 @@ export class ApiError extends Error {
 
 interface RequestOptions extends Omit<RequestInit, "body"> {
   body?: unknown;
-  token?: string;
 }
 
-/** Calls the backend under /api (proxied to http://localhost:8080 by Vite in development). */
+/**
+ * Calls the backend under /api (proxied to http://localhost:8080 by Vite in development).
+ * The session is an httpOnly cookie: "same-origin" makes the browser send it with every call,
+ * and JavaScript never reads or writes it.
+ */
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { body, token, headers, ...rest } = options;
+  const { body, headers, ...rest } = options;
 
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       ...rest,
+      credentials: "same-origin",
       headers: {
         "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...headers,
       },
       body: body === undefined ? undefined : JSON.stringify(body),

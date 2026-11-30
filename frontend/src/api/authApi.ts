@@ -33,8 +33,8 @@ export const authApi = {
   login: (input: LoginInput) =>
     request<AuthResponse>("/auth/login", { method: "POST", body: input }),
 
-  refresh: (refreshToken: string) =>
-    request<AuthResponse>("/auth/refresh", { method: "POST", body: { refreshToken } }),
+  /** Renews the session from the httpOnly refresh cookie. The browser sends the cookie itself. */
+  refresh: () => request<AuthResponse>("/auth/refresh", { method: "POST" }),
 
   logout: () => request<void>("/auth/logout", { method: "POST" }),
 
@@ -46,6 +46,6 @@ export const authApi = {
   resetPassword: (input: ResetPasswordInput) =>
     request<void>("/auth/password/reset", { method: "POST", body: input }),
 
-  me: (accessToken: string) =>
-    request<UserSummary>("/users/me", { token: accessToken }),
+  /** Returns the signed-in user, or 401 when there is no valid access cookie. */
+  me: () => request<UserSummary>("/users/me"),
 };

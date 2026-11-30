@@ -1,24 +1,19 @@
 import { authApi } from "./authApi";
 import { ApiError, request } from "./http";
-import { readSession, writeSession } from "../auth/session";
 
 /**
- * Calls a protected endpoint with the stored access token.
- * If the token has expired (401), it uses the refresh token once and retries the request.
+ * Calls a protected endpoint. The session is an httpOnly cookie, so no token is handled here.
+ * If the access cookie has expired (401), the refresh cookie is used once to renew it, then the request is retried.
+ * If the refresh fails too, the refresh error (401) is thrown to the caller.
  */
 export async function authedRequest<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
-  const session = readSession();
-  if (!session) {
-    throw new ApiError(401, "Please log in again.");
-  }
   try {
-    return await request<T>(path, { ...options, token: session.accessToken });
+    return await request<T>(path, options);
   } catch (error) {
     if (!(error instanceof ApiError) || error.status !== 401) {
       throw error;
     }
-    const refreshed = await authApi.refresh(session.refreshToken);
-    writeSession(refreshed);
-    return request<T>(path, { ...options, token: refreshed.accessToken });
   }
+  await authApi.refresh();
+  return request<T>(path, options);
 }

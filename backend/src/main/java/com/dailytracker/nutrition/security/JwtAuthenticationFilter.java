@@ -3,9 +3,9 @@ package com.dailytracker.nutrition.security;
 import com.dailytracker.nutrition.exception.InvalidTokenException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
@@ -16,13 +16,11 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Reads "Authorization: Bearer <access token>" and, if the token is valid,
+ * Reads the access token from the httpOnly "dt_access" cookie and, if the token is valid,
  * sets the authenticated principal to the user's UUID.
- * An invalid token leaves the request unauthenticated; the entry point then returns 401.
+ * An invalid or missing token leaves the request unauthenticated; the entry point then returns 401.
  */
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
-
-    private static final String BEARER_PREFIX = "Bearer ";
 
     private final JwtService jwtService;
 
@@ -33,9 +31,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        String header = request.getHeader(HttpHeaders.AUTHORIZATION);
-        if (header != null && header.startsWith(BEARER_PREFIX)) {
-            String token = header.substring(BEARER_PREFIX.length());
+        String token = readAccessCookie(request);
+        if (token != null) {
             try {
                 UUID userId = jwtService.extractAccessUserId(token);
                 UsernamePasswordAuthenticationToken authentication =
@@ -47,5 +44,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             }
         }
         chain.doFilter(request, response);
+    }
+
+    private static String readAccessCookie(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+        if (cookies == null) {
+            return null;
+        }
+        for (Cookie cookie : cookies) {
+            if (AuthCookies.ACCESS_NAME.equals(cookie.getName())
+                    && cookie.getValue() != null && !cookie.getValue().isBlank()) {
+                return cookie.getValue();
+            }
+        }
+        return null;
     }
 }
