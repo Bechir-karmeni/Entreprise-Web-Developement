@@ -5,6 +5,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { LunchSuggestionHost } from "./LunchSuggestionHost";
 import { Wordmark } from "./BrandMark";
 import { LogMealContext } from "./logMealContext";
+import { LayoutDebug } from "./LayoutDebug";
 import type { MealType } from "../types/food";
 import {
   AppleIcon,
@@ -198,6 +199,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
 
       {logOpen && <MealLogDialog initialMeal={logMeal} onClose={() => setLogOpen(false)} />}
       <LunchSuggestionHost />
+      {import.meta.env.DEV && location.search.includes("debug") && <LayoutDebug />}
     </div>
   );
 }
