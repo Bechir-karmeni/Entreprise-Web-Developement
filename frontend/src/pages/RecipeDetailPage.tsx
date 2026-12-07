@@ -108,7 +108,7 @@ export default function RecipeDetailPage() {
         <p
           role={notice.tone === "error" ? "alert" : "status"}
           className={`mt-4 rounded-lg p-3 text-sm ${
-            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"
+            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-ink-100 text-brand-800"
           }`}
         >
           {notice.text}
@@ -126,10 +126,10 @@ export default function RecipeDetailPage() {
       {recipe && (
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
           <div className="space-y-4 lg:col-span-2">
-            <section className="rounded-2xl bg-brand-900 p-6 text-white shadow-sm">
+            <section className="rounded-2xl bg-ink-900 p-6 text-white">
               <div className="flex flex-wrap gap-1.5">
                 {recipe.tags.map((tag) => (
-                  <span key={tag} className="rounded-full bg-white/15 px-2 py-0.5 text-xs font-medium">
+                  <span key={tag} className="rounded-sm border border-white/30 px-2 py-0.5 text-xs font-medium">
                     {tagLabels[tag] ?? tag}
                   </span>
                 ))}
@@ -152,11 +152,7 @@ export default function RecipeDetailPage() {
 
             <section className="card p-6">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-semibold">{t.recipes.steps}</h2>
-                <span className="rounded-full bg-ink-100 px-2.5 py-1 text-xs text-ink-500">
-                  {t.recipeDetail.timersTitle}{" "}
-                  <span className="text-xs font-medium uppercase">{t.common.comingSoon}</span>
-                </span>
+                <h2 className="font-serif font-normal text-lg">{t.recipes.steps}</h2>
               </div>
               <ol className="mt-4 space-y-4">
                 {recipe.steps.map((step, index) => (
@@ -175,8 +171,8 @@ export default function RecipeDetailPage() {
 
           <div className="space-y-4">
             <section className="card p-5">
-              <h2 className="font-semibold">{t.recipes.perServing}</h2>
-              <p className="mt-2 text-3xl font-bold">
+              <h2 className="font-serif font-normal text-lg">{t.recipes.perServing}</h2>
+              <p className="mt-2 num text-3xl font-normal">
                 {recipe.perServing.calories}{" "}
                 <span className="text-sm font-normal text-ink-500">{t.recipes.kcalLabel}</span>
               </p>
@@ -192,7 +188,7 @@ export default function RecipeDetailPage() {
 
             <section className="card p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-semibold">{t.recipes.ingredients}</h2>
+                <h2 className="font-serif font-normal text-lg">{t.recipes.ingredients}</h2>
                 <div className="flex items-center gap-2" role="group" aria-label={t.recipeDetail.portionsLabel}>
                   <button
                     type="button"
@@ -230,7 +226,7 @@ export default function RecipeDetailPage() {
                         aria-label={`${t.recipeDetail.addOneToShopping}: ${item.foodName}`}
                         disabled={shopping}
                         onClick={() => addToShopping([item.foodId])}
-                        className="rounded-full border border-brand-700 px-2.5 py-0.5 text-xs font-medium text-brand-800 hover:bg-brand-50 disabled:opacity-50"
+                        className="rounded-sm border border-brand-700 px-2.5 py-0.5 text-xs font-medium text-brand-800 hover:bg-ink-100 disabled:opacity-50"
                       >
                         + {t.recipeDetail.addOneToShopping}
                       </button>
@@ -259,29 +255,17 @@ export default function RecipeDetailPage() {
   );
 }
 
+/** Placeholder for a feature that is not built yet: renders nothing, so the UI only shows what works. */
 function SoonBadge() {
-  const { t } = useI18n();
-  return <span className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-medium uppercase text-ink-500">{t.common.comingSoon}</span>;
+  return null;
 }
 
-function SoonButton({ label }: { label: string }) {
-  const { t } = useI18n();
-  return (
-    <button type="button" disabled className="flex items-center gap-2 rounded-lg border border-ink-200 px-3 py-2 text-sm text-ink-500">
-      {label}
-      <span className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-medium uppercase">{t.common.comingSoon}</span>
-    </button>
-  );
+/** Placeholder for a feature that is not built yet: renders nothing, so the UI only shows what works. */
+function SoonButton(_props: { label: string }) {
+  return null;
 }
 
-function SoonCard({ title, text }: { title: string; text: string }) {
-  return (
-    <section className="card p-5">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="font-semibold">{title}</h2>
-        <SoonBadge />
-      </div>
-      <p className="mt-2 text-sm text-ink-500">{text}</p>
-    </section>
-  );
+/** Placeholder for a feature that is not built yet: renders nothing, so the UI only shows what works. */
+function SoonCard(_props: { title: string; text: string }) {
+  return null;
 }

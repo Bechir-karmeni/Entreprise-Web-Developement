@@ -86,7 +86,7 @@ export function WeightCard() {
     <section className="card p-6">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h2 className="font-semibold">{t.progress.weightTitle}</h2>
+          <h2 className="font-serif font-normal text-lg">{t.progress.weightTitle}</h2>
           <p className="text-xs text-ink-500">{t.weight.period}</p>
         </div>
         {change !== null && (
@@ -147,7 +147,7 @@ export function WeightCard() {
           <>
             <WeightChart entries={sorted} />
             {sorted.length < 2 && <p className="mt-2 text-xs text-ink-500">{t.weight.needTwo}</p>}
-            <h3 className="mt-5 text-xs font-semibold uppercase tracking-wide text-ink-500">{t.weight.recent}</h3>
+            <h3 className="mt-5 eyebrow">{t.weight.recent}</h3>
             <ul className="mt-2 divide-y divide-ink-100">
               {recent.map((entry) => (
                 <li key={entry.id} className="flex items-center justify-between gap-3 py-2 text-sm">
@@ -187,10 +187,10 @@ function WeightChart({ entries }: { entries: WeightEntry[] }) {
   return (
     <svg viewBox={`0 0 ${width} ${height}`} className="mt-5 h-44 w-full" role="img" aria-label={t.weight.chartLabel}>
       {entries.length > 1 && (
-        <polyline points={points} fill="none" stroke="#00613f" strokeWidth={2.5} strokeLinejoin="round" />
+        <polyline points={points} fill="none" stroke="#86391e" strokeWidth={2.5} strokeLinejoin="round" />
       )}
       {entries.map((entry, index) => (
-        <circle key={entry.id} cx={x(index)} cy={y(entry.weightKg)} r={4} fill="#00613f">
+        <circle key={entry.id} cx={x(index)} cy={y(entry.weightKg)} r={4} fill="#86391e">
           <title>{`${entry.date}: ${entry.weightKg.toFixed(1)} kg`}</title>
         </circle>
       ))}

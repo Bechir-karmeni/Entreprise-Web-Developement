@@ -414,3 +414,27 @@ Probleme und Lösungen:
 Nicht erledigt: die Anmeldeseiten sind weiterhin nur auf Englisch. FigCraft (eine Desktop-Design-App) ließ sich in der Umgebung ohne Bildschirm nicht nutzen.
 Verifikation: mvn test 139 Tests, 0 Fehler; npx vitest run 101 von 101; npm run build bestanden; Browserlauf über 11 Seiten bei 375, 768 und 1280 px ohne horizontales Überlaufen und ohne Seitenfehler; localStorage, sessionStorage und document.cookie sind im Browser leer (nur die zwei httpOnly-Cookies existieren); keine Anfrage aus dem Browser verlässt localhost.
 Folienidee für die Präsentation: "Der Browser spricht nur mit einem Server. Schlüssel, Tokens und externe Dienste bleiben im Backend."
+
+## Step 26: Second redesign, "printed nutrition label"
+What: the first redesign still looked like a generic AI dashboard (soft green, rounded cards, pastel pills, donut charts, "SOON" badges, headings such as "Intelligence suite"). The new look follows a printed nutrition label and a kitchen notebook:
+- Warm paper background, black ink, one paprika accent for links, the active page and meters. Primary buttons are black.
+- Newsreader (serif) for titles, card headings and figures; IBM Plex Sans for the interface; IBM Plex Mono for small labels. All fonts are bundled with the app.
+- Square corners (3-4 px), thin ink borders and no card shadows. Each page title sits above a heavy rule, like the top of a label.
+- The calorie donut is replaced by a large figure over a ruled scale with quarter ticks (CalorieFigure). Macro colours are fixed: protein paprika, carbohydrates mustard, fat dark grey.
+- Pastel pills became plain text or thin boxed tags. Decorative badges ("Live tracker", "Custom", "Target active") and the icons inside inputs were removed.
+- Features that are not built (marked "Soon" before) are no longer shown.
+- Copy: headings such as "Today in focus", "Meal pipeline", "Deep Analytics & Nutrition Data" and "Nutritional Intelligence Copilot" became plain names ("Today", "Meals", "Analytics", "Macro suggestions") in English and German. "Certified food database" was removed because it was not true.
+- New logo: a black square with a serif N between two rules and a paprika dot, plus the wordmark "Nutriday".
+Verification: npx tsc -b passed, npx vitest run 101 of 101, npm run build passed, browser run of 11 pages at 375, 768 and 1280 px without horizontal overflow or page errors.
+
+## Schritt 26: Zweites Redesign, "gedrucktes Nährwertetikett"
+Was: das erste Redesign sah noch wie ein typisches KI-Dashboard aus (sanftes Grün, runde Karten, Pastell-Pillen, Ringdiagramme, "Demnächst"-Abzeichen, Überschriften wie "Intelligenz-Suite"). Das neue Aussehen orientiert sich an einem gedruckten Nährwertetikett und einem Küchennotizbuch:
+- Warmer Papierhintergrund, schwarze Schrift, eine Paprika-Akzentfarbe für Links, die aktive Seite und Balken. Hauptbuttons sind schwarz.
+- Newsreader (Serifenschrift) für Titel, Kartenüberschriften und Zahlen; IBM Plex Sans für die Oberfläche; IBM Plex Mono für kleine Beschriftungen. Alle Schriften werden mit der App ausgeliefert.
+- Eckige Formen (3-4 px), feine Linien, keine Kartenschatten. Jeder Seitentitel steht über einer kräftigen Linie wie oben auf einem Etikett.
+- Das Kalorien-Ringdiagramm ist durch eine große Zahl über einer Skala mit Vierteln ersetzt (CalorieFigure). Feste Makrofarben: Eiweiß Paprika, Kohlenhydrate Senf, Fett Dunkelgrau.
+- Pastell-Pillen wurden zu normalem Text oder feinen Kästchen. Dekorative Abzeichen ("Live Tracker", "Eigenes", "Ziel aktiv") und Symbole in Eingabefeldern wurden entfernt.
+- Nicht gebaute Funktionen (vorher "Demnächst") werden nicht mehr angezeigt.
+- Texte: Überschriften wie "Heute im Fokus", "Mahlzeiten-Pipeline" oder "Ernährungs-Copilot" wurden zu einfachen Namen ("Heute", "Mahlzeiten", "Vorschläge für die Makros"), auf Englisch und Deutsch. "Zertifizierte Lebensmitteldatenbank" wurde entfernt, weil es nicht stimmte.
+- Neues Logo: ein schwarzes Quadrat mit einem Serifen-N zwischen zwei Linien und einem Paprika-Punkt, dazu der Schriftzug "Nutriday".
+Verifikation: npx tsc -b bestanden, npx vitest run 101 von 101, npm run build bestanden, Browserlauf über 11 Seiten bei 375, 768 und 1280 px ohne horizontales Überlaufen und ohne Seitenfehler.

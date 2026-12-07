@@ -68,7 +68,7 @@ export default function RecipeMacros({ name }: { name: string }) {
 
   return (
     <section className="card p-5">
-      <h2 className="font-semibold">{m.title}</h2>
+      <h2 className="font-serif font-normal text-lg">{m.title}</h2>
       {!result && <p className="mt-2 text-sm text-ink-500">{t.common.loading}</p>}
       {result && result.matchedName === null && <p className="mt-2 text-sm text-ink-500">{m.noMatch}</p>}
       {result && result.matchedName !== null && (
@@ -84,7 +84,7 @@ export default function RecipeMacros({ name }: { name: string }) {
             type="button"
             onClick={logServing}
             disabled={logging || result.calories === null}
-            className="mt-3 rounded-lg border border-brand-700 px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50 disabled:opacity-50"
+            className="mt-3 rounded-lg border border-brand-700 px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-ink-100 disabled:opacity-50"
           >
             {logging ? t.common.loading : m.logServing}
           </button>

@@ -25,7 +25,7 @@ export function MacroCopilotCard() {
   }
 
   return (
-    <section className="mt-4 rounded-2xl bg-gradient-to-r from-brand-50 to-sky-50 p-6 ring-1 ring-ink-200/70">
+    <section className="mt-4 card p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-semibold">{d.copilotTitle}</p>
@@ -46,7 +46,7 @@ export function MacroCopilotCard() {
       {result && result.loggedDays === 0 && <p className="mt-4 text-sm text-ink-600">{d.copilotNoData}</p>}
 
       {result && result.loggedDays > 0 && (
-        <div className="mt-4 rounded-xl bg-white p-5 ring-1 ring-ink-200">
+        <div className="mt-4 rounded-xl bg-white p-5 border border-line-strong">
           <p className="text-xs text-ink-500">{d.copilotBasedOn.replace("{count}", String(result.loggedDays))}</p>
           <div className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-800">{result.text}</div>
           <p className="mt-4 text-xs text-ink-500">{d.copilotDisclaimer}</p>

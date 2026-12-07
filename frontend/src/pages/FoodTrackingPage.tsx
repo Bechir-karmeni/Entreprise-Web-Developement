@@ -378,7 +378,7 @@ export default function FoodTrackingPage() {
             <button
               type="button"
               onClick={() => setScanning((current) => !current)}
-              className="rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50"
+              className="rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-ink-100"
             >
               {scanning ? t.food.stopScanning : t.food.scanWithCamera}
             </button>
@@ -428,7 +428,7 @@ export default function FoodTrackingPage() {
               type="button"
               onClick={searchOnline}
               disabled={query.trim().length < MIN_QUERY_LENGTH || onlineBusy}
-              className="rounded-lg border border-brand-700 px-3 py-1.5 text-sm font-semibold text-brand-800 hover:bg-brand-50 disabled:opacity-50"
+              className="rounded-lg border border-brand-700 px-3 py-1.5 text-sm font-semibold text-brand-800 hover:bg-ink-100 disabled:opacity-50"
             >
               {onlineBusy ? t.food.searching : t.food.searchOnline}
             </button>
@@ -437,7 +437,7 @@ export default function FoodTrackingPage() {
         {mode === "SEARCH" && view === "COMMON" && <p className="mt-2 text-xs text-ink-500">{t.food.onlineHint}</p>}
         {mode === "SEARCH" && view === "BRANDED" && <p className="mt-2 text-xs text-ink-500">{t.food.brandedHint}</p>}
 
-        {notice && <p className="mt-4 rounded-lg bg-brand-50 p-3 text-sm text-brand-800">{notice}</p>}
+        {notice && <p className="mt-4 rounded-lg bg-ink-100 p-3 text-sm text-brand-800">{notice}</p>}
         {searchError && (
           <p role="alert" className="alert-error mt-4">
             {searchError}
@@ -489,7 +489,7 @@ export default function FoodTrackingPage() {
         )}
         {mode === "BARCODE" && onlineResults === null && (
           <div className="mt-6">
-            <h3 className="text-sm font-semibold">{t.food.recentScansTitle}</h3>
+            <h3 className="font-serif text-lg font-normal">{t.food.recentScansTitle}</h3>
             {recentScans.length === 0 ? (
               <p className="mt-2 text-sm text-ink-500">{t.food.recentScansEmpty}</p>
             ) : (
@@ -644,8 +644,8 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-        active ? "bg-brand-700 text-white" : "bg-ink-100 text-ink-700 hover:bg-ink-200"
+      className={`rounded-sm px-3 py-1.5 text-xs font-medium ${
+        active ? "bg-ink-900 text-white" : "border border-line-strong text-ink-700 hover:bg-ink-200"
       }`}
     >
       {children}
@@ -660,7 +660,7 @@ function ModeButton({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       aria-pressed={active}
       className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-        active ? "bg-brand-700 text-white" : "border border-ink-200 text-ink-700 hover:bg-ink-50"
+        active ? "bg-ink-900 text-white" : "border border-ink-200 text-ink-700 hover:bg-ink-50"
       }`}
     >
       {children}
@@ -700,7 +700,7 @@ function FoodRow({
   return (
     <li className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 flex-1 gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-sm font-bold text-brand-800">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ink-100 text-sm font-bold text-brand-800">
           {food.name.charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0">
@@ -712,7 +712,7 @@ function FoodRow({
               aria-pressed={isFavorite}
               aria-label={isFavorite ? t.food.unfavorite : t.food.favorite}
               title={isFavorite ? t.food.unfavorite : t.food.favorite}
-              className="shrink-0 text-lg leading-none text-amber-500 hover:scale-110"
+              className="shrink-0 text-lg leading-none text-accent-500 hover:scale-110"
             >
               {isFavorite ? "★" : "☆"}
             </button>
@@ -732,11 +732,11 @@ function FoodRow({
             {t.food.perPortion.replace("{amount}", String(food.servingSize)).replace("{unit}", food.servingUnit)}
           </p>
           <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
-            <span className="rounded bg-rose-50 px-2 py-0.5 text-rose-700">P {food.proteinGrams} g</span>
-            <span className="rounded bg-amber-50 px-2 py-0.5 text-amber-700">C {food.carbsGrams} g</span>
-            <span className="rounded bg-teal-50 px-2 py-0.5 text-teal-700">F {food.fatGrams} g</span>
+            <span className="font-mono text-xs text-ink-700">P {food.proteinGrams} g</span>
+            <span className="font-mono text-xs text-ink-700">C {food.carbsGrams} g</span>
+            <span className="font-mono text-xs text-ink-700">F {food.fatGrams} g</span>
           </div>
-          {!food.allergensKnown && <p className="mt-1 text-xs text-amber-700">{t.food.allergensUnknown}</p>}
+          {!food.allergensKnown && <p className="mt-1 text-xs text-accent-700">{t.food.allergensUnknown}</p>}
           {food.allergensKnown && food.allergens.length > 0 && (
             <p className="mt-1 text-xs text-red-700">
               {t.food.allergensContain.replace("{list}", food.allergens.map(formatAllergen).join(", "))}
@@ -764,8 +764,8 @@ function FoodRow({
             disabled={busy}
             className={`rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
               isTopMatch
-                ? "bg-brand-700 text-white hover:bg-brand-800"
-                : "border border-brand-700 text-brand-800 hover:bg-brand-50"
+                ? "bg-ink-900 text-white hover:bg-ink-700"
+                : "border border-brand-700 text-brand-800 hover:bg-ink-100"
             }`}
           >
             {addLabel}
@@ -805,7 +805,7 @@ function IntakeTimeline({
     <section className="card p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-semibold">{t.food.intakeTitle}</h2>
+          <h2 className="font-serif font-normal text-lg">{t.food.intakeTitle}</h2>
           <p className="text-xs text-ink-500">{t.food.intakeSubtitle}</p>
         </div>
         <div className="text-right">
@@ -859,10 +859,10 @@ function MealColumn({
   return (
     <div className="rounded-xl border border-ink-200 p-4">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">{title}</h3>
+        <h3 className="font-serif text-lg font-normal">{title}</h3>
         <span
-          className={`rounded-full px-2 py-0.5 text-xs font-semibold uppercase ${
-            logged ? "bg-brand-50 text-brand-800" : "bg-ink-100 text-ink-500"
+          className={`rounded-sm px-2 py-0.5 text-xs font-medium font-mono uppercase ${
+            logged ? "border border-line-strong text-brand-800" : "border-line-strong text-ink-500"
           }`}
         >
           {logged ? t.food.logged : t.food.empty}

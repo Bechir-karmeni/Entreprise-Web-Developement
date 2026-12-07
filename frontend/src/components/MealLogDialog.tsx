@@ -168,9 +168,6 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
               <h2 id="meal-log-title" className="text-xl font-bold">
                 {t.mealLog.title}
               </h2>
-              <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold uppercase text-brand-800">
-                {t.mealLog.liveBadge}
-              </span>
             </div>
             <p className="mt-1 text-sm text-ink-500">{t.mealLog.subtitle}</p>
           </div>
@@ -192,8 +189,8 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
                 type="button"
                 aria-pressed={meal === option}
                 onClick={() => setMeal(option)}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium ${
-                  meal === option ? "bg-brand-700 text-white" : "bg-ink-100 text-ink-700 hover:bg-ink-200"
+                className={`rounded-sm px-3 py-1.5 text-sm font-medium ${
+                  meal === option ? "bg-ink-900 text-white" : "border border-line-strong text-ink-700 hover:bg-ink-200"
                 }`}
               >
                 {t.today.meals[option]}
@@ -201,7 +198,7 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
             ))}
           </div>
 
-          <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-ink-700">
+          <p className="rounded-lg bg-ink-100 px-3 py-2 text-sm text-ink-700">
             <span className="font-medium">{t.mealLog.remainingLabel}</span> {remainingLine}
           </p>
 
@@ -211,7 +208,7 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
               aria-pressed={mode === "database"}
               onClick={() => setMode("database")}
               className={`rounded-lg px-3 py-2 text-sm font-semibold ${
-                mode === "database" ? "bg-brand-700 text-white" : "bg-ink-100 text-ink-700 hover:bg-ink-200"
+                mode === "database" ? "bg-ink-900 text-white" : "bg-ink-100 text-ink-700 hover:bg-ink-200"
               }`}
             >
               {t.mealLog.methodDatabase}
@@ -223,7 +220,7 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
               aria-pressed={mode === "quick"}
               onClick={() => setMode("quick")}
               className={`rounded-lg px-3 py-2 text-sm font-semibold ${
-                mode === "quick" ? "bg-brand-700 text-white" : "bg-ink-100 text-ink-700 hover:bg-ink-200"
+                mode === "quick" ? "bg-ink-900 text-white" : "bg-ink-100 text-ink-700 hover:bg-ink-200"
               }`}
             >
               {t.mealLog.methodQuick}
@@ -242,7 +239,7 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
           />
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full bg-brand-700 px-2.5 py-1 font-medium text-white">
+            <span className="rounded-sm bg-ink-900 px-2.5 py-1 font-medium text-white">
               {t.mealLog.filterAll.replace("{count}", String(list.length))}
             </span>
             <SoonChip label={t.mealLog.filterFrequent} />
@@ -258,7 +255,7 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
                 key={label}
                 type="button"
                 onClick={() => setQuery(label)}
-                className="rounded-full border border-ink-200 px-2.5 py-1 text-ink-700 hover:bg-ink-50"
+                className="rounded-sm border border-ink-200 px-2.5 py-1 text-ink-700 hover:bg-ink-100"
               >
                 + {label}
               </button>
@@ -274,7 +271,7 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
         <>
         <div className="mt-4 grid min-h-0 flex-1 gap-0 border-t border-ink-200 lg:grid-cols-[1fr_20rem]">
           <div className="min-h-0 overflow-y-auto p-5">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-500">
+            <p className="mb-2 eyebrow">
               {t.mealLog.resultsCount.replace("{count}", String(list.length))}
             </p>
             {searchError && <p role="alert" className="alert-error">{searchError}</p>}
@@ -290,7 +287,7 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
                       onClick={() => toggle(food)}
                       aria-pressed={isSelected}
                       className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left ${
-                        isSelected ? "border-brand-600 bg-brand-50/60" : "border-ink-200 bg-white hover:bg-ink-50"
+                        isSelected ? "border-brand-600 bg-ink-100" : "border-ink-200 bg-white hover:bg-ink-50"
                       }`}
                     >
                       <div className="min-w-0 flex-1">
@@ -299,15 +296,15 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
                           {t.mealLog.standardPortion.replace("{amount}", String(food.servingSize)).replace("{unit}", food.servingUnit)}
                         </p>
                         <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-medium">
-                          <span className="rounded bg-ink-100 px-1.5 py-0.5">{food.calories} kcal</span>
-                          <span className="rounded bg-rose-50 px-1.5 py-0.5 text-rose-700">P {food.proteinGrams} g</span>
-                          <span className="rounded bg-amber-50 px-1.5 py-0.5 text-amber-700">C {food.carbsGrams} g</span>
-                          <span className="rounded bg-orange-50 px-1.5 py-0.5 text-orange-800">F {food.fatGrams} g</span>
+                          <span className="font-mono text-xs text-ink-700">{food.calories} kcal</span>
+                          <span className="font-mono text-xs text-ink-700">P {food.proteinGrams} g</span>
+                          <span className="font-mono text-xs text-ink-700">C {food.carbsGrams} g</span>
+                          <span className="font-mono text-xs text-ink-700">F {food.fatGrams} g</span>
                         </div>
                       </div>
                       <span
                         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                          isSelected ? "bg-brand-700 text-white" : "border border-ink-300 text-ink-500"
+                          isSelected ? "bg-ink-900 text-white" : "border border-ink-300 text-ink-500"
                         }`}
                         aria-hidden="true"
                       >
@@ -323,8 +320,8 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
           <aside className="min-h-0 overflow-y-auto border-t border-ink-200 bg-ink-50 p-5 lg:border-l lg:border-t-0">
             {active ? (
               <>
-                <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.mealLog.configure}</p>
-                <h3 className="mt-1 font-semibold">{active.food.name}</h3>
+                <p className="eyebrow">{t.mealLog.configure}</p>
+                <h3 className="font-serif mt-1 font-normal text-lg">{active.food.name}</h3>
 
                 <label htmlFor="meal-log-amount" className="mt-4 block text-xs font-medium text-ink-600">
                   {t.mealLog.amount}
@@ -337,7 +334,7 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
                     onChange={(event) => typeAmount(event.target.value)}
                     className="input text-center text-lg font-semibold"
                   />
-                  <span className="rounded-lg bg-white px-3 py-2 text-sm text-ink-600 ring-1 ring-ink-200">{active.food.servingUnit}</span>
+                  <span className="rounded-lg bg-white px-3 py-2 text-sm text-ink-600 border border-line-strong">{active.food.servingUnit}</span>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {QUICK_AMOUNTS.map((amount) => (
@@ -347,7 +344,7 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
                       aria-pressed={active.amount === amount}
                       onClick={() => changeAmount(amount)}
                       className={`rounded-lg px-2.5 py-1 text-xs font-medium ${
-                        active.amount === amount ? "bg-brand-700 text-white" : "bg-white text-ink-700 ring-1 ring-ink-200 hover:bg-ink-100"
+                        active.amount === amount ? "bg-ink-900 text-white" : "bg-white text-ink-700 border border-line-strong hover:bg-ink-100"
                       }`}
                     >
                       {amount}
@@ -362,8 +359,8 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
                   <SoonChip label={t.mealLog.prepCooked} />
                 </div>
 
-                <div className="mt-5 rounded-xl bg-white p-4 ring-1 ring-ink-200">
-                  <p className="text-3xl font-bold">
+                <div className="mt-5 rounded-xl bg-white p-4 border border-line-strong">
+                  <p className="num text-3xl font-normal">
                     {Math.round(activeKcal)} <span className="text-sm font-normal text-ink-500">kcal</span>
                   </p>
                   <p className="text-xs text-ink-500">{t.mealLog.dailyShare.replace("{percent}", String(dailyShare))}</p>
@@ -395,7 +392,7 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-200 p-4">
           <div className="flex flex-wrap items-center gap-3 text-sm">
-            <span className="rounded-full bg-brand-50 px-3 py-1 font-medium text-brand-800">
+            <span className="rounded-sm border border-line-strong px-3 py-1 font-medium text-brand-800">
               {t.mealLog.selectedCount.replace("{count}", String(selected.length))}
             </span>
             <span className="text-ink-600">
@@ -441,12 +438,7 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
   );
 }
 
-function SoonChip({ label }: { label: string }) {
-  const { t } = useI18n();
-  return (
-    <span className="flex items-center gap-1.5 rounded-full bg-ink-100 px-2.5 py-1 text-xs text-ink-500">
-      {label}
-      <span className="text-xs font-medium uppercase">{t.common.comingSoon}</span>
-    </span>
-  );
+/** Placeholder for a feature that is not built yet: renders nothing, so the UI only shows what works. */
+function SoonChip(_props: { label: string }) {
+  return null;
 }

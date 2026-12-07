@@ -283,7 +283,7 @@ export default function ShoppingListPage() {
           <div className="grid gap-4 lg:grid-cols-3">
             <section className="card p-6 lg:col-span-2">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="font-semibold">{t.shopping.progressTitle}</h2>
+                <h2 className="font-serif font-normal text-lg">{t.shopping.progressTitle}</h2>
                 <p className="text-sm font-semibold text-ink-700">
                   {t.shopping.checkedOf.replace("{done}", String(checkedCount)).replace("{total}", String(list.length))}
                 </p>
@@ -295,7 +295,7 @@ export default function ShoppingListPage() {
             </section>
 
             <section className="card p-6">
-              <h2 className="font-semibold">{t.shopping.budgetTitle}</h2>
+              <h2 className="font-serif font-normal text-lg">{t.shopping.budgetTitle}</h2>
               <p className="mt-1 text-xs text-ink-500">{t.shopping.budgetText}</p>
               <form onSubmit={handleBudgetSave} className="mt-3 flex gap-2">
                 <input
@@ -342,7 +342,7 @@ export default function ShoppingListPage() {
           <div className="grid gap-4 lg:grid-cols-3">
             <div className="space-y-4 lg:col-span-2">
               <form onSubmit={handleAdd} className="card p-5">
-                <h2 className="font-semibold">{t.shopping.quickAdd}</h2>
+                <h2 className="font-serif font-normal text-lg">{t.shopping.quickAdd}</h2>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   <input
                     value={name}
@@ -481,7 +481,7 @@ export default function ShoppingListPage() {
                           ) : (
                             <div className="space-y-2">
                               <p className="text-xs text-ink-500">{t.shopping.pricesHint}</p>
-                              {!item.barcode && <p className="text-xs text-amber-700">{t.shopping.pricesByName}</p>}
+                              {!item.barcode && <p className="text-xs text-accent-700">{t.shopping.pricesByName}</p>}
                               <ul className="divide-y divide-ink-100 rounded-lg border border-ink-200 bg-white">
                                 {(offersById[item.id] ?? []).map((offer, index) => (
                                   <li
@@ -492,12 +492,12 @@ export default function ShoppingListPage() {
                                       <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink-900">
                                         {offer.store}
                                         {index === 0 && (
-                                          <span className="rounded bg-brand-100 px-1.5 py-0.5 text-xs font-semibold text-brand-800">
+                                          <span className="font-mono text-xs text-ink-700">
                                             {t.shopping.pricesLowest}
                                           </span>
                                         )}
                                         {offer.discounted && (
-                                          <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-semibold text-amber-800">
+                                          <span className="font-mono text-xs text-ink-700">
                                             {t.shopping.pricesDiscounted}
                                           </span>
                                         )}
@@ -549,7 +549,7 @@ function CategoryCard({ title, count, children }: { title: string; count: number
   return (
     <section className="card p-5">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-semibold">{title}</h2>
+        <h2 className="font-serif font-normal text-lg">{title}</h2>
         <span className="text-xs text-ink-500">{t.shopping.itemCount.replace("{count}", String(count))}</span>
       </div>
       <ul className="mt-2 divide-y divide-ink-100">{children}</ul>
@@ -571,7 +571,7 @@ function StoreWalkCard({ items }: { items: ShoppingItem[] }) {
 
   return (
     <section className="card p-5">
-      <h2 className="font-semibold">{t.shopping.organizerTitle}</h2>
+      <h2 className="font-serif font-normal text-lg">{t.shopping.organizerTitle}</h2>
       <p className="mt-1 text-xs text-ink-500">{t.shopping.organizerText}</p>
       {steps.length === 0 ? (
         <p className="mt-4 text-sm text-ink-500">{t.shopping.storeWalkNone}</p>
@@ -580,7 +580,7 @@ function StoreWalkCard({ items }: { items: ShoppingItem[] }) {
           {steps.map((step, index) => (
             <li key={step.category} className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-2 font-medium text-ink-700">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-50 text-xs font-semibold text-brand-800">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink-100 text-xs font-semibold text-brand-800">
                   {index + 1}
                 </span>
                 {t.shopping.categories[step.category]}

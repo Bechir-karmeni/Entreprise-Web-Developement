@@ -164,7 +164,7 @@ export default function OnlineRecipesSection() {
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-lg font-semibold">{o.title}</h2>
+        <h2 className="font-serif text-lg font-normal">{o.title}</h2>
         <p className="text-sm text-ink-500">{o.subtitle}</p>
       </div>
 
@@ -198,7 +198,7 @@ export default function OnlineRecipesSection() {
         </label>
         <p className="self-end text-xs text-ink-500">{o.searchWins}</p>
         <div className="flex flex-wrap gap-2 md:col-span-3">
-          <button type="submit" className={`${BUTTON} bg-brand-700 text-white hover:bg-brand-800`}>
+          <button type="submit" className={`${BUTTON} bg-ink-900 text-white hover:bg-ink-700`}>
             {o.apply}
           </button>
           <button type="button" onClick={surprise} className={`${BUTTON} border border-ink-300 text-ink-700 hover:bg-ink-50`}>
@@ -209,7 +209,7 @@ export default function OnlineRecipesSection() {
 
       <section className="card space-y-3 p-4">
         <div>
-          <h3 className="font-semibold">{o.aiTitle}</h3>
+          <h3 className="font-serif font-normal text-lg">{o.aiTitle}</h3>
           <p className="text-sm text-ink-500">{o.aiSubtitle}</p>
         </div>
         <form onSubmit={generate} className="flex flex-col gap-2 sm:flex-row">
@@ -225,7 +225,7 @@ export default function OnlineRecipesSection() {
           <button
             type="submit"
             disabled={aiBusy || aiText.trim() === ""}
-            className={`${BUTTON} bg-brand-700 text-white hover:bg-brand-800`}
+            className={`${BUTTON} bg-ink-900 text-white hover:bg-ink-700`}
           >
             {aiBusy ? o.aiBusy : o.aiGenerate}
           </button>
@@ -248,7 +248,7 @@ export default function OnlineRecipesSection() {
 
       {notice && (
         <p role={notice.tone === "error" ? "alert" : "status"}
-          className={`rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"}`}>
+          className={`rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-ink-100 text-brand-800"}`}>
           {notice.text}
         </p>
       )}
@@ -265,8 +265,8 @@ export default function OnlineRecipesSection() {
               aria-pressed={active}
               title={supported ? undefined : t.recommendations.classNotAvailable}
               onClick={() => setClassFilter(key)}
-              className={`rounded-full px-3 py-1.5 text-sm font-medium disabled:opacity-40 ${
-                active ? "bg-brand-700 text-white" : "bg-white text-ink-700 ring-1 ring-ink-200 hover:bg-ink-50"
+              className={`rounded-sm px-3 py-1.5 text-sm font-medium disabled:opacity-40 ${
+                active ? "bg-ink-900 text-white" : "bg-white text-ink-700 border border-line-strong hover:bg-ink-100"
               }`}
             >
               {classLabels[key]}
@@ -277,13 +277,13 @@ export default function OnlineRecipesSection() {
       <p className="-mt-2 text-xs text-ink-500">{t.recommendations.classNotAvailable}</p>
 
       {randomPick && (
-        <article className="flex flex-col gap-4 rounded-2xl bg-brand-900 p-5 text-white shadow-sm sm:flex-row">
+        <article className="flex flex-col gap-4 rounded-2xl bg-ink-900 p-5 text-white sm:flex-row">
           {randomPick.thumbnail && (
             <img src={randomPick.thumbnail} alt="" loading="lazy" className="h-32 w-32 rounded-xl object-cover" />
           )}
           <div>
             <p className="text-xs font-medium uppercase text-brand-200">{o.randomTitle}</p>
-            <h3 className="mt-1 text-lg font-semibold">{randomPick.name}</h3>
+            <h3 className="font-serif mt-1 text-lg font-normal">{randomPick.name}</h3>
             <p className="mt-1 text-sm text-brand-100">{[randomPick.area, randomPick.category].filter(Boolean).join(" · ")}</p>
             <Link to={`/recipes/online/${randomPick.id}`} className="mt-3 inline-block rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-brand-900">
               {o.view}
@@ -331,7 +331,7 @@ export default function OnlineRecipesSection() {
       )}
 
       <section className="card p-5">
-        <h3 className="font-semibold">{o.savedTitle}</h3>
+        <h3 className="font-serif font-normal text-lg">{o.savedTitle}</h3>
         {saved.length === 0 ? (
           <p className="mt-2 text-sm text-ink-500">{o.savedEmpty}</p>
         ) : (
@@ -373,7 +373,7 @@ function RecipeTile({
         <img src={recipe.thumbnail} alt="" loading="lazy" className="h-40 w-full object-cover" />
       )}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-semibold">{recipe.name}</h3>
+        <h3 className="font-serif font-normal text-lg">{recipe.name}</h3>
         {(recipe.area || recipe.category) && (
           <p className="mt-1 text-xs text-ink-500">{[recipe.area, recipe.category].filter(Boolean).join(" · ")}</p>
         )}

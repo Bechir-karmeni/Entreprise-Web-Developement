@@ -59,7 +59,7 @@ export default function ResetPasswordPage() {
   return (
     <AuthLayout>
       <div className="card w-full p-6 sm:p-8">
-        <h1 className="text-2xl font-semibold">Set a new password</h1>
+        <h1 className="num text-2xl font-normal">Set a new password</h1>
         {email ? (
           <p className="mt-1 text-sm text-ink-600">
             Enter the 6-digit code we sent to <span className="font-semibold text-ink-800">{email}</span>.
@@ -81,7 +81,7 @@ export default function ResetPasswordPage() {
               value={code}
               onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))}
               placeholder="123456"
-              className="input mt-1 text-center text-2xl font-semibold tracking-[0.4em] placeholder:text-ink-400"
+              className="input mt-1 text-center num text-2xl font-normal tracking-[0.4em] placeholder:text-ink-400"
             />
           </label>
 
@@ -107,7 +107,7 @@ export default function ResetPasswordPage() {
               {error}
             </p>
           )}
-          {notice && <p className="rounded-lg bg-brand-50 p-3 text-sm text-brand-800">{notice}</p>}
+          {notice && <p className="rounded-lg bg-ink-100 p-3 text-sm text-brand-800">{notice}</p>}
 
           <button
             type="submit"

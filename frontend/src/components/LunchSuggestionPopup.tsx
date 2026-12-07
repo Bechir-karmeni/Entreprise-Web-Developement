@@ -25,7 +25,7 @@ export function LunchSuggestionPopup({ suggestion, onDismiss }: Props) {
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.today.lunchTip.label}</p>
+          <p className="eyebrow">{t.today.lunchTip.label}</p>
           <h2 id="lunch-tip-title" className="font-semibold">
             {t.today.lunchTip.title}
           </h2>
@@ -45,8 +45,8 @@ export function LunchSuggestionPopup({ suggestion, onDismiss }: Props) {
       ) : (
         <>
           <p className="mt-3 text-sm text-ink-600">{focusText}</p>
-          <div className="mt-3 rounded-xl bg-brand-50 p-3 text-sm">
-            <p className="text-xs font-medium uppercase tracking-wide text-brand-800">{t.today.lunchTip.targetLabel}</p>
+          <div className="mt-3 rounded-xl bg-ink-100 p-3 text-sm">
+            <p className="eyebrow text-brand-800">{t.today.lunchTip.targetLabel}</p>
             <p className="mt-1 font-semibold text-ink-900">
               {t.today.lunchTip.values
                 .replace("{kcal}", String(suggestion.calories))

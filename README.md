@@ -8,7 +8,7 @@ Personalized nutrition planning web application: nutrition targets, meal plannin
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18, TypeScript, Vite, React Router, Tailwind CSS, Plus Jakarta Sans (self-hosted) |
+| Frontend | React 18, TypeScript, Vite, React Router, Tailwind CSS, Newsreader and IBM Plex fonts (self-hosted) |
 | Backend | Java 21, Spring Boot 3.5, Spring Web, Spring Security, Spring Data JPA, Bean Validation, Maven |
 | Database | PostgreSQL 16 with Flyway migrations |
 | Deployment | Docker, Docker Compose |

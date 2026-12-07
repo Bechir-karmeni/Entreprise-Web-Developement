@@ -65,7 +65,7 @@ function GoogleMark() {
 
 export function Divider({ children }: { children: string }) {
   return (
-    <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-wide text-ink-500">
+    <div className="flex items-center gap-3 eyebrow">
       <span className="h-px flex-1 bg-line" />
       {children}
       <span className="h-px flex-1 bg-line" />

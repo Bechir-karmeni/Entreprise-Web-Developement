@@ -43,8 +43,8 @@ export default function PromptRecommendations() {
   const none = result !== null && result.ownRecipes.length === 0 && result.onlineRecipes.length === 0;
 
   return (
-    <section className="rounded-2xl bg-brand-900 p-5 text-white shadow-sm">
-      <h2 className="font-semibold">{r.promptTitle}</h2>
+    <section className="rounded-2xl bg-ink-900 p-5 text-white">
+      <h2 className="font-serif font-normal text-lg">{r.promptTitle}</h2>
       <p className="mt-2 text-sm text-brand-100">{r.promptText}</p>
 
       <form onSubmit={submit} className="mt-4 flex flex-col gap-2 sm:flex-row">
@@ -54,7 +54,7 @@ export default function PromptRecommendations() {
             onChange={(event) => setText(event.target.value)} className={FIELD} />
         </label>
         <button type="submit" disabled={busy}
-          className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-brand-900 hover:bg-brand-50 disabled:opacity-50">
+          className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-brand-900 hover:bg-ink-100 disabled:opacity-50">
           {r.submit}
         </button>
       </form>
@@ -68,7 +68,7 @@ export default function PromptRecommendations() {
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <span className="font-medium text-ink-500">{r.tagsUsed}:</span>
               {result.tags.map((tag) => (
-                <span key={tag} className="rounded-full bg-brand-50 px-2 py-0.5 font-medium text-brand-800">
+                <span key={tag} className="rounded-sm border border-line-strong px-2 py-0.5 font-medium text-brand-800">
                   {tagLabels[tag] ?? tag}
                 </span>
               ))}
@@ -80,7 +80,7 @@ export default function PromptRecommendations() {
 
           {result.ownRecipes.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold">{r.ownTitle}</h3>
+              <h3 className="font-serif text-lg font-normal">{r.ownTitle}</h3>
               <ul className="mt-2 divide-y divide-ink-100 text-sm">
                 {result.ownRecipes.map((recipe) => (
                   <li key={recipe.id} className="flex items-center justify-between gap-3 py-2">
@@ -94,7 +94,7 @@ export default function PromptRecommendations() {
 
           {result.onlineRecipes.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold">{r.onlineTitle}</h3>
+              <h3 className="font-serif text-lg font-normal">{r.onlineTitle}</h3>
               <ul className="mt-2 divide-y divide-ink-100 text-sm">
                 {result.onlineRecipes.map((recipe) => (
                   <li key={recipe.id} className="flex items-center justify-between gap-3 py-2">

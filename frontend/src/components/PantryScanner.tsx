@@ -120,7 +120,7 @@ export default function PantryScanner() {
 
   return (
     <section className="card mb-4 p-5">
-      <h2 className="font-semibold">{p.title}</h2>
+      <h2 className="font-serif font-normal text-lg">{p.title}</h2>
       <p className="mt-1 text-sm text-ink-500">{p.text}</p>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -130,7 +130,7 @@ export default function PantryScanner() {
           capture="environment"
           aria-label={p.choose}
           onChange={onPick}
-          className="w-full min-w-0 max-w-full text-sm text-ink-600 sm:w-auto file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-xl file:border-0 file:bg-brand-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-brand-800 hover:file:bg-brand-100"
+          className="w-full min-w-0 max-w-full text-sm text-ink-600 sm:w-auto file:mr-3 file:min-h-11 file:cursor-pointer file:rounded file:border file:border-solid file:border-ink-900/30 file:bg-transparent file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink-900 hover:file:bg-white"
         />
         <button
           type="button"
@@ -148,7 +148,7 @@ export default function PantryScanner() {
       {notice && (
         <p
           role={notice.tone === "error" ? "alert" : "status"}
-          className={`mt-3 rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"}`}
+          className={`mt-3 rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-ink-100 text-brand-800"}`}
         >
           {notice.text}
         </p>
@@ -181,7 +181,7 @@ export default function PantryScanner() {
             type="button"
             onClick={addChecked}
             disabled={adding || checkedCount === 0}
-            className="mt-4 rounded-lg border border-brand-700 px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50 disabled:opacity-50"
+            className="mt-4 rounded-lg border border-brand-700 px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-ink-100 disabled:opacity-50"
           >
             {adding ? p.adding : p.add}
           </button>

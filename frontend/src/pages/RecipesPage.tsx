@@ -101,8 +101,8 @@ export default function RecipesPage() {
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(option.key)}
-              className={`rounded-full px-3 py-1.5 text-sm font-medium ${
-                active ? "bg-brand-700 text-white" : "bg-white text-ink-700 ring-1 ring-ink-200 hover:bg-ink-50"
+              className={`rounded-sm px-3 py-1.5 text-sm font-medium ${
+                active ? "bg-ink-900 text-white" : "bg-white text-ink-700 border border-line-strong hover:bg-ink-100"
               }`}
             >
               {option.label}
@@ -115,7 +115,7 @@ export default function RecipesPage() {
         <p
           role={notice.tone === "error" ? "alert" : "status"}
           className={`mb-4 rounded-lg p-3 text-sm ${
-            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"
+            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-ink-100 text-brand-800"
           }`}
         >
           {notice.text}
@@ -172,12 +172,12 @@ function RecipeCard({ recipe, busy, onTrack }: { recipe: Recipe; busy: boolean; 
     <article className="card flex flex-col p-5">
       <div className="flex flex-wrap gap-1.5">
         {recipe.tags.map((tag) => (
-          <span key={tag} className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-800">
+          <span key={tag} className="rounded-sm border border-line-strong px-2 py-0.5 text-xs font-medium text-brand-800">
             {tagLabels[tag] ?? tag}
           </span>
         ))}
       </div>
-      <h3 className="mt-3 font-semibold">{recipe.name}</h3>
+      <h3 className="font-serif mt-3 font-normal text-lg">{recipe.name}</h3>
       <p className="mt-1 text-sm text-ink-500">{recipe.description}</p>
 
       <dl className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-ink-50 p-3 text-center text-sm">
@@ -221,14 +221,9 @@ function RecipeCard({ recipe, busy, onTrack }: { recipe: Recipe; busy: boolean; 
   );
 }
 
-function SoonChip({ label }: { label: string }) {
-  const { t } = useI18n();
-  return (
-    <span className="flex items-center gap-1.5 rounded-full bg-ink-100 px-2.5 py-1 text-xs text-ink-500">
-      {label}
-      <span className="text-xs font-medium uppercase">{t.common.comingSoon}</span>
-    </span>
-  );
+/** Placeholder for a feature that is not built yet: renders nothing, so the UI only shows what works. */
+function SoonChip(_props: { label: string }) {
+  return null;
 }
 
 /** Recipes grouped by time and tags. Showing a collection applies the same filter as the buttons above. */
@@ -249,7 +244,7 @@ function CollectionsCard({
   ];
   return (
     <section className="card p-5">
-      <h2 className="font-semibold">{t.recipes.collectionsTitle}</h2>
+      <h2 className="font-serif font-normal text-lg">{t.recipes.collectionsTitle}</h2>
       <p className="mt-1 text-xs text-ink-500">{t.recipes.collectionsText}</p>
       <ul className="mt-4 divide-y divide-ink-100">
         {collections.map((collection) => {

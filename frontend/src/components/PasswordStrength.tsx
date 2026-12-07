@@ -4,7 +4,7 @@ import { getPasswordStrength } from "../lib/validation";
 export function PasswordStrength({ password }: { password: string }) {
   if (!password) return null;
   const { score, label } = getPasswordStrength(password);
-  const barColor = score <= 1 ? "bg-red-500" : score === 2 ? "bg-amber-400" : "bg-brand-600";
+  const barColor = score <= 1 ? "bg-red-500" : score === 2 ? "bg-accent-500" : "bg-brand-600";
 
   return (
     <div className="-mt-1 space-y-2" aria-live="polite">

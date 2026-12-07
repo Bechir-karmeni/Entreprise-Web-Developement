@@ -24,10 +24,10 @@ export function AnalysisCard() {
   }
 
   return (
-    <section className="rounded-2xl bg-gradient-to-r from-brand-50 to-sky-50 p-6 ring-1 ring-ink-200/70">
+    <section className="card p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="font-semibold">{t.analysis.title}</h2>
+          <h2 className="font-serif font-normal text-lg">{t.analysis.title}</h2>
           <p className="mt-1 text-sm text-ink-600">{t.analysis.subtitle}</p>
           <p className="mt-2 text-xs text-ink-500">{t.analysis.privacyNote}</p>
         </div>
@@ -50,7 +50,7 @@ export function AnalysisCard() {
       {result && result.loggedDays === 0 && <p className="mt-4 text-sm text-ink-600">{t.analysis.noData}</p>}
 
       {result && result.loggedDays > 0 && (
-        <div className="mt-5 rounded-xl bg-white p-5 ring-1 ring-ink-200">
+        <div className="mt-5 rounded-xl bg-white p-5 border border-line-strong">
           <p className="text-xs text-ink-500">
             {t.analysis.generated.replace("{date}", new Date(result.generatedAt).toLocaleString())} ·{" "}
             {t.analysis.basedOn.replace("{count}", String(result.loggedDays))}

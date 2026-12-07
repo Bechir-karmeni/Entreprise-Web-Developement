@@ -1,10 +1,15 @@
-@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource-variable/newsreader";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Light theme only: every surface below is designed for it, so dark-mode systems get the same readable page. */
+/* Light theme only: every surface below is designed for paper, so dark-mode systems get the same readable page. */
 :root {
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
@@ -26,8 +31,12 @@
     @apply leading-tight;
   }
 
+  ::selection {
+    @apply bg-brand-100 text-ink-900;
+  }
+
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-500/60 ring-offset-2 ring-offset-white;
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-canvas;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -43,74 +52,81 @@
 @layer components {
   /* Page frame: the content is capped and centered; the shell around it is full width. */
   .page {
-    @apply mx-auto w-full max-w-page px-4 py-6 md:px-8 md:py-8;
+    @apply mx-auto w-full max-w-page px-4 py-6 md:px-8 md:py-10;
   }
 
+  /* Like the top of a nutrition label: title, then a heavy rule. */
   .page-header {
-    @apply mb-6 flex flex-wrap items-end justify-between gap-4;
+    @apply mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink-900 pb-4;
   }
 
   .page-title {
-    @apply text-2xl font-semibold text-ink-900 md:text-[1.75rem];
+    @apply font-serif text-[2rem] font-normal leading-[1.1] text-ink-900 md:text-[2.5rem];
   }
 
   .page-subtitle {
-    @apply mt-1 max-w-2xl text-sm text-ink-500 md:text-base;
+    @apply mt-2 max-w-2xl text-sm text-ink-600 md:text-base;
   }
 
   .section-title {
-    @apply text-lg font-semibold text-ink-900;
+    @apply font-serif text-xl font-normal text-ink-900;
   }
 
+  /* Small printed labels: monospace, like the field names on a label. */
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-wide text-ink-500;
+    @apply font-mono text-xs font-normal uppercase tracking-[0.08em] text-ink-500;
   }
 
-  /* L1 surface: one neutral step above the canvas, hairline border first, very soft shadow. */
+  /* Figures are set in the serif with lining, tabular numerals. */
+  .num {
+    @apply font-serif tabular-nums;
+  }
+
+  /* A sheet on the paper: thin ink border, no shadow, square corners. */
   .card {
-    @apply rounded-card border border-line bg-white shadow-soft;
+    @apply rounded-card border border-line-strong bg-white;
   }
 
   .card-muted {
-    @apply rounded-xl bg-ink-50 ring-1 ring-inset ring-line;
+    @apply rounded border border-line bg-ink-50;
   }
 
-  /* Buttons: 44px tall on touch screens, verb-first labels. */
+  /* Buttons: 44px tall on touch screens, verb-first labels. Primary is printing ink, not a colour. */
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-primary {
-    @apply btn bg-brand-700 text-white hover:bg-brand-800 active:bg-brand-900;
+    @apply btn bg-ink-900 text-white hover:bg-ink-700 active:bg-ink-800;
   }
 
   .btn-secondary {
-    @apply btn border border-line-strong bg-white text-ink-800 hover:border-ink-300 hover:bg-ink-50;
+    @apply btn border border-ink-900/30 bg-transparent text-ink-900 hover:border-ink-900 hover:bg-white;
   }
 
   .btn-ghost {
-    @apply btn text-ink-700 hover:bg-ink-100;
+    @apply btn text-ink-800 underline-offset-4 hover:bg-ink-100;
   }
 
   .btn-danger {
-    @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+    @apply btn border border-red-800/30 bg-transparent text-red-800 hover:border-red-800 hover:bg-red-50;
   }
 
   .btn-sm {
-    @apply min-h-11 rounded-lg px-3 text-sm md:min-h-9;
+    @apply min-h-11 px-3 text-sm md:min-h-9;
   }
 
   .icon-btn {
-    @apply inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-ink-700 transition-colors hover:bg-ink-100;
+    @apply inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded text-ink-800 transition-colors hover:bg-ink-100;
   }
 
   .link {
-    @apply font-medium text-brand-700 underline-offset-2 hover:underline;
+    @apply font-medium text-brand-700 underline decoration-brand-700/30 underline-offset-[3px] hover:decoration-brand-700;
   }
 
   /* Form controls */
   .input {
-    @apply block min-h-11 w-full rounded-xl border border-line-strong bg-white px-3.5 text-base text-ink-900 transition-colors placeholder:text-ink-400 hover:border-ink-300 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/25 disabled:bg-ink-50 md:text-sm;
+    @apply block min-h-11 w-full rounded border border-ink-900/25 bg-white px-3 text-base text-ink-900 transition-colors placeholder:text-ink-400 hover:border-ink-900/50 focus:border-ink-900 focus:outline-none focus:ring-1 focus:ring-ink-900 disabled:bg-ink-50 disabled:text-ink-500 md:text-sm;
   }
 
   .label {
@@ -121,44 +137,44 @@
     @apply mt-1.5 text-xs text-ink-500;
   }
 
-  /* Messages */
+  /* Messages: a ruled box with a coloured left edge, no pastel fill. */
   .alert-error {
-    @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800;
+    @apply rounded border border-l-4 border-red-800/25 border-l-red-700 bg-white px-4 py-3 text-sm text-red-900;
   }
 
   .alert-success {
-    @apply rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800;
+    @apply rounded border border-l-4 border-line-strong border-l-ink-900 bg-white px-4 py-3 text-sm text-ink-900;
   }
 
   .alert-warning {
-    @apply rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900;
+    @apply rounded border border-l-4 border-line-strong border-l-accent-500 bg-white px-4 py-3 text-sm text-ink-900;
   }
 
-  /* Small labels */
+  /* Small labels: a thin box, monospace, never a pastel pill. */
   .chip {
-    @apply inline-flex items-center gap-1 rounded-full bg-ink-100 px-2.5 py-0.5 text-xs font-medium text-ink-700;
+    @apply inline-flex items-center gap-1 rounded-sm border border-line-strong px-1.5 py-px font-mono text-xs text-ink-700;
   }
 
   .chip-brand {
-    @apply chip bg-brand-50 text-brand-800;
+    @apply chip border-brand-700/40 text-brand-800;
   }
 
   /* Two or three options side by side (EN / DE, Yes / No) */
   .segmented {
-    @apply inline-flex rounded-xl bg-ink-100 p-1 text-sm font-medium;
+    @apply inline-flex rounded border border-ink-900/25 p-0.5 text-sm font-medium;
   }
 
   .segmented-item {
-    @apply min-h-9 min-w-11 rounded-lg px-3 text-ink-600 transition-colors hover:text-ink-900 aria-pressed:bg-white aria-pressed:text-ink-900 aria-pressed:shadow-soft;
+    @apply min-h-9 min-w-11 rounded-sm px-3 text-ink-600 transition-colors hover:text-ink-900 aria-pressed:bg-ink-900 aria-pressed:text-white;
   }
 
-  /* Progress bars */
+  /* Progress bars: thin and square, like a printed scale. */
   .meter {
-    @apply h-2 w-full overflow-hidden rounded-full bg-ink-100;
+    @apply h-1.5 w-full overflow-hidden bg-ink-200;
   }
 
   .meter-fill {
-    @apply h-full rounded-full transition-[width] duration-300;
+    @apply h-full transition-[width] duration-300;
   }
 
   /* A list inside a card: hairlines between rows */

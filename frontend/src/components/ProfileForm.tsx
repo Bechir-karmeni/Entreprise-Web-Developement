@@ -70,7 +70,7 @@ export function ProfileForm({ initial, onSaved, onCancel }: ProfileFormProps) {
 
   return (
     <form noValidate onSubmit={handleSubmit} className="card p-6">
-      <h2 className="text-lg font-bold">{p.title}</h2>
+      <h2 className="font-serif text-lg font-normal">{p.title}</h2>
       <p className="mt-1 text-sm text-ink-600">{p.subtitle}</p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -139,7 +139,7 @@ export function ProfileForm({ initial, onSaved, onCancel }: ProfileFormProps) {
       </div>
 
       <div className="mt-6">
-        <label className="flex items-start gap-3 rounded-xl bg-amber-50 p-4 text-sm text-amber-950">
+        <label className="flex items-start gap-3 rounded-xl bg-accent-50 p-4 text-sm text-accent-700">
           <input
             type="checkbox"
             checked={values.medicalConfirmed}
@@ -203,7 +203,7 @@ function ChoiceButton({ pressed, onClick, children }: { pressed: boolean; onClic
       aria-pressed={pressed}
       onClick={onClick}
       className={`rounded-lg border px-3 py-2 text-left text-sm font-medium ${
-        pressed ? "border-brand-700 bg-brand-50 text-brand-900" : "border-ink-300 bg-white text-ink-700 hover:bg-ink-50"
+        pressed ? "border-brand-700 bg-ink-100 text-brand-900" : "border-ink-300 bg-white text-ink-700 hover:bg-ink-50"
       }`}
     >
       {children}

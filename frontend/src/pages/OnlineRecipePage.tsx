@@ -92,7 +92,7 @@ export default function OnlineRecipePage() {
 
       {notice && (
         <p role={notice.tone === "error" ? "alert" : "status"}
-          className={`mt-4 rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"}`}>
+          className={`mt-4 rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-ink-100 text-brand-800"}`}>
           {notice.text}
         </p>
       )}
@@ -103,10 +103,10 @@ export default function OnlineRecipePage() {
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
           <div className="space-y-4 lg:col-span-2">
             {recipe.thumbnail && (
-              <img src={recipe.thumbnail} alt={recipe.name} className="w-full rounded-2xl object-cover shadow-sm" />
+              <img src={recipe.thumbnail} alt={recipe.name} className="w-full rounded-2xl object-cover" />
             )}
             <section className="card p-6">
-              <h2 className="font-semibold">{o.instructions}</h2>
+              <h2 className="font-serif font-normal text-lg">{o.instructions}</h2>
               <ol className="mt-4 space-y-4">
                 {recipe.instructions.map((step, index) => (
                   <li key={index} className="flex gap-3">
@@ -136,7 +136,7 @@ export default function OnlineRecipePage() {
           <div className="space-y-4">
             <RecipeMacros name={recipe.name} />
             <section className="card p-5">
-              <h2 className="font-semibold">{o.ingredients}</h2>
+              <h2 className="font-serif font-normal text-lg">{o.ingredients}</h2>
               <ul className="mt-3 divide-y divide-ink-100 text-sm">
                 {recipe.ingredients.map((item, index) => (
                   <li key={`${item.name}-${index}`} className="flex items-center justify-between gap-3 py-2">
@@ -145,7 +145,7 @@ export default function OnlineRecipePage() {
                       <span className="whitespace-nowrap text-ink-500">{item.measure}</span>
                       <button type="button" aria-label={`${o.addOne}: ${item.name}`} disabled={adding}
                         onClick={() => addToShopping([index])}
-                        className="rounded-full border border-brand-700 px-2.5 py-0.5 text-xs font-medium text-brand-800 hover:bg-brand-50 disabled:opacity-50">
+                        className="rounded-sm border border-brand-700 px-2.5 py-0.5 text-xs font-medium text-brand-800 hover:bg-ink-100 disabled:opacity-50">
                         + {o.addOne}
                       </button>
                     </span>

@@ -65,8 +65,8 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
     <section className="card p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.water.title}</h3>
-          <p className="mt-1 text-2xl font-bold">
+          <h3 className="eyebrow">{t.water.title}</h3>
+          <p className="mt-1 num text-2xl font-normal">
             {formatLiters(total)} <span className="text-sm font-normal text-ink-500">L / {goalLiters.toFixed(1)} L</span>
           </p>
           <p className="text-xs text-ink-500">{percent >= 100 ? t.water.goalReached : t.water.ofGoal.replace("{percent}", String(percent))}</p>
@@ -82,7 +82,7 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
       </div>
 
       <div className="mt-3 h-2 rounded-full bg-ink-100" aria-hidden="true">
-        <div className="h-2 rounded-full bg-sky-500" style={{ width: `${percent}%` }} />
+        <div className="h-2 rounded-full bg-ink-700" style={{ width: `${percent}%` }} />
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -92,7 +92,7 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
             type="button"
             onClick={() => add(amountMl)}
             disabled={!day || busy || !canAddWater(total, amountMl)}
-            className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:border-ink-200 disabled:bg-white disabled:text-ink-400"
+            className="rounded-lg border border-ink-300 bg-ink-100 px-3 py-1.5 text-xs font-semibold text-ink-800 hover:bg-ink-100 disabled:border-ink-200 disabled:bg-white disabled:text-ink-400"
           >
             {t.water.add.replace("{amount}", amountMl.toLocaleString())}
           </button>

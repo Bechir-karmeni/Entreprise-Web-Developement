@@ -160,7 +160,7 @@ export default function GeneratePlanPage() {
           {notice && (
             <p
               role="status"
-              className={`mt-5 rounded-lg px-3 py-2 text-sm ${notice.tone === "ok" ? "bg-brand-50 text-brand-800" : "bg-rose-50 text-rose-700"}`}
+              className={`mt-5 rounded-lg px-3 py-2 text-sm ${notice.tone === "ok" ? "bg-ink-100 text-brand-800" : "bg-ink-100 text-brand-700"}`}
             >
               {notice.text}
               {planned && (
@@ -232,7 +232,7 @@ function YesNo({
             aria-pressed={value === option}
             onClick={() => onChange(option)}
             className={`rounded-lg border px-4 py-1.5 text-sm font-medium ${
-              value === option ? "border-brand-700 bg-brand-700 text-white" : "border-ink-300 bg-white text-ink-800 hover:bg-ink-100"
+              value === option ? "border-brand-700 bg-ink-900 text-white" : "border-ink-300 bg-white text-ink-800 hover:bg-ink-100"
             }`}
           >
             {option ? yes : no}

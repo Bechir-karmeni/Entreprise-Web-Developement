@@ -69,7 +69,7 @@ export default function SignUpPage() {
   return (
     <AuthLayout wide>
       <div className="card w-full p-6 sm:p-8">
-        <h1 className="text-2xl font-semibold">Create your account</h1>
+        <h1 className="num text-2xl font-normal">Create your account</h1>
         <p className="mt-1 text-sm text-ink-600">We send a 6-digit code to confirm your email.</p>
 
         <div className="mt-6 space-y-5">

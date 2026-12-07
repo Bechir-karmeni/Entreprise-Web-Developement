@@ -142,8 +142,7 @@ export function MealPhotoScan({ title, mealType, mealLabel, date, onLogged }: Pr
   return (
     <section className="card p-6">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-semibold">{title}</h2>
-        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium uppercase text-brand-800">{p.photoBadge}</span>
+        <h2 className="font-serif font-normal text-lg">{title}</h2>
       </div>
       <p className="mt-1 text-sm text-ink-500">{p.photoIntro.replace("{meal}", mealLabel)}</p>
 
@@ -179,15 +178,15 @@ export function MealPhotoScan({ title, mealType, mealLabel, date, onLogged }: Pr
       </div>
 
       {preview && (
-        <img src={preview} alt="" className="mt-4 max-h-64 w-auto rounded-xl object-contain ring-1 ring-ink-200" />
+        <img src={preview} alt="" className="mt-4 max-h-64 w-auto rounded-xl object-contain border border-line-strong" />
       )}
 
       {error && <p role="alert" className="alert-error mt-4">{error}</p>}
-      {notice && <p role="status" className="mt-4 rounded-lg bg-brand-50 p-3 text-sm text-brand-800">{notice}</p>}
+      {notice && <p role="status" className="mt-4 rounded-lg bg-ink-100 p-3 text-sm text-brand-800">{notice}</p>}
 
       {items && items.length > 0 && (
         <div className="mt-5">
-          <h3 className="text-sm font-semibold">{p.photoDetected}</h3>
+          <h3 className="font-serif text-lg font-normal">{p.photoDetected}</h3>
           <p className="mt-1 text-xs text-ink-500">{p.photoHint}</p>
           <ul className="mt-3 divide-y divide-ink-100">
             {items.map((item, index) => (

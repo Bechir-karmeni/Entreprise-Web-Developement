@@ -68,21 +68,6 @@ export default function AnalyticsPage() {
       title={t.analytics.title}
       subtitle={t.analytics.subtitle}
       topStat={topStat}
-      actions={
-        <div className="flex flex-wrap gap-1 rounded-lg bg-white p-1 ring-1 ring-ink-200">
-          {["Today", "7D", "30D", "3M", "1Y"].map((period) => (
-            <button
-              key={period}
-              type="button"
-              disabled
-              title={t.common.comingSoon}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold ${period === "Today" ? "bg-brand-700 text-white" : "text-ink-500"}`}
-            >
-              {period}
-            </button>
-          ))}
-        </div>
-      }
     >
       {state.status === "loading" && <p className="text-sm text-ink-600">{t.common.loading}</p>}
 
@@ -126,7 +111,7 @@ function ReadyView({ targets, day }: { targets: TargetsResponse; day: DayLog | n
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="card p-6">
-          <h2 className="font-semibold">{t.analytics.macroSplitTitle}</h2>
+          <h2 className="font-serif font-normal text-lg">{t.analytics.macroSplitTitle}</h2>
           <p className="text-xs text-ink-500">{t.analytics.macroSplitNote}</p>
           {macroKcal === 0 ? (
             <p className="mt-6 text-sm text-ink-500">{t.analytics.noEntries}</p>
@@ -134,30 +119,30 @@ function ReadyView({ targets, day }: { targets: TargetsResponse; day: DayLog | n
             <div className="mt-6 flex flex-col items-center gap-6 sm:flex-row">
               <Donut
                 segments={[
-                  { label: t.analytics.protein, value: proteinKcal, color: "#f43f5e" },
-                  { label: t.analytics.carbs, value: carbsKcal, color: "#f59e0b" },
-                  { label: t.analytics.fat, value: fatKcal, color: "#14b8a6" },
+                  { label: t.analytics.protein, value: proteinKcal, color: "#b4522d" },
+                  { label: t.analytics.carbs, value: carbsKcal, color: "#b8861b" },
+                  { label: t.analytics.fat, value: fatKcal, color: "#3a352e" },
                 ]}
                 total={macroKcal}
               />
               <ul className="space-y-2 text-sm">
-                <MacroLegend color="bg-rose-500" label={t.analytics.protein} grams={totals.proteinGrams} percent={percentOf(proteinKcal, macroKcal)} />
-                <MacroLegend color="bg-amber-500" label={t.analytics.carbs} grams={totals.carbsGrams} percent={percentOf(carbsKcal, macroKcal)} />
-                <MacroLegend color="bg-teal-500" label={t.analytics.fat} grams={totals.fatGrams} percent={percentOf(fatKcal, macroKcal)} />
+                <MacroLegend color="bg-brand-500" label={t.analytics.protein} grams={totals.proteinGrams} percent={percentOf(proteinKcal, macroKcal)} />
+                <MacroLegend color="bg-accent-500" label={t.analytics.carbs} grams={totals.carbsGrams} percent={percentOf(carbsKcal, macroKcal)} />
+                <MacroLegend color="bg-ink-700" label={t.analytics.fat} grams={totals.fatGrams} percent={percentOf(fatKcal, macroKcal)} />
               </ul>
             </div>
           )}
         </section>
 
         <section className="card p-6">
-          <h2 className="font-semibold">{t.analytics.topProteinTitle}</h2>
+          <h2 className="font-serif font-normal text-lg">{t.analytics.topProteinTitle}</h2>
           <p className="text-xs text-ink-500">{t.analytics.topProteinNote}</p>
           <TopProteinList entries={entries} emptyText={t.analytics.noEntries} />
         </section>
       </div>
 
       <section className="card p-6">
-        <h2 className="font-semibold">{t.analytics.mealsTitle}</h2>
+        <h2 className="font-serif font-normal text-lg">{t.analytics.mealsTitle}</h2>
         <p className="text-xs text-ink-500">{t.analytics.mealsNote}</p>
         <MealBars entries={entries} />
       </section>
@@ -235,7 +220,7 @@ function TrendCard({ state, targetCalories }: { state: HistoryState; targetCalor
 
   const frame = (content: ReactNode) => (
     <section className="card p-6">
-      <h2 className="font-semibold">{t.analytics.trendTitle}</h2>
+      <h2 className="font-serif font-normal text-lg">{t.analytics.trendTitle}</h2>
       {content}
     </section>
   );
@@ -258,7 +243,7 @@ function TrendCard({ state, targetCalories }: { state: HistoryState; targetCalor
       </p>
       <div className="relative mt-6 flex h-48 items-end gap-1 border-b border-ink-200">
         <div
-          className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-amber-500"
+          className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-accent-500"
           style={{ bottom: `${targetLine}%` }}
           aria-hidden="true"
         />
@@ -266,7 +251,7 @@ function TrendCard({ state, targetCalories }: { state: HistoryState; targetCalor
           <div
             key={day.date}
             title={`${day.date}: ${day.kcal} kcal`}
-            className={`flex-1 rounded-t ${day.kcal === 0 ? "bg-ink-100" : day.kcal > targetCalories ? "bg-rose-500" : "bg-brand-700"}`}
+            className={`flex-1 rounded-t ${day.kcal === 0 ? "bg-ink-100" : day.kcal > targetCalories ? "bg-brand-500" : "bg-ink-800"}`}
             style={{ height: `${Math.max(day.kcal === 0 ? 2 : 3, (day.kcal / scale) * 100)}%` }}
           />
         ))}
@@ -290,11 +275,11 @@ function PatternCards({ state }: { state: HistoryState }) {
     return (
       <>
         <section className="card p-6">
-          <h2 className="font-semibold">{p.weekdayTitle}</h2>
+          <h2 className="font-serif font-normal text-lg">{p.weekdayTitle}</h2>
           <p className="mt-4 text-sm text-ink-600">{text}</p>
         </section>
         <section className="card p-6">
-          <h2 className="font-semibold">{p.topFoodsTitle}</h2>
+          <h2 className="font-serif font-normal text-lg">{p.topFoodsTitle}</h2>
           <p className="mt-4 text-sm text-ink-600">{text}</p>
         </section>
       </>
@@ -315,7 +300,7 @@ function PatternCards({ state }: { state: HistoryState }) {
   return (
     <>
       <section className="card p-6">
-        <h2 className="font-semibold">{p.weekdayTitle}</h2>
+        <h2 className="font-serif font-normal text-lg">{p.weekdayTitle}</h2>
         <p className="text-xs text-ink-500">{p.weekdayNote}</p>
         {weekdays.every((item) => item.average === null) ? (
           <p className="mt-4 text-sm text-ink-500">{p.patternNone}</p>
@@ -343,7 +328,7 @@ function PatternCards({ state }: { state: HistoryState }) {
       </section>
 
       <section className="card p-6">
-        <h2 className="font-semibold">{p.topFoodsTitle}</h2>
+        <h2 className="font-serif font-normal text-lg">{p.topFoodsTitle}</h2>
         <p className="text-xs text-ink-500">{p.topFoodsNote}</p>
         {foods.length === 0 ? (
           <p className="mt-4 text-sm text-ink-500">{p.patternNone}</p>
@@ -356,7 +341,7 @@ function PatternCards({ state }: { state: HistoryState }) {
                   <span className="shrink-0 text-ink-600">{p.topFoodDays.replace("{count}", String(food.days))}</span>
                 </div>
                 <div className="mt-1.5 h-2 rounded-full bg-ink-100" aria-hidden="true">
-                  <div className="h-2 rounded-full bg-teal-600" style={{ width: `${Math.round((food.days / topDays) * 100)}%` }} />
+                  <div className="h-2 rounded-full bg-ink-800" style={{ width: `${Math.round((food.days / topDays) * 100)}%` }} />
                 </div>
               </li>
             ))}
@@ -375,7 +360,7 @@ function StatCard({ label, value, detail }: { label: string; value: string; deta
   return (
     <div className="card p-5">
       <p className="text-sm text-ink-600">{label}</p>
-      <p className="mt-2 text-2xl font-bold">{value}</p>
+      <p className="mt-2 num text-2xl font-normal">{value}</p>
       <p className="mt-1 text-xs text-ink-500">{detail}</p>
     </div>
   );
@@ -398,7 +383,7 @@ function Donut({ segments, total }: { segments: { label: string; value: number; 
   let offset = 0;
   return (
     <svg viewBox="0 0 160 160" className="h-44 w-44 shrink-0 -rotate-90" role="img" aria-label="Macro split">
-      <circle cx="80" cy="80" r={radius} fill="none" stroke="#f1f5f9" strokeWidth="18" />
+      <circle cx="80" cy="80" r={radius} fill="none" stroke="#ebe6da" strokeWidth="18" />
       {segments.map((segment) => {
         const length = total > 0 ? (segment.value / total) * circumference : 0;
         const element = (
@@ -447,7 +432,7 @@ function TopProteinList({ entries, emptyText }: { entries: FoodLogEntry[]; empty
               <span className="shrink-0 text-ink-600">{item.grams} g</span>
             </div>
             <div className="mt-1.5 h-2 rounded-full bg-ink-100" aria-hidden="true">
-              <div className="h-2 rounded-full bg-rose-500" style={{ width: `${share}%` }} />
+              <div className="h-2 rounded-full bg-brand-500" style={{ width: `${share}%` }} />
             </div>
           </li>
         );
@@ -469,7 +454,7 @@ function MealBars({ entries }: { entries: FoodLogEntry[] }) {
         <div key={meal.mealType} className="flex h-full w-full max-w-24 flex-col items-center justify-end gap-2">
           <span className="text-xs font-semibold text-ink-600">{meal.kcal > 0 ? meal.kcal.toLocaleString() : ""}</span>
           <div
-            className={`w-full rounded-t-lg ${meal.kcal > 0 ? "bg-brand-700" : "bg-ink-100"}`}
+            className={`w-full rounded-t-lg ${meal.kcal > 0 ? "bg-brand-500" : "bg-ink-100"}`}
             style={{ height: `${Math.max(2, (meal.kcal / max) * 100)}%` }}
           />
           <span className="text-xs text-ink-500">{t.food.meals[meal.mealType]}</span>
@@ -509,7 +494,7 @@ function MicronutrientGapsCard() {
 
   return (
     <section className="card p-6">
-      <h2 className="font-semibold">{t.analytics.micronutrientTitle}</h2>
+      <h2 className="font-serif font-normal text-lg">{t.analytics.micronutrientTitle}</h2>
       <p className="mt-1 text-xs text-ink-500">{t.analytics.micronutrientGapsNote}</p>
       {failed && (
         <p role="alert" className="mt-4 text-sm text-red-700">
@@ -546,11 +531,11 @@ function HistoryCards({ state, goalLiters }: { state: HistoryState; goalLiters: 
     return (
       <>
         <section className="card p-6">
-          <h2 className="font-semibold">{t.analytics.hydrationTitle}</h2>
+          <h2 className="font-serif font-normal text-lg">{t.analytics.hydrationTitle}</h2>
           <p className="mt-4 text-sm text-ink-600">{text}</p>
         </section>
         <section className="card p-6">
-          <h2 className="font-semibold">{t.analytics.timingTitle}</h2>
+          <h2 className="font-serif font-normal text-lg">{t.analytics.timingTitle}</h2>
           <p className="mt-4 text-sm text-ink-600">{text}</p>
         </section>
       </>
@@ -570,7 +555,7 @@ function HistoryCards({ state, goalLiters }: { state: HistoryState; goalLiters: 
   return (
     <>
       <section className="card p-6">
-        <h2 className="font-semibold">{t.analytics.hydrationTitle}</h2>
+        <h2 className="font-serif font-normal text-lg">{t.analytics.hydrationTitle}</h2>
         {water.loggedDays === 0 ? (
           <p className="mt-4 text-sm text-ink-500">{t.analytics.hydrationNone}</p>
         ) : (
@@ -592,7 +577,7 @@ function HistoryCards({ state, goalLiters }: { state: HistoryState; goalLiters: 
       </section>
 
       <section className="card p-6">
-        <h2 className="font-semibold">{t.analytics.timingTitle}</h2>
+        <h2 className="font-serif font-normal text-lg">{t.analytics.timingTitle}</h2>
         <p className="mt-1 text-xs text-ink-500">{t.analytics.timingNote}</p>
         {windows.length === 0 ? (
           <p className="mt-4 text-sm text-ink-500">{t.analytics.timingNoData}</p>
@@ -621,15 +606,7 @@ function HistoryCards({ state, goalLiters }: { state: HistoryState; goalLiters: 
   );
 }
 
-function SoonCard({ title, text }: { title: string; text: string }): ReactNode {
-  const { t } = useI18n();
-  return (
-    <section className="card p-5">
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="font-semibold">{title}</h2>
-        <span className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-medium uppercase text-ink-500">{t.common.comingSoon}</span>
-      </div>
-      <p className="mt-2 text-sm text-ink-500">{text}</p>
-    </section>
-  );
+/** Placeholder for a feature that is not built yet: renders nothing, so the UI only shows what works. */
+function SoonCard(_props: { title: string; text: string }): ReactNode {
+  return null;
 }

@@ -9,7 +9,8 @@ interface FieldProps extends InputHTMLAttributes<HTMLInputElement> {
   trailing?: ReactNode;
 }
 
-export function FormField({ label, error, hint, icon, trailing, id, className = "", ...inputProps }: FieldProps) {
+/** Labelled input. Decorative leading icons are not drawn (the "icon" prop is accepted and ignored). */
+export function FormField({ label, error, hint, icon: _icon, trailing, id, className = "", ...inputProps }: FieldProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const errorId = `${inputId}-error`;
@@ -23,14 +24,11 @@ export function FormField({ label, error, hint, icon, trailing, id, className = 
         {hint}
       </div>
       <div className="relative">
-        {icon && (
-          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-500">{icon}</span>
-        )}
         <input
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className={`input ${icon ? "pl-10" : ""} ${trailing ? "pr-20" : ""} ${
+          className={`input ${trailing ? "pr-20" : ""} ${
             error ? "border-red-400 focus:border-red-500 focus:ring-red-500/25" : ""
           } ${className}`}
           {...inputProps}

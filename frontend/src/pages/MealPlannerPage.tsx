@@ -246,7 +246,7 @@ export default function MealPlannerPage() {
         <p
           role={notice.tone === "error" ? "alert" : "status"}
           className={`mb-4 rounded-lg p-3 text-sm ${
-            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"
+            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-ink-100 text-brand-800"
           }`}
         >
           {notice.text}
@@ -274,7 +274,7 @@ export default function MealPlannerPage() {
       <section className="card p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-semibold">{t.mealPlanner.weekTitle}</h2>
+            <h2 className="font-serif font-normal text-lg">{t.mealPlanner.weekTitle}</h2>
             <p className="mt-0.5 text-xs text-ink-500">{weekRange}</p>
           </div>
           <div className="flex gap-2">
@@ -368,7 +368,7 @@ export default function MealPlannerPage() {
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <MealTargetsCard targets={targets} />
         <Link to="/generate-plan" className="card block p-5 hover:ring-brand-500">
-          <h2 className="font-semibold">{t.mealPlanner.wizardTitle}</h2>
+          <h2 className="font-serif font-normal text-lg">{t.mealPlanner.wizardTitle}</h2>
           <p className="mt-2 text-sm text-ink-500">{t.mealPlanner.wizardText}</p>
         </Link>
       </div>
@@ -385,7 +385,7 @@ function MealTargetsCard({ targets }: { targets: DailyTargets | null }) {
   const { t } = useI18n();
   return (
     <section className="card p-5">
-      <h2 className="font-semibold">{t.mealPlanner.targetsTitle}</h2>
+      <h2 className="font-serif font-normal text-lg">{t.mealPlanner.targetsTitle}</h2>
       <p className="mt-1 text-xs text-ink-500">{t.mealPlanner.targetsText}</p>
       {targets === null ? (
         <p className="mt-4 text-sm text-ink-500">{t.mealPlanner.noTargets}</p>

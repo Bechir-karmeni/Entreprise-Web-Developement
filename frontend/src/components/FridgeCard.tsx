@@ -79,7 +79,7 @@ export default function FridgeCard() {
 
   return (
     <section className="card p-5">
-      <h2 className="font-semibold">{f.title}</h2>
+      <h2 className="font-serif font-normal text-lg">{f.title}</h2>
       <p className="mt-1 text-sm text-ink-500">{f.text}</p>
 
       <form onSubmit={add} className="mt-4 flex gap-2">
@@ -95,10 +95,10 @@ export default function FridgeCard() {
       ) : (
         <ul className="mt-3 flex flex-wrap gap-2">
           {items.map((item) => (
-            <li key={item.id} className="flex items-center gap-1.5 rounded-full bg-brand-50 py-1 pl-3 pr-1 text-sm text-brand-900">
+            <li key={item.id} className="flex items-center gap-1.5 rounded-full bg-ink-100 py-1 pl-3 pr-1 text-sm text-brand-900">
               {item.name}
               <button type="button" aria-label={`${f.remove}: ${item.name}`} onClick={() => remove(item)}
-                className="flex h-5 w-5 items-center justify-center rounded-full text-brand-700 hover:bg-brand-100">
+                className="flex h-5 w-5 items-center justify-center rounded-full text-brand-700 hover:bg-ink-100">
                 ×
               </button>
             </li>
@@ -107,13 +107,13 @@ export default function FridgeCard() {
       )}
 
       <button type="button" onClick={find} disabled={busy || items.length === 0}
-        className="mt-4 rounded-lg border border-brand-700 px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50 disabled:opacity-50">
+        className="mt-4 rounded-lg border border-brand-700 px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-ink-100 disabled:opacity-50">
         {f.find}
       </button>
 
       {notice && (
         <p role={notice.tone === "error" ? "alert" : "status"}
-          className={`mt-3 rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"}`}>
+          className={`mt-3 rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-ink-100 text-brand-800"}`}>
           {notice.text}
         </p>
       )}
@@ -123,7 +123,7 @@ export default function FridgeCard() {
           {none && <p className="text-sm text-ink-500">{f.none}</p>}
           {result.ownRecipes.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold">{f.ownTitle}</h3>
+              <h3 className="font-serif text-lg font-normal">{f.ownTitle}</h3>
               <ul className="mt-2 divide-y divide-ink-100 text-sm">
                 {result.ownRecipes.map((match) => (
                   <li key={match.recipe.id} className="flex items-center justify-between gap-3 py-2">
@@ -138,7 +138,7 @@ export default function FridgeCard() {
           )}
           {result.onlineRecipes.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold">{f.onlineTitle}</h3>
+              <h3 className="font-serif text-lg font-normal">{f.onlineTitle}</h3>
               <ul className="mt-2 divide-y divide-ink-100 text-sm">
                 {result.onlineRecipes.map((match) => (
                   <li key={match.recipe.id} className="flex items-center justify-between gap-3 py-2">

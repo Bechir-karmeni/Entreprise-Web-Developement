@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { MacroCopilotCard } from "../components/MacroCopilotCard";
+import { CalorieFigure } from "../components/CalorieFigure";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
 import { foodApi } from "../api/foodApi";
@@ -25,9 +26,9 @@ type State =
   | { status: "ready"; targets: TargetsResponse; day: DayLog | null; profile: ProfileResponse | null };
 
 const BMI_TONE: Record<BmiCategory, string> = {
-  under: "bg-amber-50 text-amber-800",
-  normal: "bg-brand-50 text-brand-800",
-  over: "bg-amber-50 text-amber-800",
+  under: "bg-accent-50 text-accent-700",
+  normal: "bg-ink-100 text-brand-800",
+  over: "bg-accent-50 text-accent-700",
   obese: "bg-red-50 text-red-700",
 };
 
@@ -149,11 +150,11 @@ function WeightStrip({ profile, targets, onEdit }: { profile: ProfileResponse; t
   return (
     <section className="card space-y-3 p-5">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.dashboard.weightManagement}</p>
+        <p className="eyebrow">{t.dashboard.weightManagement}</p>
         <span className="flex items-center gap-2">
           <span className="text-ink-500">{p.bmi}</span>
           <span className="font-bold">{value}</span>
-          <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${BMI_TONE[category]}`}>{bmiLabel}</span>
+          <span className={`rounded-sm px-2.5 py-0.5 text-xs font-medium ${BMI_TONE[category]}`}>{bmiLabel}</span>
         </span>
         <p className="text-ink-600">{paceText}</p>
         <div className="ml-auto flex flex-wrap items-center gap-2">
@@ -179,7 +180,7 @@ function WeightStrip({ profile, targets, onEdit }: { profile: ProfileResponse; t
         </div>
       </div>
       {(targets.minimumCaloriesApplied || showLowBmiWarning) && (
-        <div className="space-y-2 rounded-xl bg-amber-50 p-4 text-sm text-amber-950">
+        <div className="space-y-2 rounded-xl bg-accent-50 p-4 text-sm text-accent-700">
           {targets.minimumCaloriesApplied && <p>{p.warnMinimum}</p>}
           {showLowBmiWarning && <p>{p.warnLowBmi}</p>}
         </div>
@@ -199,9 +200,6 @@ function ReadyView({ targets, day, today }: { targets: TargetsResponse; day: Day
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="rounded-full bg-brand-100 px-2.5 py-1 font-semibold uppercase tracking-wide text-brand-800">
-          {t.dashboard.metabolicActive}
-        </span>
         <span className="text-ink-500">{dateText}</span>
       </div>
 
@@ -209,17 +207,15 @@ function ReadyView({ targets, day, today }: { targets: TargetsResponse; day: Day
         <section className="card p-6">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.dashboard.energyBudget}</p>
-              <h2 className="mt-1 font-semibold">{t.dashboard.caloricStatus}</h2>
+              <p className="eyebrow">{t.dashboard.energyBudget}</p>
+              <h2 className="font-serif mt-1 font-normal text-lg">{t.dashboard.caloricStatus}</h2>
             </div>
-            <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${onTrack ? "bg-brand-50 text-brand-800" : "bg-red-50 text-red-700"}`}>
+            <span className={`rounded-sm px-2.5 py-1 text-xs font-medium ${onTrack ? "border border-line-strong text-brand-800" : "bg-red-50 text-red-700"}`}>
               {onTrack ? t.dashboard.targetOnTrack : t.dashboard.overTarget}
             </span>
           </div>
 
-          <div className="mt-4 flex justify-center">
-            <CalorieRing consumed={totals.calories} target={targets.calories} />
-          </div>
+          <CalorieFigure consumed={totals.calories} target={targets.calories} caption={`/ ${targets.calories.toLocaleString()} kcal`} />
 
           <div className="mt-4 grid grid-cols-2 gap-3">
             <Stat label={t.dashboard.remaining} value={Math.max(0, targets.calories - totals.calories)} unit="kcal" />
@@ -232,7 +228,7 @@ function ReadyView({ targets, day, today }: { targets: TargetsResponse; day: Day
             </div>
             <div title={t.dashboard.activeBurnNote}>
               <p className="text-ink-500">{t.dashboard.activeBurn}</p>
-              <p className="mt-1 font-semibold text-amber-600">{activeBurn.toLocaleString()} kcal</p>
+              <p className="mt-1 font-semibold text-accent-600">{activeBurn.toLocaleString()} kcal</p>
             </div>
             <div>
               <p className="text-ink-500">{t.dashboard.baseBmr}</p>
@@ -243,19 +239,19 @@ function ReadyView({ targets, day, today }: { targets: TargetsResponse; day: Day
 
         <div className="space-y-4 lg:col-span-2">
           <div className="grid items-start gap-4 sm:grid-cols-3">
-            <MacroCard label={t.dashboard.protein} consumed={totals.proteinGrams} target={targets.proteinGrams} color="bg-rose-500" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
-            <MacroCard label={t.dashboard.carbs} consumed={totals.carbsGrams} target={targets.carbsGrams} color="bg-amber-500" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
-            <MacroCard label={t.dashboard.fat} consumed={totals.fatGrams} target={targets.fatGrams} color="bg-brand-600" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
+            <MacroCard label={t.dashboard.protein} consumed={totals.proteinGrams} target={targets.proteinGrams} color="bg-brand-500" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
+            <MacroCard label={t.dashboard.carbs} consumed={totals.carbsGrams} target={targets.carbsGrams} color="bg-accent-500" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
+            <MacroCard label={t.dashboard.fat} consumed={totals.fatGrams} target={targets.fatGrams} color="bg-ink-700" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
 
             <section className="card p-5 sm:col-span-2">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.dashboard.micronutrientLabel}</p>
+                  <p className="eyebrow">{t.dashboard.micronutrientLabel}</p>
                   <p className="mt-1 font-semibold">{t.dashboard.fiber}</p>
                   <p className="text-xs text-ink-500">{t.dashboard.fiberNote}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-2xl font-bold">
+                  <p className="num text-2xl font-normal">
                     {totals.fiberGrams} <span className="text-sm font-medium text-ink-500">/ {targets.fiberGrams} g</span>
                   </p>
                   <p className="text-xs font-semibold text-brand-700">
@@ -279,35 +275,6 @@ function ReadyView({ targets, day, today }: { targets: TargetsResponse; day: Day
 
       <MacroCopilotCard />
     </>
-  );
-}
-
-function CalorieRing({ consumed, target }: { consumed: number; target: number }) {
-  const { t } = useI18n();
-  const radius = 70;
-  const circumference = 2 * Math.PI * radius;
-  const fraction = target > 0 ? Math.min(1, consumed / target) : 0;
-  return (
-    <div className="relative h-48 w-48">
-      <svg viewBox="0 0 160 160" className="h-full w-full -rotate-90" aria-hidden="true">
-        <circle cx="80" cy="80" r={radius} fill="none" stroke="#e2e8f0" strokeWidth="12" />
-        <circle
-          cx="80"
-          cy="80"
-          r={radius}
-          fill="none"
-          stroke="#00704a"
-          strokeWidth="12"
-          strokeLinecap="round"
-          strokeDasharray={`${fraction * circumference} ${circumference}`}
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <p className="text-4xl font-bold">{consumed.toLocaleString()}</p>
-        <p className="text-xs text-ink-500">/ {target.toLocaleString()} kcal</p>
-        <span className="sr-only">{t.dashboard.consumed}</span>
-      </div>
-    </div>
   );
 }
 
@@ -343,9 +310,9 @@ function MacroCard({
     <section className="card p-5">
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-medium text-ink-600">{label}</p>
-        <span className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-semibold text-ink-600">{percent}%</span>
+        <span className="rounded-sm border border-line-strong px-2 py-0.5 text-xs font-medium text-ink-600">{percent}%</span>
       </div>
-      <p className="mt-2 text-2xl font-bold">
+      <p className="mt-2 num text-2xl font-normal">
         {consumed} <span className="text-sm font-medium text-ink-500">/ {target} g</span>
       </p>
       <div className="mt-3 h-2 rounded-full bg-ink-100" aria-hidden="true">
@@ -372,8 +339,8 @@ function MealChart({ entries, targets }: { entries: FoodLogEntry[]; targets: Tar
     <section className="card p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.dashboard.chronologyLabel}</p>
-          <h2 className="mt-1 font-semibold">{t.dashboard.chartTitle}</h2>
+          <p className="eyebrow">{t.dashboard.chronologyLabel}</p>
+          <h2 className="font-serif mt-1 font-normal text-lg">{t.dashboard.chartTitle}</h2>
         </div>
         <ul className="flex flex-wrap gap-4 text-xs text-ink-500">
           <li className="flex items-center gap-1.5">
@@ -381,7 +348,7 @@ function MealChart({ entries, targets }: { entries: FoodLogEntry[]; targets: Tar
             {t.dashboard.legendLogged}
           </li>
           <li className="flex items-center gap-1.5">
-            <span className="w-4 border-t-2 border-dashed border-amber-500" aria-hidden="true" />
+            <span className="w-4 border-t-2 border-dashed border-accent-500" aria-hidden="true" />
             {t.dashboard.legendTarget}
           </li>
         </ul>
@@ -392,11 +359,11 @@ function MealChart({ entries, targets }: { entries: FoodLogEntry[]; targets: Tar
             <span className="h-4 text-xs font-semibold text-ink-600">{meal.kcal > 0 ? meal.kcal.toLocaleString() : ""}</span>
             <div className="relative flex w-full flex-1 items-end">
               <div
-                className={`w-full rounded-t-lg ${meal.kcal > 0 ? "bg-brand-700" : "bg-ink-100"}`}
+                className={`w-full rounded-t-lg ${meal.kcal > 0 ? "bg-brand-500" : "bg-ink-100"}`}
                 style={{ height: `${Math.max(2, (meal.kcal / scale) * 100)}%` }}
               />
               <div
-                className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-amber-500"
+                className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-accent-500"
                 style={{ bottom: `${(meal.target / scale) * 100}%` }}
                 title={t.dashboard.dailyTarget.replace("{target}", meal.target.toLocaleString())}
                 aria-hidden="true"
@@ -418,8 +385,8 @@ function MealsSchedule({ entries }: { entries: FoodLogEntry[] }) {
     <section className="mt-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.dashboard.journalLabel}</p>
-          <h2 className="mt-1 font-semibold">{t.dashboard.mealsTitle}</h2>
+          <p className="eyebrow">{t.dashboard.journalLabel}</p>
+          <h2 className="font-serif mt-1 font-normal text-lg">{t.dashboard.mealsTitle}</h2>
         </div>
         <p className="text-xs font-semibold text-ink-600">{t.dashboard.recordedCount.replace("{done}", String(recorded))}</p>
       </div>
@@ -445,10 +412,10 @@ function MealCard({ mealType, entries }: { mealType: MealType; entries: FoodLogE
   return (
     <article className="card p-5">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.food.meals[mealType]}</p>
+        <p className="eyebrow">{t.food.meals[mealType]}</p>
         <span
-          className={`rounded-full px-2 py-0.5 text-xs font-semibold uppercase ${
-            logged ? "bg-brand-100 text-brand-800" : "bg-ink-100 text-ink-500"
+          className={`rounded-sm px-2 py-0.5 text-xs font-medium font-mono uppercase ${
+            logged ? "border border-line-strong text-brand-800" : "border-line-strong text-ink-500"
           }`}
         >
           {logged ? t.dashboard.logged : t.dashboard.notLogged}
@@ -461,15 +428,15 @@ function MealCard({ mealType, entries }: { mealType: MealType; entries: FoodLogE
           {extra > 0 && <p className="text-xs text-ink-500">{t.dashboard.moreItems.replace("{count}", String(extra))}</p>}
           <div className="mt-3 flex flex-wrap gap-2 rounded-lg bg-ink-50 p-3 text-xs font-semibold">
             <span>{kcal} kcal</span>
-            <span className="text-rose-700">P {protein} g</span>
-            <span className="text-amber-700">C {carbs} g</span>
-            <span className="text-teal-700">F {fat} g</span>
+            <span className="text-brand-700">P {protein} g</span>
+            <span className="text-accent-700">C {carbs} g</span>
+            <span className="text-ink-800">F {fat} g</span>
           </div>
         </>
       ) : (
         <div className="mt-3 flex flex-col items-start gap-3">
           <p className="text-sm text-ink-500">{t.food.emptyMeal}</p>
-          <Link to="/food-tracking" className="rounded-lg border border-brand-700 px-3 py-1.5 text-xs font-semibold text-brand-800 hover:bg-brand-50">
+          <Link to="/food-tracking" className="rounded-lg border border-brand-700 px-3 py-1.5 text-xs font-semibold text-brand-800 hover:bg-ink-100">
             {t.common.logMeal}
           </Link>
         </div>

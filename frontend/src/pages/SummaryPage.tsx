@@ -51,7 +51,7 @@ export default function SummaryPage() {
         {result && result.loggedDays === 0 && <p className="mt-4 text-sm text-ink-600">{s.noData}</p>}
 
         {result && result.loggedDays > 0 && (
-          <div className="mt-5 rounded-xl bg-brand-50/60 p-5 ring-1 ring-ink-200">
+          <div className="mt-5 rounded-xl bg-ink-100 p-5 border border-line-strong">
             <p className="text-xs text-ink-500">
               {s.basedOn.replace("{count}", String(result.loggedDays))} · {new Date(result.generatedAt).toLocaleString()}
             </p>

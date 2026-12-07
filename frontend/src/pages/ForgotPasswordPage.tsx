@@ -35,7 +35,7 @@ export default function ForgotPasswordPage() {
   return (
     <AuthLayout>
       <div className="card w-full p-6 sm:p-8">
-        <h1 className="text-2xl font-semibold">Forgot password?</h1>
+        <h1 className="num text-2xl font-normal">Forgot password?</h1>
         <p className="mt-1 text-sm text-ink-600">
           Enter your email. We will send you a 6-digit code to set a new password.
         </p>

@@ -19,14 +19,9 @@ function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
-function SoonChip({ label }: { label: string }) {
-  const { t } = useI18n();
-  return (
-    <span className="flex items-center gap-1.5 rounded-full bg-ink-100 px-2.5 py-1 text-xs text-ink-500">
-      {label}
-      <span className="text-xs font-medium uppercase">{t.common.comingSoon}</span>
-    </span>
-  );
+/** Placeholder for a feature that is not built yet: renders nothing, so the UI only shows what works. */
+function SoonChip(_props: { label: string }) {
+  return null;
 }
 
 /** Quick entry: the user types calories and macros directly, without a food from the database. */
@@ -105,8 +100,8 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
           className="input mt-1"
         />
 
-        <div className="mt-4 rounded-2xl bg-ink-50 p-4 ring-1 ring-ink-200">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.quickEntry.kcalLabel}</p>
+        <div className="mt-4 rounded-2xl bg-ink-50 p-4 border border-line-strong">
+          <p className="eyebrow">{t.quickEntry.kcalLabel}</p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-baseline gap-2">
               <input
@@ -114,7 +109,7 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
                 inputMode="decimal"
                 value={kcalText}
                 onChange={(event) => setKcalText(event.target.value)}
-                className="input w-40 text-3xl font-bold"
+                className="input w-40 num text-3xl font-normal"
               />
               <span className="text-sm text-ink-500">kcal</span>
             </div>
@@ -135,7 +130,7 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {macroFields.map((field) => (
-            <div key={field.id} className="rounded-xl bg-white p-4 ring-1 ring-ink-200">
+            <div key={field.id} className="rounded-xl bg-white p-4 border border-line-strong">
               <div className="flex items-center justify-between gap-2">
                 <label htmlFor={field.id} className="text-sm font-medium text-ink-700">
                   {field.label}
@@ -164,7 +159,7 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
         </div>
 
         {hasMacros && kcal > 0 && (
-          <div className="mt-4 rounded-xl bg-brand-50 p-4 text-sm text-brand-900">
+          <div className="mt-4 rounded-xl bg-ink-100 p-4 text-sm text-brand-900">
             <p className="font-semibold">{t.quickEntry.plausibilityTitle}</p>
             <p className="mt-1">
               {t.quickEntry.plausibilityText

@@ -48,7 +48,7 @@ export default function LoginPage() {
   return (
     <AuthLayout>
       <div className="card w-full p-6 sm:p-8">
-        <h1 className="text-2xl font-semibold">Welcome back</h1>
+        <h1 className="num text-2xl font-normal">Welcome back</h1>
         <p className="mt-1 text-sm text-ink-600">Log in to view today's nutrition targets and meal plans.</p>
 
         <div className="mt-6 space-y-5">

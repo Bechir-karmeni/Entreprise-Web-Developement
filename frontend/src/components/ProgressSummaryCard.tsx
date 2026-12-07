@@ -41,7 +41,7 @@ export default function ProgressSummaryCard() {
   return (
     <section className="card p-5">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-semibold">{p.title}</h2>
+        <h2 className="font-serif font-normal text-lg">{p.title}</h2>
         <Link to="/progress" className="text-sm font-medium text-brand-700 hover:underline">{p.open}</Link>
       </div>
       {!summary ? (
