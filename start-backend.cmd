@@ -89,7 +89,7 @@ echo Starting the backend on http://localhost:8080 ...
 echo The 6-digit sign-up code is printed in this window (MAIL_MODE=log).
 cd backend
 rem The output is also saved to backend.log, so check-setup.cmd can show the last lines.
-powershell -NoProfile -ExecutionPolicy Bypass -Command "& mvn spring-boot:run 2>&1 | ForEach-Object { \"$_\" } | Tee-Object -FilePath '..\backend.log'"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-Content -LiteralPath '..\backend.log' -Value '' -Encoding UTF8; & mvn spring-boot:run 2>&1 | ForEach-Object { $l = \"$_\"; $l; Add-Content -LiteralPath '..\backend.log' -Value $l -Encoding UTF8 }"
 echo.
 echo If you see "password authentication failed": the database was created earlier with another password.
 echo Reset it (this deletes the local data):  docker compose down -v   and run this file again.

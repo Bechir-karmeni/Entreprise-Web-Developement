@@ -36,7 +36,8 @@ The browser only talks to this backend. Every outside service (Google sign-in, O
 2. Double-click `start-backend.cmd` in the project folder. The first time, it creates `.env` with local settings (random secrets, `MAIL_MODE=log`), starts PostgreSQL in Docker and runs the backend on http://localhost:8080. Keep the window open.
 3. Double-click `start-frontend.cmd`. Keep this window open too.
 4. Open http://localhost:5173. When you sign up, the 6-digit code appears in the backend window.
-5. Something wrong? Double-click `check-setup.cmd` and send its output: it shows the code version, Docker, port 8080, the backend answer, the .env settings (without secrets) and the last backend log lines.
+5. The sign-up code: double-click `show-code.cmd` (development mode prints codes instead of emailing them).
+6. Something wrong? Double-click `check-setup.cmd` and send its output: it shows the code version, Docker, port 8080, the backend answer, the .env settings (without secrets) and the last backend log lines.
 
 ### Manual setup (any system)
 
