@@ -1,24 +1,34 @@
 import { authApi } from "./authApi";
 import { ApiError, request } from "./http";
-import { readSession, writeSession } from "../auth/session";
+
+let refreshing: Promise<unknown> | null = null;
+
+/** Asks for new cookies once, even when several requests fail with 401 at the same time. */
+export function refreshSession(): Promise<unknown> {
+  if (!refreshing) {
+    refreshing = authApi.refresh().finally(() => {
+      refreshing = null;
+    });
+  }
+  return refreshing;
+}
 
 /**
- * Calls a protected endpoint with the stored access token.
- * If the token has expired (401), it uses the refresh token once and retries the request.
+ * Calls a protected endpoint. The access cookie is sent automatically.
+ * If it has expired (401), the refresh cookie is used once and the request is retried.
  */
 export async function authedRequest<T>(path: string, options: { method?: string; body?: unknown } = {}): Promise<T> {
-  const session = readSession();
-  if (!session) {
-    throw new ApiError(401, "Please log in again.");
-  }
   try {
-    return await request<T>(path, { ...options, token: session.accessToken });
+    return await request<T>(path, options);
   } catch (error) {
     if (!(error instanceof ApiError) || error.status !== 401) {
       throw error;
     }
-    const refreshed = await authApi.refresh(session.refreshToken);
-    writeSession(refreshed);
-    return request<T>(path, { ...options, token: refreshed.accessToken });
+    try {
+      await refreshSession();
+    } catch {
+      throw new ApiError(401, "Please log in again.");
+    }
+    return request<T>(path, options);
   }
 }

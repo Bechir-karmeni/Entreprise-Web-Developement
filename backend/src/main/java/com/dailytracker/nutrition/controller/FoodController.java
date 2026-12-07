@@ -2,10 +2,12 @@ package com.dailytracker.nutrition.controller;
 
 import com.dailytracker.nutrition.dto.CustomFoodRequest;
 import com.dailytracker.nutrition.dto.FoodResponse;
+import com.dailytracker.nutrition.dto.RecentScanResponse;
 import com.dailytracker.nutrition.dto.PageResponse;
 import com.dailytracker.nutrition.food.FoodScope;
 import com.dailytracker.nutrition.service.ExternalFoodService;
 import com.dailytracker.nutrition.service.FoodFavoriteService;
+import com.dailytracker.nutrition.service.RecentScanService;
 import com.dailytracker.nutrition.service.FoodService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -31,18 +33,28 @@ public class FoodController {
     private final FoodService foodService;
     private final ExternalFoodService externalFoodService;
     private final FoodFavoriteService favoriteService;
+    private final RecentScanService recentScanService;
 
     public FoodController(FoodService foodService, ExternalFoodService externalFoodService,
-                          FoodFavoriteService favoriteService) {
+                          FoodFavoriteService favoriteService, RecentScanService recentScanService) {
         this.foodService = foodService;
         this.externalFoodService = externalFoodService;
         this.favoriteService = favoriteService;
+        this.recentScanService = recentScanService;
     }
 
     /** Looks up a product by its barcode in Open Food Facts, saves it, and returns it. */
     @GetMapping("/barcode/{code}")
-    public FoodResponse barcode(@PathVariable String code) {
-        return externalFoodService.lookupBarcode(code);
+    public FoodResponse barcode(@AuthenticationPrincipal UUID userId, @PathVariable String code) {
+        FoodResponse food = externalFoodService.lookupBarcode(code);
+        recentScanService.record(userId, food.id(), code.replaceAll("\\D", ""));
+        return food;
+    }
+
+    /** The last products this user found by barcode, newest first. */
+    @GetMapping("/recent-scans")
+    public List<RecentScanResponse> recentScans(@AuthenticationPrincipal UUID userId) {
+        return recentScanService.list(userId);
     }
 
     /** The user's starred foods, most recently starred first. */

@@ -5,12 +5,9 @@ export interface UserSummary {
   email: string;
 }
 
-export interface AuthResponse {
-  accessToken: string;
-  refreshToken: string;
-  tokenType: string;
-  expiresIn: number;
-  user: UserSummary;
+/** Sign-in options the backend has switched on. */
+export interface AuthProviders {
+  google: boolean;
 }
 
 export interface RegisterInput {

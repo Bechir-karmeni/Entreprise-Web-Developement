@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../components/AuthLayout";
 import { FormField, PasswordField } from "../components/FormField";
-import { Divider, SocialButtons } from "../components/SocialButtons";
+import { SocialButtons } from "../components/SocialButtons";
 import { ApiError } from "../api/http";
 import { useAuth } from "../auth/useAuth";
 import { BoltIcon, LockIcon, MailIcon, SparkleIcon } from "../components/icons";
@@ -55,8 +55,7 @@ export default function LoginPage() {
         <p className="mt-1 text-sm text-slate-600">Log in to view today's nutrition targets and meal plans.</p>
 
         <div className="mt-6 space-y-5">
-          <SocialButtons verb="" />
-          <Divider>Or continue with email</Divider>
+          <SocialButtons label="Continue with Google" divider="Or continue with email" />
 
           <form noValidate onSubmit={handleSubmit} className="space-y-5">
             <FormField

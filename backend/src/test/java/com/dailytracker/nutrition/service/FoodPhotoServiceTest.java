@@ -37,4 +37,19 @@ class FoodPhotoServiceTest {
     void replyThatIsNotJsonIsReportedAsUnavailable() {
         assertThrows(ExternalServiceUnavailableException.class, () -> FoodPhotoService.parse("I see a sandwich."));
     }
+
+    @Test
+    void pantryReplyGivesUniqueTrimmedNames() {
+        List<String> names = FoodPhotoService.parsePantry("""
+                ```json
+                {"items": [" eggs ", "Milk", "milk", "", "tomatoes"]}
+                ```
+                """);
+        assertEquals(List.of("eggs", "Milk", "tomatoes"), names);
+    }
+
+    @Test
+    void pantryReplyWithoutJsonIsRejected() {
+        assertThrows(ExternalServiceUnavailableException.class, () -> FoodPhotoService.parsePantry("A fridge with eggs."));
+    }
 }

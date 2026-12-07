@@ -8,7 +8,7 @@ import { shoppingApi } from "../api/shoppingApi";
 import { nutritionApi } from "../api/nutritionApi";
 import { useI18n } from "../i18n/useI18n";
 import { useFoodLogChanged } from "../lib/foodEvents";
-import { addRecentScan, readRecentScans, withBarcode, writeRecentScans, type RecentScan } from "../lib/recentScans";
+import { addRecentScan, withBarcode, type RecentScan } from "../lib/recentScans";
 import type { Messages } from "../i18n/en";
 import { MEAL_ORDER, defaultMealFor, formatAllergen, localDateIso, parseAmount } from "../lib/foodLog";
 import type { DayLog, FoodItem, FoodSource, MealType } from "../types/food";
@@ -45,7 +45,7 @@ export default function FoodTrackingPage() {
   const [shoppingNotice, setShoppingNotice] = useState<string | null>(null);
   const [addingToShopping, setAddingToShopping] = useState(false);
   const [scanning, setScanning] = useState(false);
-  const [recentScans, setRecentScans] = useState<RecentScan[]>(() => readRecentScans());
+  const [recentScans, setRecentScans] = useState<RecentScan[]>([]);
   const [favorites, setFavorites] = useState<FoodItem[]>([]);
   const [localResults, setLocalResults] = useState<FoodItem[]>([]);
   const [onlineResults, setOnlineResults] = useState<FoodItem[] | null>(null);
@@ -84,6 +84,10 @@ export default function FoodTrackingPage() {
       .favorites()
       .then(setFavorites)
       .catch(() => setFavorites([]));
+    foodApi
+      .recentScans()
+      .then(setRecentScans)
+      .catch(() => setRecentScans([]));
     // Loaded once for today's date; the page is not reloaded when the date changes.
   }, []);
 
@@ -153,9 +157,8 @@ export default function FoodTrackingPage() {
       setOnlineResults([food]);
       setScannedBarcode(digits);
       setShoppingNotice(null);
-      const next = addRecentScan(recentScans, withBarcode(food, digits));
-      setRecentScans(next);
-      writeRecentScans(next);
+      // The server has recorded the scan; show it at once without another request.
+      setRecentScans((current) => addRecentScan(current, withBarcode(food, digits)));
     } catch (error) {
       setOnlineResults(null);
       setScannedBarcode(null);

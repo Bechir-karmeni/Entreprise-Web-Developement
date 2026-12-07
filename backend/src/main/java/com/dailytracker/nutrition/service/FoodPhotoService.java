@@ -41,6 +41,16 @@ public class FoodPhotoService {
             - Do not add any text outside the JSON.
             """;
 
+    private static final int MAX_PANTRY_ITEMS = 15;
+    private static final String PANTRY_PROMPT = """
+            You list the food in a photo of a fridge, pantry or shopping bag for a nutrition app.
+            Reply with only JSON in this shape: {"items": ["...", "..."]}
+            - One short, generic food name per item (for example "eggs", "milk", "tomatoes"), no brands, no amounts.
+            - Name each item in the language named in the message.
+            - Only list food you can clearly see. If no food is visible, reply with {"items": []}.
+            - Do not add any text outside the JSON.
+            """;
+
     private final GeminiClient gemini;
     private final AnalysisCooldown cooldown;
 
@@ -62,6 +72,44 @@ public class FoodPhotoService {
                 "Write the food names in " + language + ". Analyse this meal photo.",
                 request.mimeType(), request.imageBase64());
         return parse(reply);
+    }
+
+    /** Lists the foods visible in a fridge or pantry photo. The photo is sent to the AI service and not stored. */
+    public List<String> detectPantry(UUID userId, FoodPhotoRequest request) {
+        if (!gemini.isConfigured()) {
+            throw new ExternalServiceUnavailableException("The AI photo scan is not set up yet.");
+        }
+        if (request.imageBase64().length() > MAX_IMAGE_CHARS) {
+            throw new InvalidRequestException("This photo is too large. Please use a smaller one.");
+        }
+        cooldown.requireAllowed(userId, "photo", PHOTO_WAIT, "Please wait a few seconds before scanning another photo.");
+        String language = "de".equals(request.language()) ? "German" : "English";
+        String reply = gemini.completeJsonWithImage(PANTRY_PROMPT,
+                "Write the food names in " + language + ". List the food in this photo.",
+                request.mimeType(), request.imageBase64());
+        return parsePantry(reply);
+    }
+
+    /** Reads the pantry JSON: unique, trimmed names, at most 15. */
+    static List<String> parsePantry(String reply) {
+        JsonNode root;
+        try {
+            root = JSON.readTree(stripFence(reply));
+        } catch (JsonProcessingException | IllegalArgumentException e) {
+            throw new ExternalServiceUnavailableException("The AI could not read this photo. Please try another one.");
+        }
+        List<String> names = new ArrayList<>();
+        for (JsonNode node : root.path("items")) {
+            String name = truncate(node.asText("").trim(), MAX_NAME);
+            boolean duplicate = names.stream().anyMatch(existing -> existing.equalsIgnoreCase(name));
+            if (!name.isEmpty() && !duplicate) {
+                names.add(name);
+            }
+            if (names.size() >= MAX_PANTRY_ITEMS) {
+                break;
+            }
+        }
+        return names;
     }
 
     /** Reads the model's JSON. Items without a name or with odd numbers are skipped or clamped. */

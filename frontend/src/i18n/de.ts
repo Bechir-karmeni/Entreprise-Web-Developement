@@ -419,7 +419,7 @@ export const de: Messages = {
   },
   pantry: {
     title: "Vorratsscanner",
-    text: "Fotografiere deinen Kühlschrank oder Vorratsschrank. Wir finden die Lebensmittel auf deinem Gerät, und du wählst aus.",
+    text: "Fotografiere deinen Kühlschrank oder Vorratsschrank. Die KI listet die Lebensmittel, die sie sieht, und du wählst aus.",
     choose: "Foto wählen",
     scan: "Foto scannen",
     scanning: "Wird gescannt…",
@@ -430,9 +430,8 @@ export const de: Messages = {
     added: "{count} Lebensmittel in deinen Kühlschrank übernommen.",
     addFailed: "{count} Lebensmittel wurden vor dem Fehler übernommen.",
     unreadable: "Dieses Foto konnte nicht gelesen werden. Verwende ein JPEG-, PNG- oder WebP-Bild.",
-    privacy: "Das Foto verlässt dein Gerät nicht und wird nicht gespeichert.",
-    firstRun: "Der erste Scan lädt das Lebensmittel-Modell herunter. Das kann eine Minute dauern.",
-    modelFailed: "Das Lebensmittel-Modell konnte nicht geladen werden. Prüfe deine Internetverbindung und versuche es erneut.",
+    privacy: "Das Foto geht für den Scan an unseren Server und wird nicht gespeichert.",
+    modelFailed: "Der Scan hat nicht geklappt. Versuche es in ein paar Sekunden erneut.",
   },
   dashboardProgress: {
     title: "Fortschritt",

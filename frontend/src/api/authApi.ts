@@ -1,6 +1,6 @@
 import { request } from "./http";
 import type {
-  AuthResponse,
+  AuthProviders,
   LoginInput,
   PendingVerification,
   RegisterInput,
@@ -14,27 +14,24 @@ export const authApi = {
     request<PendingVerification>("/auth/register", { method: "POST", body: input }),
 
   verifyEmail: (input: VerifyEmailInput) =>
-    request<AuthResponse>("/auth/verify-email", { method: "POST", body: input }),
+    request<UserSummary>("/auth/verify-email", { method: "POST", body: input }),
 
   resendCode: (email: string) =>
     request<void>("/auth/resend-code", { method: "POST", body: { email } }),
 
-  /** Google sign-in, step 1: sends the Google ID token; the backend emails a sign-in code. */
-  googleSignIn: (idToken: string) =>
-    request<PendingVerification>("/auth/google", { method: "POST", body: { idToken } }),
+  providers: () => request<AuthProviders>("/auth/providers"),
 
-  /** Google sign-in, step 2: the emailed sign-in code gives the tokens. */
+  /** Google sign-in, last step: the emailed sign-in code signs the user in. */
   googleVerify: (input: VerifyEmailInput) =>
-    request<AuthResponse>("/auth/google/verify", { method: "POST", body: input }),
+    request<UserSummary>("/auth/google/verify", { method: "POST", body: input }),
 
   googleResend: (email: string) =>
     request<void>("/auth/google/resend", { method: "POST", body: { email } }),
 
   login: (input: LoginInput) =>
-    request<AuthResponse>("/auth/login", { method: "POST", body: input }),
+    request<UserSummary>("/auth/login", { method: "POST", body: input }),
 
-  refresh: (refreshToken: string) =>
-    request<AuthResponse>("/auth/refresh", { method: "POST", body: { refreshToken } }),
+  refresh: () => request<UserSummary>("/auth/refresh", { method: "POST" }),
 
   logout: () => request<void>("/auth/logout", { method: "POST" }),
 
@@ -46,6 +43,5 @@ export const authApi = {
   resetPassword: (input: ResetPasswordInput) =>
     request<void>("/auth/password/reset", { method: "POST", body: input }),
 
-  me: (accessToken: string) =>
-    request<UserSummary>("/users/me", { token: accessToken }),
+  me: () => request<UserSummary>("/users/me"),
 };

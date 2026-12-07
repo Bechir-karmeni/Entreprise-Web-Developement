@@ -2,6 +2,7 @@ package com.dailytracker.nutrition.config;
 
 import com.dailytracker.nutrition.dto.UserSummary;
 import com.dailytracker.nutrition.exception.ApiErrorResponse;
+import com.dailytracker.nutrition.security.CsrfHeaderFilter;
 import com.dailytracker.nutrition.security.JwtAuthenticationFilter;
 import com.dailytracker.nutrition.security.JwtService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -37,7 +38,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService, ObjectMapper objectMapper)
             throws Exception {
         http
-                .csrf(AbstractHttpConfigurer::disable)          // stateless JWT API: no browser session cookies
+                // Spring's CSRF tokens are off; CsrfHeaderFilter protects the cookie-based login instead.
+                .csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
@@ -45,6 +47,7 @@ public class SecurityConfig {
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, authException) ->
                         writeError(response, HttpStatus.UNAUTHORIZED, "Authentication required.", objectMapper)))
+                .addFilterBefore(new CsrfHeaderFilter(objectMapper), UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
@@ -65,7 +68,7 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(allowedOrigins);
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Requested-With"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", configuration);
         return source;

@@ -1,28 +1,10 @@
 import { useCallback, useState } from "react";
+import { preferencesApi } from "../api/preferencesApi";
 import { todayApi } from "../api/todayApi";
 import { useFoodLogChanged } from "../lib/foodEvents";
 import { localDateIso } from "../lib/foodLog";
 import { toLunchSuggestion, type LunchSuggestion } from "../lib/lunchSuggestion";
 import { LunchSuggestionPopup } from "./LunchSuggestionPopup";
-
-const DISMISSED_KEY = "nutriday.lunchTip.dismissedOn";
-
-/** Remembers, per browser, the day on which the user closed the tip. Storage may be blocked, so every access is guarded. */
-function isDismissedOn(today: string): boolean {
-  try {
-    return window.localStorage.getItem(DISMISSED_KEY) === today;
-  } catch {
-    return false;
-  }
-}
-
-function rememberDismissed(today: string): void {
-  try {
-    window.localStorage.setItem(DISMISSED_KEY, today);
-  } catch {
-    // Storage is unavailable: the tip may appear again on the next change, which is acceptable.
-  }
-}
 
 /**
  * Shows a lunch suggestion after breakfast is logged today and lunch is still empty.
@@ -34,11 +16,13 @@ export function LunchSuggestionHost() {
 
   const checkDay = useCallback(async () => {
     const today = localDateIso(new Date());
-    if (isDismissedOn(today)) {
-      setSuggestion(null);
-      return;
-    }
     try {
+      // The day the tip was closed is saved on the server, so it stays closed on every device.
+      const preferences = await preferencesApi.get();
+      if (preferences.lunchTipDismissedOn === today) {
+        setSuggestion(null);
+        return;
+      }
       const data = await todayApi.get(today);
       setSuggestion(data.lunchSuggestion ? toLunchSuggestion(data.lunchSuggestion) : null);
     } catch {
@@ -51,8 +35,10 @@ export function LunchSuggestionHost() {
   });
 
   function dismiss() {
-    rememberDismissed(localDateIso(new Date()));
     setSuggestion(null);
+    preferencesApi.update({ lunchTipDismissedOn: localDateIso(new Date()) }).catch(() => {
+      // Not saved: the tip may appear again after the next food-log change, which is acceptable.
+    });
   }
 
   if (!suggestion) return null;

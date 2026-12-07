@@ -13,20 +13,24 @@ export class ApiError extends Error {
 
 interface RequestOptions extends Omit<RequestInit, "body"> {
   body?: unknown;
-  token?: string;
 }
 
-/** Calls the backend under /api (proxied to http://localhost:8080 by Vite in development). */
+/**
+ * Calls the backend under /api (proxied to http://localhost:8080 by Vite in development).
+ * The login lives in httpOnly cookies that the browser sends by itself; scripts never see the tokens.
+ * The X-Requested-With header is required by the backend for every change (CSRF protection).
+ */
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { body, token, headers, ...rest } = options;
+  const { body, headers, ...rest } = options;
 
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       ...rest,
+      credentials: "same-origin",
       headers: {
         "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        "X-Requested-With": "NutriDay",
         ...headers,
       },
       body: body === undefined ? undefined : JSON.stringify(body),

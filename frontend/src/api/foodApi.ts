@@ -1,4 +1,5 @@
 import { authedRequest } from "./authedRequest";
+import { withBarcode, type RecentScan } from "../lib/recentScans";
 import type {
   CustomFoodInput,
   DayLog,
@@ -48,6 +49,12 @@ export const foodApi = {
     authedRequest<void>(`/foods/${id}/favorite`, { method: favorite ? "PUT" : "DELETE" }),
   /** Looks up a product by barcode (6 to 14 digits). The server saves it so it can be logged. */
   barcode: (code: string) => authedRequest<FoodItem>(`/foods/barcode/${encodeURIComponent(code)}`),
+
+  /** The last products found by barcode, newest first. The server records each successful lookup. */
+  recentScans: async (): Promise<RecentScan[]> => {
+    const scans = await authedRequest<Array<{ food: FoodItem; barcode: string }>>("/foods/recent-scans");
+    return scans.map((scan) => withBarcode(scan.food, scan.barcode));
+  },
   /** Totals per day from `from` to `to` (inclusive, at most one year). */
   range: (from: string, to: string) => authedRequest<DailyTotal[]>(`/food-log/range?from=${from}&to=${to}`),
   getDay: (date: string) => authedRequest<DayLog>(`/food-log?date=${date}`),

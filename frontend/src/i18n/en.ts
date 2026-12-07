@@ -416,7 +416,7 @@ export const en = {
   },
   pantry: {
     title: "Pantry scanner",
-    text: "Take a photo of your fridge or pantry. We find the food on your device, and you choose what to keep.",
+    text: "Take a photo of your fridge or pantry. The AI lists the food it sees, and you choose what to keep.",
     choose: "Choose photo",
     scan: "Scan photo",
     scanning: "Scanning…",
@@ -427,9 +427,8 @@ export const en = {
     added: "Added {count} items to your fridge.",
     addFailed: "Added {count} items before the error.",
     unreadable: "This photo could not be read. Use a JPEG, PNG or WebP image.",
-    privacy: "The photo never leaves your device and is not saved.",
-    firstRun: "The first scan downloads the food model. This can take a minute.",
-    modelFailed: "The food model could not be loaded. Check your internet connection and try again.",
+    privacy: "The photo goes to our server for the scan and is not saved.",
+    modelFailed: "The scan did not work. Try again in a few seconds.",
   },
   dashboardProgress: {
     title: "Progress",

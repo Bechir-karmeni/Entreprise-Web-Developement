@@ -1,5 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from "react";
-import { detectFoods } from "../lib/fridgeVision";
+import { ApiError } from "../api/http";
 import { fridgeApi } from "../api/recommendationApi";
 import { useI18n } from "../i18n/useI18n";
 
@@ -17,7 +17,7 @@ interface Notice {
   text: string;
 }
 
-/** Shrinks the photo in the browser, so the model works on a small image. */
+/** Shrinks the photo in the browser, so a small image is uploaded. */
 async function shrink(file: File): Promise<Blob> {
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
@@ -35,8 +35,18 @@ async function shrink(file: File): Promise<Blob> {
   );
 }
 
+/** Base64 without the "data:...;base64," prefix, as the backend expects. */
+function toBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1] ?? "");
+    reader.onerror = () => reject(new Error("read"));
+    reader.readAsDataURL(blob);
+  });
+}
+
 export default function PantryScanner() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const p = t.pantry;
   const [preview, setPreview] = useState<string | null>(null);
   const [detected, setDetected] = useState<Detected[]>([]);
@@ -70,11 +80,12 @@ export default function PantryScanner() {
     setScanning(true);
     setNotice(null);
     try {
-      const items = await detectFoods(preview);
+      const blob = await fetch(preview).then((response) => response.blob());
+      const items = await fridgeApi.scan({ imageBase64: await toBase64(blob), mimeType: "image/jpeg", language });
       setDetected(items.map((name) => ({ name, checked: true })));
       if (items.length === 0) setNotice({ tone: "ok", text: p.nothingFound });
-    } catch {
-      setNotice({ tone: "error", text: p.modelFailed });
+    } catch (error) {
+      setNotice({ tone: "error", text: error instanceof ApiError && error.status !== 0 ? error.message : p.modelFailed });
     } finally {
       setScanning(false);
     }
@@ -131,7 +142,6 @@ export default function PantryScanner() {
         </button>
       </div>
       <p className="mt-2 text-xs text-slate-500">{p.privacy}</p>
-      {scanning && <p className="mt-2 text-xs text-slate-500">{p.firstRun}</p>}
 
       {preview && <img src={preview} alt="" className="mt-4 max-h-60 rounded-lg object-contain" />}
 

@@ -33,9 +33,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
+        // The browser sends the token in the httpOnly cookie; the Authorization header still works for API tools.
         String header = request.getHeader(HttpHeaders.AUTHORIZATION);
-        if (header != null && header.startsWith(BEARER_PREFIX)) {
-            String token = header.substring(BEARER_PREFIX.length());
+        String token = header != null && header.startsWith(BEARER_PREFIX)
+                ? header.substring(BEARER_PREFIX.length())
+                : AuthCookies.read(request, AuthCookies.ACCESS).orElse(null);
+        if (token != null) {
             try {
                 UUID userId = jwtService.extractAccessUserId(token);
                 UsernamePasswordAuthenticationToken authentication =

@@ -1,107 +1,74 @@
-import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { authApi } from "../api/authApi";
-import { ApiError } from "../api/http";
 
-const GOOGLE_SCRIPT = "https://accounts.google.com/gsi/client";
-/** Public OAuth client ID from Google Cloud Console. Set VITE_GOOGLE_CLIENT_ID in frontend/.env. */
-const GOOGLE_CLIENT_ID = String(import.meta.env.VITE_GOOGLE_CLIENT_ID ?? "");
-
-interface GoogleCredentialResponse {
-  credential: string;
-}
-
-interface GoogleIdApi {
-  initialize: (config: { client_id: string; callback: (response: GoogleCredentialResponse) => void }) => void;
-  renderButton: (parent: HTMLElement, options: { theme?: string; size?: string; text?: string; shape?: string; width?: number }) => void;
-}
-
-declare global {
-  interface Window {
-    google?: { accounts: { id: GoogleIdApi } };
-  }
-}
-
-/** Loads Google's sign-in script once. */
-function loadGoogleScript(): Promise<void> {
-  if (window.google?.accounts?.id) return Promise.resolve();
-  return new Promise((resolve, reject) => {
-    const script = document.querySelector<HTMLScriptElement>(`script[src="${GOOGLE_SCRIPT}"]`) ?? document.createElement("script");
-    if (!script.src) {
-      script.src = GOOGLE_SCRIPT;
-      script.async = true;
-      document.head.appendChild(script);
-    }
-    script.addEventListener("load", () => resolve());
-    script.addEventListener("error", () => reject(new Error("Google sign-in script could not be loaded.")));
-  });
-}
+const GOOGLE_ERRORS: Record<string, string> = {
+  google: "Google sign-in failed. Please try again.",
+  "google-off": "Google sign-in is not set up yet.",
+};
 
 /**
- * "Google" sign-in. Google's button picks the account; the backend then emails a sign-in code,
- * and the user enters it on the verification page.
+ * "Continue with Google". The link opens the backend, which sends the browser to Google and back.
+ * The backend exchanges Google's code and emails a sign-in code; no Google script runs in this app.
+ * Shown only when the backend has Google sign-in switched on; the divider below it goes with it.
  */
-export function SocialButtons({ verb }: { verb: "Sign up with" | "" }) {
-  const navigate = useNavigate();
-  const buttonRef = useRef<HTMLDivElement>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+export function SocialButtons({ label, divider }: { label: string; divider: string }) {
+  const [params] = useSearchParams();
+  const [enabled, setEnabled] = useState(false);
+  const error = GOOGLE_ERRORS[params.get("error") ?? ""];
 
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID) {
-      setNotice("Google sign-in is not set up yet.");
-      return;
-    }
     let active = true;
-    loadGoogleScript()
-      .then(() => {
-        if (!active || !buttonRef.current || !window.google) return;
-        window.google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          callback: (response) => {
-            void handleCredential(response.credential);
-          },
-        });
-        window.google.accounts.id.renderButton(buttonRef.current, {
-          theme: "outline",
-          size: "large",
-          text: verb ? "signup_with" : "signin_with",
-          shape: "pill",
-          width: buttonRef.current.clientWidth,
-        });
+    authApi
+      .providers()
+      .then((providers) => {
+        if (active) setEnabled(providers.google);
       })
       .catch(() => {
-        if (active) setNotice("Google sign-in could not be loaded. Check your connection.");
+        if (active) setEnabled(false);
       });
     return () => {
       active = false;
     };
-    // handleCredential only uses navigate, which is stable.
-  }, [verb]);
+  }, []);
 
-  async function handleCredential(idToken: string) {
-    setNotice(null);
-    try {
-      const pending = await authApi.googleSignIn(idToken);
-      navigate(`/verify-email?email=${encodeURIComponent(pending.email)}&mode=google`);
-    } catch (error) {
-      setNotice(error instanceof ApiError ? error.message : "Google sign-in failed. Please try again.");
-    }
-  }
+  if (!enabled && !error) return null;
 
   return (
-    <div className="space-y-3">
-      <div ref={buttonRef} className="flex min-h-11 justify-center" />
-      {notice && <p role="status" className="text-center text-xs text-slate-500">{notice}</p>}
+    <div className="space-y-5">
+      {enabled && (
+        <a href="/api/auth/google/start" className="btn-secondary w-full">
+          <GoogleMark />
+          {label}
+        </a>
+      )}
+      {error && (
+        <p role="alert" className="alert-error">
+          {error}
+        </p>
+      )}
+      {enabled && <Divider>{divider}</Divider>}
     </div>
+  );
+}
+
+function GoogleMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+      <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z" />
+      <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z" />
+      <path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z" />
+      <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z" />
+    </svg>
   );
 }
 
 export function Divider({ children }: { children: string }) {
   return (
-    <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-wide text-slate-400">
-      <span className="h-px flex-1 bg-slate-200" />
+    <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-wide text-ink-500">
+      <span className="h-px flex-1 bg-line" />
       {children}
-      <span className="h-px flex-1 bg-slate-200" />
+      <span className="h-px flex-1 bg-line" />
     </div>
   );
 }

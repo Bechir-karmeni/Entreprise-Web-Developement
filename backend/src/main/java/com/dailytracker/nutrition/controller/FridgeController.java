@@ -1,7 +1,9 @@
 package com.dailytracker.nutrition.controller;
 
+import com.dailytracker.nutrition.dto.FoodPhotoRequest;
 import com.dailytracker.nutrition.dto.FridgeItemRequest;
 import com.dailytracker.nutrition.dto.FridgeItemResponse;
+import com.dailytracker.nutrition.service.FoodPhotoService;
 import com.dailytracker.nutrition.service.FridgeService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -23,9 +25,17 @@ import java.util.UUID;
 public class FridgeController {
 
     private final FridgeService fridge;
+    private final FoodPhotoService photos;
 
-    public FridgeController(FridgeService fridge) {
+    public FridgeController(FridgeService fridge, FoodPhotoService photos) {
         this.fridge = fridge;
+        this.photos = photos;
+    }
+
+    /** Names the foods in a fridge or pantry photo. The user then chooses which ones to keep. */
+    @PostMapping("/scan")
+    public List<String> scan(@AuthenticationPrincipal UUID userId, @Valid @RequestBody FoodPhotoRequest request) {
+        return photos.detectPantry(userId, request);
     }
 
     @GetMapping

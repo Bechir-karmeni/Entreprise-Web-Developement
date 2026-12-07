@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../components/AuthLayout";
 import { FormField, PasswordField } from "../components/FormField";
 import { PasswordStrength } from "../components/PasswordStrength";
-import { Divider, SocialButtons } from "../components/SocialButtons";
+import { SocialButtons } from "../components/SocialButtons";
 import { ApiError } from "../api/http";
 import { useAuth } from "../auth/useAuth";
 import {
@@ -88,8 +88,7 @@ export default function SignUpPage() {
         <p className="mt-1 text-sm text-slate-600">Start your 14-day personalized nutrition trial. No credit card required.</p>
 
         <div className="mt-6 space-y-5">
-          <SocialButtons verb="Sign up with" />
-          <Divider>Or sign up with email</Divider>
+          <SocialButtons label="Sign up with Google" divider="Or sign up with email" />
 
           <form noValidate onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
