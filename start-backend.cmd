@@ -31,24 +31,29 @@ if errorlevel 1 (
 )
 rem An older backend container from "docker compose up -d" would keep port 8080 busy.
 docker compose stop backend >nul 2>nul
+docker compose rm -f backend >nul 2>nul
 echo Waiting for the database...
 timeout /t 5 /nobreak >nul
 
 :run
 rem Port 8080 must be free, otherwise an older backend keeps answering the website.
-set "PORTPID="
-for /f "tokens=5" %%p in ('netstat -ano ^| findstr /r /c:":8080 .*LISTENING"') do set "PORTPID=%%p"
-if not defined PORTPID goto :portfree
+netstat -ano | findstr /r /c:":8080 .*LISTENING" >nul
+if errorlevel 1 goto :portfree
 echo.
-echo [WARNING] Port 8080 is already used by another program (an older backend?):
-tasklist /fi "PID eq %PORTPID%"
-choice /m "Stop that program now so the current backend can start"
+echo [WARNING] Port 8080 is already used (an older backend?):
+for /f "tokens=5" %%p in ('netstat -ano ^| findstr /r /c:":8080 .*LISTENING"') do tasklist /fi "PID eq %%p" /fo list | findstr /b "Image PID"
+choice /m "Stop these programs now so the current backend can start"
 if errorlevel 2 (
-  echo Close that program yourself, then run this file again.
+  echo Close those programs yourself, then run this file again.
   goto :end
 )
-taskkill /pid %PORTPID% /f
+for /f "tokens=5" %%p in ('netstat -ano ^| findstr /r /c:":8080 .*LISTENING"') do taskkill /pid %%p /f
 timeout /t 2 /nobreak >nul
+netstat -ano | findstr /r /c:":8080 .*LISTENING" >nul
+if not errorlevel 1 (
+  echo [ERROR] Port 8080 is still in use. If Docker Desktop holds it, run: docker compose down
+  goto :end
+)
 :portfree
 
 echo Starting the backend on http://localhost:8080 ...
