@@ -74,7 +74,7 @@ export function ProfileForm({ initial, onSaved, onCancel }: ProfileFormProps) {
       <p className="mt-1 text-sm text-slate-600">{p.subtitle}</p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        <Field label={p.sex} error={errors.sex ? p.errors.sex : null}>
+        <ChoiceField label={p.sex} error={errors.sex ? p.errors.sex : null}>
           <div className="mt-1 grid grid-cols-2 gap-2">
             {(["MALE", "FEMALE"] as Sex[]).map((sex) => (
               <ChoiceButton key={sex} pressed={values.sex === sex} onClick={() => set("sex", sex)}>
@@ -82,7 +82,7 @@ export function ProfileForm({ initial, onSaved, onCancel }: ProfileFormProps) {
               </ChoiceButton>
             ))}
           </div>
-        </Field>
+        </ChoiceField>
 
         <Field label={p.birthDate} error={errors.dateOfBirth ? p.errors.dateOfBirth : errors.age ? p.errors.age : null}>
           <input
@@ -127,7 +127,7 @@ export function ProfileForm({ initial, onSaved, onCancel }: ProfileFormProps) {
           </select>
         </Field>
 
-        <Field label={p.goal} error={errors.goal ? p.errors.goal : null} className="sm:col-span-2">
+        <ChoiceField label={p.goal} error={errors.goal ? p.errors.goal : null} className="sm:col-span-2">
           <div className="mt-1 grid gap-2 sm:grid-cols-3">
             {GOALS.map((goal) => (
               <ChoiceButton key={goal} pressed={values.goal === goal} onClick={() => set("goal", goal)}>
@@ -135,7 +135,7 @@ export function ProfileForm({ initial, onSaved, onCancel }: ProfileFormProps) {
               </ChoiceButton>
             ))}
           </div>
-        </Field>
+        </ChoiceField>
       </div>
 
       <div className="mt-6">
@@ -182,6 +182,17 @@ function Field({ label, error, className, children }: { label: string; error: st
       {children}
       {error && <span className="mt-1 block text-sm font-normal text-red-600">{error}</span>}
     </label>
+  );
+}
+
+// A group of buttons must not sit inside a <label>: clicking the label text would press the first button.
+function ChoiceField({ label, error, className, children }: { label: string; error: string | null; className?: string; children: ReactNode }) {
+  return (
+    <fieldset className={`block text-sm font-medium ${className ?? ""}`}>
+      <legend>{label}</legend>
+      {children}
+      {error && <span className="mt-1 block text-sm font-normal text-red-600">{error}</span>}
+    </fieldset>
   );
 }
 

@@ -272,7 +272,7 @@ export default function TodayPage() {
                   const left = macro.goal - macro.value;
                   return (
                     <section key={macro.key} className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{macro.label}</h3>
                         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
                           {percentOf(macro.value, macro.goal)}%

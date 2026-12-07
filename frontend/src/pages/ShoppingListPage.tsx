@@ -343,14 +343,14 @@ export default function ShoppingListPage() {
             <div className="space-y-4 lg:col-span-2">
               <form onSubmit={handleAdd} className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
                 <h2 className="font-semibold">{t.shopping.quickAdd}</h2>
-                <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_8rem_10rem_9rem_auto]">
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   <input
                     value={name}
                     onChange={(event) => setName(event.target.value)}
                     placeholder={t.shopping.namePlaceholder}
                     aria-label={t.shopping.namePlaceholder}
                     maxLength={100}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none sm:col-span-2"
                   />
                   <input
                     value={quantity}

@@ -371,3 +371,14 @@ Probleme und Lösungen:
 - Der Dialog schloss sich bisher nach jedem Speichern. Der Rückruf bekommt jetzt einen zweiten Wert (addAnother). Die Seite Ernährungstracker schließt den Dialog nur beim normalen Speichern.
 Verifikation: npx tsc -b bestanden, npx vitest run 23 von 23 Tests bestanden, npx vite build bestanden. Noch im Browser zu testen: ein Lebensmittel pro 100 g anlegen, eins pro Portion, "Speichern & Weiteres anlegen" verwenden und das Lebensmittel in der Suche prüfen.
 Folienidee für die Präsentation: "Die Vorschau zeigt das Nährwertetikett, während der Nutzer tippt, daher sind falsche Werte schon vor dem Speichern sichtbar."
+
+## Step 24: Full end-to-end run and fixes
+What: ran the whole application (PostgreSQL 16, backend, frontend) and drove every page in a headless Chromium browser: sign-up with email code, login, profile setup, logging a meal, water, AI coach, meal plan generation, recipe to shopping list, shopping list, progress, analytics, summary, German language, phone width (375 px), logout.
+Problems and fixes:
+- Login failed with 403 when the app was opened as http://127.0.0.1:5173 instead of http://localhost:5173. The backend CORS list only allowed localhost, so Spring rejected the request, and the login page then wrongly sent the user to the email code screen. Fix: the default allowed origins now include both addresses (SecurityConfig).
+- Profile form: the Sex and Goal button groups were inside a <label>. Clicking the label text (or the space between the buttons) pressed the first button, so "Male" or "Lose weight" could be selected by accident. Fix: these groups use a <fieldset> with a <legend> (ChoiceField in ProfileForm).
+- Today page: the percentage badge of the "Carbohydrates" card overflowed the card. Fix: the card header wraps.
+- Shopping list: the "Add an item" row used five fixed columns that did not fit the card at 1280 px, so the category list was cut off. Fix: two-column layout.
+- README: the status still said "Foundation only" and listed Recharts, which is not used. Updated.
+Not errors: TheMealDB returns 503 when the server has no internet access; the AI coach answers "not set up yet" without GEMINI_API_KEY.
+Verification: mvn test 133 tests, 0 failures; npm run build passed; npx vitest run 101 of 101 passed; browser run without page errors.

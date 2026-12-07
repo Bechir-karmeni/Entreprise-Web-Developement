@@ -8,7 +8,7 @@ Personalized nutrition planning web application: nutrition targets, meal plannin
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18, TypeScript, Vite, React Router, Tailwind CSS, Recharts |
+| Frontend | React 18, TypeScript, Vite, React Router, Tailwind CSS, Transformers.js (on-device pantry scan) |
 | Backend | Java 21, Spring Boot 3.5, Spring Web, Spring Security, Spring Data JPA, Bean Validation, Maven |
 | Database | PostgreSQL 16 with Flyway migrations |
 | Deployment | Docker, Docker Compose |
@@ -57,4 +57,6 @@ The frontend runs on http://localhost:5173 and proxies `/api` to the backend on 
 
 ## Status
 
-Foundation only: project skeleton, configuration, and database connection. Features (authentication, nutrition targets, food database, meal planner, shopping list, analytics) are added step by step and logged in `REPORT_NOTES.md`.
+Implemented: email sign-up with a confirmation code, login, password reset and Google sign-in; nutrition targets from the profile; food database (seed foods, custom foods, Open Food Facts and USDA lookups, barcode); food, water and weight logging; recipes and online recipes (TheMealDB); a 7-day meal plan generator; shopping list with prices and budget; fridge items; progress, analytics and summary pages; AI coach and analysis (Google Gemini); English and German. Each step is logged in `REPORT_NOTES.md`.
+
+Optional settings: without `GEMINI_API_KEY` the AI features answer "not set up yet"; with `MAIL_MODE=log` the confirmation code is printed in the backend console instead of being emailed.
