@@ -64,9 +64,11 @@ public class SecurityConfig {
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource(
-            @Value("${app.cors.allowed-origins:http://localhost:5173,http://127.0.0.1:5173}") List<String> allowedOrigins) {
+            // Patterns: during development Vite may start on 5174, 5175, ... when 5173 is busy,
+            // so any port on this computer is accepted. Set CORS_ALLOWED_ORIGINS for a real domain.
+            @Value("${app.cors.allowed-origins:${CORS_ALLOWED_ORIGINS:http://localhost:[*],http://127.0.0.1:[*]}}") List<String> allowedOrigins) {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(allowedOrigins);
+        configuration.setAllowedOriginPatterns(allowedOrigins);
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Requested-With"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

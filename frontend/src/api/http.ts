@@ -49,7 +49,9 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     throw new ApiError(
       response.status,
       data?.message ??
-        `Request failed (HTTP ${response.status}). Make sure the backend is running on port 8080 and check its console.`,
+        (response.status === 403
+          ? "The backend refused this request (HTTP 403). Restart the backend with the latest code, then reload this page."
+          : `Request failed (HTTP ${response.status}). Make sure the backend is running on port 8080 and check its console.`),
       data?.errors ?? undefined,
     );
   }
