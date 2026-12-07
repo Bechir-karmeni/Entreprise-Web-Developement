@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { AuthLayout } from "../components/AuthLayout";
-import { MailIcon } from "../components/icons";
 import { authApi } from "../api/authApi";
 import { ApiError } from "../api/http";
 import { useAuth } from "../auth/useAuth";
@@ -88,12 +87,12 @@ export default function VerifyEmailPage() {
   }
 
   return (
-    <AuthLayout panel={<VerifyPanel />}>
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200/70">
-        <h1 className="text-3xl font-bold tracking-tight">{isGoogle ? "Confirm your sign-in" : "Confirm your email"}</h1>
+    <AuthLayout>
+      <div className="card w-full p-6 sm:p-8">
+        <h1 className="text-2xl font-semibold">{isGoogle ? "Confirm your sign-in" : "Confirm your email"}</h1>
         {email ? (
-          <p className="mt-1 text-sm text-slate-600">
-            Enter the 6-digit code we sent to <span className="font-semibold text-slate-800">{email}</span>.
+          <p className="mt-1 text-sm text-ink-600">
+            Enter the 6-digit code we sent to <span className="font-semibold text-ink-800">{email}</span>.
           </p>
         ) : (
           <p className="mt-1 text-sm text-red-700">
@@ -112,21 +111,21 @@ export default function VerifyEmailPage() {
               value={code}
               onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))}
               placeholder="123456"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-center text-2xl font-semibold tracking-[0.4em] text-slate-900 [color-scheme:light] placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+              className="input mt-1 text-center text-2xl font-semibold tracking-[0.4em] placeholder:text-ink-400"
             />
           </label>
 
           {error && (
-            <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+            <p role="alert" className="alert-error">
               {error}
             </p>
           )}
-          {notice && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
+          {notice && <p className="rounded-lg bg-brand-50 p-3 text-sm text-brand-800">{notice}</p>}
 
           <button
             type="submit"
             disabled={submitting || !email}
-            className="flex h-12 w-full items-center justify-center rounded-lg bg-[#00613f] text-sm font-semibold text-white shadow-sm hover:bg-[#004f33] disabled:opacity-60"
+            className="btn-primary h-12 w-full"
           >
             {submitting ? "Confirming..." : "Confirm email"}
           </button>
@@ -137,27 +136,15 @@ export default function VerifyEmailPage() {
             type="button"
             onClick={handleResend}
             disabled={cooldown > 0 || !email}
-            className="font-medium text-emerald-800 underline disabled:text-slate-400 disabled:no-underline"
+            className="font-medium text-brand-800 underline disabled:text-ink-400 disabled:no-underline"
           >
             {cooldown > 0 ? `Send a new code in ${cooldown}s` : "Send a new code"}
           </button>
-          <Link to="/signup" className="text-slate-500 underline">
+          <Link to="/signup" className="text-ink-500 underline">
             Use a different email
           </Link>
         </div>
       </div>
     </AuthLayout>
-  );
-}
-
-function VerifyPanel() {
-  return (
-    <div className="rounded-2xl bg-[#00613f] p-8 text-white shadow-sm">
-      <MailIcon className="h-8 w-8" />
-      <h2 className="mt-4 text-2xl font-bold">Check your inbox</h2>
-      <p className="mt-2 text-sm text-emerald-100">
-        The code is valid for 15 minutes. You can request a new one after a minute.
-      </p>
-    </div>
   );
 }

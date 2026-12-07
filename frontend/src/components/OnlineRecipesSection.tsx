@@ -7,7 +7,7 @@ import type { OnlineRecipe, OnlineRecipeOptions, OnlineRecipePage, SavedOnlineRe
 
 const NO_FILTERS: OnlineRecipeFilterValues = { search: "", category: "", area: "" };
 const CLASSES = ["ALL", "HIGH_PROTEIN", "QUICK", "VEGETARIAN", "PERSONALISED", "ALLERGEN_FREE"];
-const FIELD = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 [color-scheme:light]";
+const FIELD = "w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900";
 const BUTTON = "rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50";
 
 interface Notice {
@@ -165,10 +165,10 @@ export default function OnlineRecipesSection() {
     <section className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold">{o.title}</h2>
-        <p className="text-sm text-slate-500">{o.subtitle}</p>
+        <p className="text-sm text-ink-500">{o.subtitle}</p>
       </div>
 
-      <form onSubmit={submit} className="grid gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 md:grid-cols-3">
+      <form onSubmit={submit} className="card grid gap-3 p-4 md:grid-cols-3">
         <input
           type="search"
           value={draft.search}
@@ -179,7 +179,7 @@ export default function OnlineRecipesSection() {
           className={`${FIELD} md:col-span-3`}
         />
         <label className="text-sm">
-          <span className="mb-1 block text-xs font-medium text-slate-600">{o.category}</span>
+          <span className="mb-1 block text-xs font-medium text-ink-600">{o.category}</span>
           <select value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })} className={FIELD}>
             <option value="">{o.any}</option>
             {options.categories.map((name) => (
@@ -188,7 +188,7 @@ export default function OnlineRecipesSection() {
           </select>
         </label>
         <label className="text-sm">
-          <span className="mb-1 block text-xs font-medium text-slate-600">{o.area}</span>
+          <span className="mb-1 block text-xs font-medium text-ink-600">{o.area}</span>
           <select value={draft.area} onChange={(event) => setDraft({ ...draft, area: event.target.value })} className={FIELD}>
             <option value="">{o.any}</option>
             {options.areas.map((name) => (
@@ -196,21 +196,21 @@ export default function OnlineRecipesSection() {
             ))}
           </select>
         </label>
-        <p className="self-end text-xs text-slate-500">{o.searchWins}</p>
+        <p className="self-end text-xs text-ink-500">{o.searchWins}</p>
         <div className="flex flex-wrap gap-2 md:col-span-3">
-          <button type="submit" className={`${BUTTON} bg-emerald-700 text-white hover:bg-emerald-800`}>
+          <button type="submit" className={`${BUTTON} bg-brand-700 text-white hover:bg-brand-800`}>
             {o.apply}
           </button>
-          <button type="button" onClick={surprise} className={`${BUTTON} border border-slate-300 text-slate-700 hover:bg-slate-50`}>
+          <button type="button" onClick={surprise} className={`${BUTTON} border border-ink-300 text-ink-700 hover:bg-ink-50`}>
             {o.surprise}
           </button>
         </div>
       </form>
 
-      <section className="space-y-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70">
+      <section className="card space-y-3 p-4">
         <div>
           <h3 className="font-semibold">{o.aiTitle}</h3>
-          <p className="text-sm text-slate-500">{o.aiSubtitle}</p>
+          <p className="text-sm text-ink-500">{o.aiSubtitle}</p>
         </div>
         <form onSubmit={generate} className="flex flex-col gap-2 sm:flex-row">
           <input
@@ -225,12 +225,12 @@ export default function OnlineRecipesSection() {
           <button
             type="submit"
             disabled={aiBusy || aiText.trim() === ""}
-            className={`${BUTTON} bg-emerald-700 text-white hover:bg-emerald-800`}
+            className={`${BUTTON} bg-brand-700 text-white hover:bg-brand-800`}
           >
             {aiBusy ? o.aiBusy : o.aiGenerate}
           </button>
         </form>
-        {aiError && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{aiError}</p>}
+        {aiError && <p role="alert" className="alert-error">{aiError}</p>}
         {aiRecipes && (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {aiRecipes.map((recipe) => (
@@ -248,7 +248,7 @@ export default function OnlineRecipesSection() {
 
       {notice && (
         <p role={notice.tone === "error" ? "alert" : "status"}
-          className={`rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-800"}`}>
+          className={`rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"}`}>
           {notice.text}
         </p>
       )}
@@ -266,7 +266,7 @@ export default function OnlineRecipesSection() {
               title={supported ? undefined : t.recommendations.classNotAvailable}
               onClick={() => setClassFilter(key)}
               className={`rounded-full px-3 py-1.5 text-sm font-medium disabled:opacity-40 ${
-                active ? "bg-emerald-700 text-white" : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
+                active ? "bg-brand-700 text-white" : "bg-white text-ink-700 ring-1 ring-ink-200 hover:bg-ink-50"
               }`}
             >
               {classLabels[key]}
@@ -274,33 +274,33 @@ export default function OnlineRecipesSection() {
           );
         })}
       </div>
-      <p className="-mt-2 text-xs text-slate-500">{t.recommendations.classNotAvailable}</p>
+      <p className="-mt-2 text-xs text-ink-500">{t.recommendations.classNotAvailable}</p>
 
       {randomPick && (
-        <article className="flex flex-col gap-4 rounded-2xl bg-emerald-900 p-5 text-white shadow-sm sm:flex-row">
+        <article className="flex flex-col gap-4 rounded-2xl bg-brand-900 p-5 text-white shadow-sm sm:flex-row">
           {randomPick.thumbnail && (
             <img src={randomPick.thumbnail} alt="" loading="lazy" className="h-32 w-32 rounded-xl object-cover" />
           )}
           <div>
-            <p className="text-xs font-medium uppercase text-emerald-200">{o.randomTitle}</p>
+            <p className="text-xs font-medium uppercase text-brand-200">{o.randomTitle}</p>
             <h3 className="mt-1 text-lg font-semibold">{randomPick.name}</h3>
-            <p className="mt-1 text-sm text-emerald-100">{[randomPick.area, randomPick.category].filter(Boolean).join(" · ")}</p>
-            <Link to={`/recipes/online/${randomPick.id}`} className="mt-3 inline-block rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-emerald-900">
+            <p className="mt-1 text-sm text-brand-100">{[randomPick.area, randomPick.category].filter(Boolean).join(" · ")}</p>
+            <Link to={`/recipes/online/${randomPick.id}`} className="mt-3 inline-block rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-brand-900">
               {o.view}
             </Link>
           </div>
         </article>
       )}
 
-      {loadError && <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">{loadError}</p>}
+      {loadError && <p role="alert" className="alert-error">{loadError}</p>}
 
-      {!hasQuery && <p className="text-sm text-slate-500">{o.startHint}</p>}
-      {hasQuery && loading && !results && <p className="text-sm text-slate-600">{t.common.loading}</p>}
+      {!hasQuery && <p className="text-sm text-ink-500">{o.startHint}</p>}
+      {hasQuery && loading && !results && <p className="text-sm text-ink-600">{t.common.loading}</p>}
 
       {hasQuery && results && (
         <>
           {visibleItems.length === 0 ? (
-            <p className="rounded-2xl bg-white p-6 text-sm text-slate-500 shadow-sm ring-1 ring-slate-200/70">{o.empty}</p>
+            <p className="card p-6 text-sm text-ink-500">{o.empty}</p>
           ) : (
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {visibleItems.map((recipe) => (
@@ -317,12 +317,12 @@ export default function OnlineRecipesSection() {
           {results.lastPage > 1 && (
             <div className="flex items-center justify-between gap-3 text-sm">
               <button type="button" disabled={page <= 1 || loading} onClick={() => setPage(page - 1)}
-                className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium hover:bg-slate-100 disabled:opacity-50">
+                className="btn-secondary btn-sm">
                 {o.previous}
               </button>
-              <span className="text-slate-500">{o.pageOf.replace("{page}", String(results.page)).replace("{last}", String(results.lastPage))}</span>
+              <span className="text-ink-500">{o.pageOf.replace("{page}", String(results.page)).replace("{last}", String(results.lastPage))}</span>
               <button type="button" disabled={page >= results.lastPage || loading} onClick={() => setPage(page + 1)}
-                className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium hover:bg-slate-100 disabled:opacity-50">
+                className="btn-secondary btn-sm">
                 {o.next}
               </button>
             </div>
@@ -330,19 +330,19 @@ export default function OnlineRecipesSection() {
         </>
       )}
 
-      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+      <section className="card p-5">
         <h3 className="font-semibold">{o.savedTitle}</h3>
         {saved.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-500">{o.savedEmpty}</p>
+          <p className="mt-2 text-sm text-ink-500">{o.savedEmpty}</p>
         ) : (
-          <ul className="mt-3 divide-y divide-slate-100 text-sm">
+          <ul className="mt-3 divide-y divide-ink-100 text-sm">
             {saved.map((entry) => (
               <li key={entry.id} className="flex items-center justify-between gap-3 py-2">
-                <Link to={`/recipes/online/${entry.recipe.id}`} className="font-medium text-emerald-800 hover:underline">
+                <Link to={`/recipes/online/${entry.recipe.id}`} className="font-medium text-brand-800 hover:underline">
                   {entry.recipe.name}
                 </Link>
                 <button type="button" onClick={() => remove(entry)}
-                  className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-100">
+                  className="btn-secondary btn-sm">
                   {o.remove}
                 </button>
               </li>
@@ -368,22 +368,22 @@ function RecipeTile({
   const { t } = useI18n();
   const o = t.onlineRecipes;
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70">
+    <article className="card flex flex-col overflow-hidden">
       {recipe.thumbnail && (
         <img src={recipe.thumbnail} alt="" loading="lazy" className="h-40 w-full object-cover" />
       )}
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-semibold">{recipe.name}</h3>
         {(recipe.area || recipe.category) && (
-          <p className="mt-1 text-xs text-slate-500">{[recipe.area, recipe.category].filter(Boolean).join(" · ")}</p>
+          <p className="mt-1 text-xs text-ink-500">{[recipe.area, recipe.category].filter(Boolean).join(" · ")}</p>
         )}
         <div className="mt-4 flex gap-2">
           <Link to={`/recipes/online/${recipe.id}`}
-            className="flex-1 rounded-lg bg-emerald-700 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-emerald-800">
+            className="btn-primary flex-1 text-center">
             {o.view}
           </Link>
           <button type="button" onClick={onSave} disabled={isSaved || busy}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-100 disabled:opacity-50">
+            className="btn-secondary">
             {isSaved ? o.saved : o.save}
           </button>
         </div>

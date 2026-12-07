@@ -22,9 +22,9 @@ function round1(value: number): number {
 function SoonChip({ label }: { label: string }) {
   const { t } = useI18n();
   return (
-    <span className="flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-400">
+    <span className="flex items-center gap-1.5 rounded-full bg-ink-100 px-2.5 py-1 text-xs text-ink-500">
       {label}
-      <span className="text-[10px] font-medium uppercase">{t.common.comingSoon}</span>
+      <span className="text-xs font-medium uppercase">{t.common.comingSoon}</span>
     </span>
   );
 }
@@ -91,9 +91,9 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="min-h-0 flex-1 overflow-y-auto p-5">
-        <p className="text-sm text-slate-500">{t.quickEntry.intro}</p>
+        <p className="text-sm text-ink-500">{t.quickEntry.intro}</p>
 
-        <label htmlFor="quick-name" className="mt-4 block text-xs font-medium text-slate-600">
+        <label htmlFor="quick-name" className="mt-4 block text-xs font-medium text-ink-600">
           {t.quickEntry.nameLabel}
         </label>
         <input
@@ -102,11 +102,11 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
           maxLength={150}
           onChange={(event) => setName(event.target.value)}
           placeholder={t.quickEntry.namePlaceholder}
-          className="mt-1 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none bg-white text-slate-900 [color-scheme:light]"
+          className="input mt-1"
         />
 
-        <div className="mt-4 rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.quickEntry.kcalLabel}</p>
+        <div className="mt-4 rounded-2xl bg-ink-50 p-4 ring-1 ring-ink-200">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.quickEntry.kcalLabel}</p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-baseline gap-2">
               <input
@@ -114,9 +114,9 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
                 inputMode="decimal"
                 value={kcalText}
                 onChange={(event) => setKcalText(event.target.value)}
-                className="w-40 rounded-lg border border-slate-300 bg-white px-3 py-2 text-3xl font-bold focus:border-emerald-600 focus:outline-none"
+                className="input w-40 text-3xl font-bold"
               />
-              <span className="text-sm text-slate-500">kcal</span>
+              <span className="text-sm text-ink-500">kcal</span>
             </div>
             <div className="flex gap-1.5">
               {[-50, -10, 10, 50].map((delta) => (
@@ -124,7 +124,7 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
                   key={delta}
                   type="button"
                   onClick={() => addKcal(delta)}
-                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold hover:bg-slate-100"
+                  className="btn-secondary btn-sm"
                 >
                   {delta > 0 ? `+${delta}` : delta}
                 </button>
@@ -135,12 +135,12 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {macroFields.map((field) => (
-            <div key={field.id} className="rounded-xl bg-white p-4 ring-1 ring-slate-200">
+            <div key={field.id} className="rounded-xl bg-white p-4 ring-1 ring-ink-200">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor={field.id} className="text-sm font-medium text-slate-700">
+                <label htmlFor={field.id} className="text-sm font-medium text-ink-700">
                   {field.label}
                 </label>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-xs text-ink-500">
                   {field.kcalPerGram > 0 ? `${field.kcalPerGram} kcal/g` : t.quickEntry.optional}
                 </span>
               </div>
@@ -150,12 +150,12 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
                   inputMode="decimal"
                   value={field.text}
                   onChange={(event) => field.setText(event.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-lg font-semibold focus:border-emerald-600 focus:outline-none"
+                  className="input text-lg font-semibold"
                 />
-                <span className="text-sm text-slate-500">g</span>
+                <span className="text-sm text-ink-500">g</span>
               </div>
               {field.kcalPerGram > 0 && (
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-ink-500">
                   {t.quickEntry.energyShare.replace("{kcal}", String(Math.round(field.grams * field.kcalPerGram)))}
                 </p>
               )}
@@ -164,7 +164,7 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
         </div>
 
         {hasMacros && kcal > 0 && (
-          <div className="mt-4 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900">
+          <div className="mt-4 rounded-xl bg-brand-50 p-4 text-sm text-brand-900">
             <p className="font-semibold">{t.quickEntry.plausibilityTitle}</p>
             <p className="mt-1">
               {t.quickEntry.plausibilityText
@@ -182,14 +182,14 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
         </div>
       </div>
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 p-4">
-        <p className="text-sm text-slate-600">{kcal > 0 ? "" : t.quickEntry.needKcal}</p>
+      <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-200 p-4">
+        <p className="text-sm text-ink-600">{kcal > 0 ? "" : t.quickEntry.needKcal}</p>
         <div className="flex flex-wrap items-center gap-2">
           {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100"
+            className="btn-secondary"
           >
             {t.mealLog.cancel}
           </button>
@@ -197,7 +197,7 @@ export function QuickEntryPanel({ meal, onClose }: { meal: MealType; onClose: ()
             type="button"
             onClick={save}
             disabled={!valid || saving}
-            className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+            className="btn-primary"
           >
             {t.quickEntry.saveButton.replace("{meal}", t.today.meals[meal]).replace("{kcal}", String(Math.round(kcal)))}
           </button>

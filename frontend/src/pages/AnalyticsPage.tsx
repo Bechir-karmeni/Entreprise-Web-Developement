@@ -69,14 +69,14 @@ export default function AnalyticsPage() {
       subtitle={t.analytics.subtitle}
       topStat={topStat}
       actions={
-        <div className="flex flex-wrap gap-1 rounded-lg bg-white p-1 ring-1 ring-slate-200">
+        <div className="flex flex-wrap gap-1 rounded-lg bg-white p-1 ring-1 ring-ink-200">
           {["Today", "7D", "30D", "3M", "1Y"].map((period) => (
             <button
               key={period}
               type="button"
               disabled
               title={t.common.comingSoon}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold ${period === "Today" ? "bg-emerald-700 text-white" : "text-slate-400"}`}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold ${period === "Today" ? "bg-brand-700 text-white" : "text-ink-500"}`}
             >
               {period}
             </button>
@@ -84,16 +84,16 @@ export default function AnalyticsPage() {
         </div>
       }
     >
-      {state.status === "loading" && <p className="text-sm text-slate-600">{t.common.loading}</p>}
+      {state.status === "loading" && <p className="text-sm text-ink-600">{t.common.loading}</p>}
 
       {state.status === "error" && (
-        <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
+        <p role="alert" className="alert-error">
           {state.message ?? t.common.genericError}
         </p>
       )}
 
       {state.status === "noProfile" && (
-        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+        <section className="card p-6">
           <p className="font-medium">{t.analytics.noProfile}</p>
         </section>
       )}
@@ -125,11 +125,11 @@ function ReadyView({ targets, day }: { targets: TargetsResponse; day: DayLog | n
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+        <section className="card p-6">
           <h2 className="font-semibold">{t.analytics.macroSplitTitle}</h2>
-          <p className="text-xs text-slate-500">{t.analytics.macroSplitNote}</p>
+          <p className="text-xs text-ink-500">{t.analytics.macroSplitNote}</p>
           {macroKcal === 0 ? (
-            <p className="mt-6 text-sm text-slate-500">{t.analytics.noEntries}</p>
+            <p className="mt-6 text-sm text-ink-500">{t.analytics.noEntries}</p>
           ) : (
             <div className="mt-6 flex flex-col items-center gap-6 sm:flex-row">
               <Donut
@@ -149,16 +149,16 @@ function ReadyView({ targets, day }: { targets: TargetsResponse; day: DayLog | n
           )}
         </section>
 
-        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+        <section className="card p-6">
           <h2 className="font-semibold">{t.analytics.topProteinTitle}</h2>
-          <p className="text-xs text-slate-500">{t.analytics.topProteinNote}</p>
+          <p className="text-xs text-ink-500">{t.analytics.topProteinNote}</p>
           <TopProteinList entries={entries} emptyText={t.analytics.noEntries} />
         </section>
       </div>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+      <section className="card p-6">
         <h2 className="font-semibold">{t.analytics.mealsTitle}</h2>
-        <p className="text-xs text-slate-500">{t.analytics.mealsNote}</p>
+        <p className="text-xs text-ink-500">{t.analytics.mealsNote}</p>
         <MealBars entries={entries} />
       </section>
 
@@ -234,18 +234,18 @@ function TrendCard({ state, targetCalories }: { state: HistoryState; targetCalor
   const { t } = useI18n();
 
   const frame = (content: ReactNode) => (
-    <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-6">
       <h2 className="font-semibold">{t.analytics.trendTitle}</h2>
       {content}
     </section>
   );
 
   if (state.status === "error") return frame(<p role="alert" className="mt-6 text-sm text-red-700">{t.common.genericError}</p>);
-  if (state.status === "loading") return frame(<p className="mt-6 text-sm text-slate-600">{t.common.loading}</p>);
+  if (state.status === "loading") return frame(<p className="mt-6 text-sm text-ink-600">{t.common.loading}</p>);
 
   const days = state.days;
   const logged = days.filter((day) => day.kcal > 0);
-  if (logged.length === 0) return frame(<p className="mt-6 text-sm text-slate-500">{t.analytics.noEntries}</p>);
+  if (logged.length === 0) return frame(<p className="mt-6 text-sm text-ink-500">{t.analytics.noEntries}</p>);
 
   const average = Math.round(logged.reduce((sum, day) => sum + day.kcal, 0) / logged.length);
   const scale = Math.max(targetCalories, ...days.map((day) => day.kcal), 1);
@@ -253,10 +253,10 @@ function TrendCard({ state, targetCalories }: { state: HistoryState; targetCalor
 
   return frame(
     <>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-ink-500">
         {t.analytics.trendAverage.replace("{kcal}", average.toLocaleString())} · {t.analytics.trendLogged.replace("{count}", String(logged.length))}
       </p>
-      <div className="relative mt-6 flex h-48 items-end gap-1 border-b border-slate-200">
+      <div className="relative mt-6 flex h-48 items-end gap-1 border-b border-ink-200">
         <div
           className="pointer-events-none absolute inset-x-0 border-t-2 border-dashed border-amber-500"
           style={{ bottom: `${targetLine}%` }}
@@ -266,12 +266,12 @@ function TrendCard({ state, targetCalories }: { state: HistoryState; targetCalor
           <div
             key={day.date}
             title={`${day.date}: ${day.kcal} kcal`}
-            className={`flex-1 rounded-t ${day.kcal === 0 ? "bg-slate-100" : day.kcal > targetCalories ? "bg-rose-500" : "bg-emerald-700"}`}
+            className={`flex-1 rounded-t ${day.kcal === 0 ? "bg-ink-100" : day.kcal > targetCalories ? "bg-rose-500" : "bg-brand-700"}`}
             style={{ height: `${Math.max(day.kcal === 0 ? 2 : 3, (day.kcal / scale) * 100)}%` }}
           />
         ))}
       </div>
-      <div className="mt-2 flex justify-between text-xs text-slate-500">
+      <div className="mt-2 flex justify-between text-xs text-ink-500">
         <span>{days[0].date.slice(5)}</span>
         <span>{t.analytics.trendTarget.replace("{kcal}", targetCalories.toLocaleString())}</span>
         <span>{days[days.length - 1].date.slice(5)}</span>
@@ -289,13 +289,13 @@ function PatternCards({ state }: { state: HistoryState }) {
     const text = state.status === "loading" ? t.common.loading : t.common.genericError;
     return (
       <>
-        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+        <section className="card p-6">
           <h2 className="font-semibold">{p.weekdayTitle}</h2>
-          <p className="mt-4 text-sm text-slate-600">{text}</p>
+          <p className="mt-4 text-sm text-ink-600">{text}</p>
         </section>
-        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+        <section className="card p-6">
           <h2 className="font-semibold">{p.topFoodsTitle}</h2>
-          <p className="mt-4 text-sm text-slate-600">{text}</p>
+          <p className="mt-4 text-sm text-ink-600">{text}</p>
         </section>
       </>
     );
@@ -314,25 +314,25 @@ function PatternCards({ state }: { state: HistoryState }) {
 
   return (
     <>
-      <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+      <section className="card p-6">
         <h2 className="font-semibold">{p.weekdayTitle}</h2>
-        <p className="text-xs text-slate-500">{p.weekdayNote}</p>
+        <p className="text-xs text-ink-500">{p.weekdayNote}</p>
         {weekdays.every((item) => item.average === null) ? (
-          <p className="mt-4 text-sm text-slate-500">{p.patternNone}</p>
+          <p className="mt-4 text-sm text-ink-500">{p.patternNone}</p>
         ) : (
           <ul className="mt-4 space-y-2 text-sm">
             {[1, 2, 3, 4, 5, 6, 0].map((weekday) => {
               const item = weekdays[weekday];
               return (
                 <li key={weekday} className="flex items-center gap-3">
-                  <span className="w-10 shrink-0 text-slate-700">{weekdayName(weekday)}</span>
-                  <div className="h-2 flex-1 rounded-full bg-slate-100" aria-hidden="true">
+                  <span className="w-10 shrink-0 text-ink-700">{weekdayName(weekday)}</span>
+                  <div className="h-2 flex-1 rounded-full bg-ink-100" aria-hidden="true">
                     <div
-                      className="h-2 rounded-full bg-emerald-700"
+                      className="h-2 rounded-full bg-brand-700"
                       style={{ width: `${item.average === null ? 0 : Math.max(2, (item.average / maxAverage) * 100)}%` }}
                     />
                   </div>
-                  <span className="w-20 shrink-0 text-right text-slate-600">
+                  <span className="w-20 shrink-0 text-right text-ink-600">
                     {item.average === null ? "–" : `${item.average.toLocaleString()} kcal`}
                   </span>
                 </li>
@@ -342,20 +342,20 @@ function PatternCards({ state }: { state: HistoryState }) {
         )}
       </section>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+      <section className="card p-6">
         <h2 className="font-semibold">{p.topFoodsTitle}</h2>
-        <p className="text-xs text-slate-500">{p.topFoodsNote}</p>
+        <p className="text-xs text-ink-500">{p.topFoodsNote}</p>
         {foods.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">{p.patternNone}</p>
+          <p className="mt-4 text-sm text-ink-500">{p.patternNone}</p>
         ) : (
           <ul className="mt-4 space-y-3 text-sm">
             {foods.map((food) => (
               <li key={food.name}>
                 <div className="flex justify-between gap-3">
                   <span className="truncate font-medium">{food.name}</span>
-                  <span className="shrink-0 text-slate-600">{p.topFoodDays.replace("{count}", String(food.days))}</span>
+                  <span className="shrink-0 text-ink-600">{p.topFoodDays.replace("{count}", String(food.days))}</span>
                 </div>
-                <div className="mt-1.5 h-2 rounded-full bg-slate-100" aria-hidden="true">
+                <div className="mt-1.5 h-2 rounded-full bg-ink-100" aria-hidden="true">
                   <div className="h-2 rounded-full bg-teal-600" style={{ width: `${Math.round((food.days / topDays) * 100)}%` }} />
                 </div>
               </li>
@@ -373,10 +373,10 @@ function percentOf(part: number, whole: number): number {
 
 function StatCard({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
-      <p className="text-sm text-slate-600">{label}</p>
+    <div className="card p-5">
+      <p className="text-sm text-ink-600">{label}</p>
       <p className="mt-2 text-2xl font-bold">{value}</p>
-      <p className="mt-1 text-xs text-slate-500">{detail}</p>
+      <p className="mt-1 text-xs text-ink-500">{detail}</p>
     </div>
   );
 }
@@ -385,9 +385,9 @@ function MacroLegend({ color, label, grams, percent }: { color: string; label: s
   return (
     <li className="flex items-center gap-2">
       <span className={`h-2.5 w-2.5 rounded-full ${color}`} aria-hidden="true" />
-      <span className="w-32 text-slate-700">{label}</span>
+      <span className="w-32 text-ink-700">{label}</span>
       <span className="font-semibold">{percent}%</span>
-      <span className="text-xs text-slate-500">({Math.round(grams * 10) / 10} g)</span>
+      <span className="text-xs text-ink-500">({Math.round(grams * 10) / 10} g)</span>
     </li>
   );
 }
@@ -434,7 +434,7 @@ function TopProteinList({ entries, emptyText }: { entries: FoodLogEntry[]; empty
   const sum = ranked.reduce((acc, item) => acc + item.grams, 0);
 
   if (ranked.length === 0) {
-    return <p className="mt-6 text-sm text-slate-500">{emptyText}</p>;
+    return <p className="mt-6 text-sm text-ink-500">{emptyText}</p>;
   }
   return (
     <ul className="mt-5 space-y-4">
@@ -444,9 +444,9 @@ function TopProteinList({ entries, emptyText }: { entries: FoodLogEntry[]; empty
           <li key={item.name}>
             <div className="flex justify-between gap-3 text-sm">
               <span className="truncate font-medium">{item.name}</span>
-              <span className="shrink-0 text-slate-600">{item.grams} g</span>
+              <span className="shrink-0 text-ink-600">{item.grams} g</span>
             </div>
-            <div className="mt-1.5 h-2 rounded-full bg-slate-100" aria-hidden="true">
+            <div className="mt-1.5 h-2 rounded-full bg-ink-100" aria-hidden="true">
               <div className="h-2 rounded-full bg-rose-500" style={{ width: `${share}%` }} />
             </div>
           </li>
@@ -464,15 +464,15 @@ function MealBars({ entries }: { entries: FoodLogEntry[] }) {
   }));
   const max = Math.max(1, ...perMeal.map((meal) => meal.kcal));
   return (
-    <div className="mt-6 flex h-48 items-end justify-around gap-4 border-b border-slate-200 pb-2">
+    <div className="mt-6 flex h-48 items-end justify-around gap-4 border-b border-ink-200 pb-2">
       {perMeal.map((meal) => (
         <div key={meal.mealType} className="flex h-full w-full max-w-24 flex-col items-center justify-end gap-2">
-          <span className="text-xs font-semibold text-slate-600">{meal.kcal > 0 ? meal.kcal.toLocaleString() : ""}</span>
+          <span className="text-xs font-semibold text-ink-600">{meal.kcal > 0 ? meal.kcal.toLocaleString() : ""}</span>
           <div
-            className={`w-full rounded-t-lg ${meal.kcal > 0 ? "bg-emerald-700" : "bg-slate-100"}`}
+            className={`w-full rounded-t-lg ${meal.kcal > 0 ? "bg-brand-700" : "bg-ink-100"}`}
             style={{ height: `${Math.max(2, (meal.kcal / max) * 100)}%` }}
           />
-          <span className="text-xs text-slate-500">{t.food.meals[meal.mealType]}</span>
+          <span className="text-xs text-ink-500">{t.food.meals[meal.mealType]}</span>
         </div>
       ))}
     </div>
@@ -508,24 +508,24 @@ function MicronutrientGapsCard() {
   const names = t.today.nutrientNames;
 
   return (
-    <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-6">
       <h2 className="font-semibold">{t.analytics.micronutrientTitle}</h2>
-      <p className="mt-1 text-xs text-slate-500">{t.analytics.micronutrientGapsNote}</p>
+      <p className="mt-1 text-xs text-ink-500">{t.analytics.micronutrientGapsNote}</p>
       {failed && (
         <p role="alert" className="mt-4 text-sm text-red-700">
           {t.common.genericError}
         </p>
       )}
-      {!failed && !micronutrients && <p className="mt-4 text-sm text-slate-600">{t.common.loading}</p>}
+      {!failed && !micronutrients && <p className="mt-4 text-sm text-ink-600">{t.common.loading}</p>}
       {micronutrients && micronutrients.entriesWithDetails === 0 && (
-        <p className="mt-4 text-sm text-slate-500">{t.today.micronutrientNone}</p>
+        <p className="mt-4 text-sm text-ink-500">{t.today.micronutrientNone}</p>
       )}
       {micronutrients && micronutrients.entriesWithDetails > 0 && (
         <ul className="mt-4 space-y-2 text-sm">
           {gaps.map((nutrient) => (
             <li key={nutrient.key} className="flex items-center justify-between gap-3">
-              <span className="font-medium text-slate-700">{names[nutrient.key as keyof typeof names] ?? nutrient.key}</span>
-              <span className="text-xs text-slate-500">{nutrient.percentOfReference}%</span>
+              <span className="font-medium text-ink-700">{names[nutrient.key as keyof typeof names] ?? nutrient.key}</span>
+              <span className="text-xs text-ink-500">{nutrient.percentOfReference}%</span>
             </li>
           ))}
         </ul>
@@ -545,13 +545,13 @@ function HistoryCards({ state, goalLiters }: { state: HistoryState; goalLiters: 
     const text = state.status === "loading" ? t.common.loading : t.common.genericError;
     return (
       <>
-        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+        <section className="card p-6">
           <h2 className="font-semibold">{t.analytics.hydrationTitle}</h2>
-          <p className="mt-4 text-sm text-slate-600">{text}</p>
+          <p className="mt-4 text-sm text-ink-600">{text}</p>
         </section>
-        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+        <section className="card p-6">
           <h2 className="font-semibold">{t.analytics.timingTitle}</h2>
-          <p className="mt-4 text-sm text-slate-600">{text}</p>
+          <p className="mt-4 text-sm text-ink-600">{text}</p>
         </section>
       </>
     );
@@ -569,10 +569,10 @@ function HistoryCards({ state, goalLiters }: { state: HistoryState; goalLiters: 
 
   return (
     <>
-      <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+      <section className="card p-6">
         <h2 className="font-semibold">{t.analytics.hydrationTitle}</h2>
         {water.loggedDays === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">{t.analytics.hydrationNone}</p>
+          <p className="mt-4 text-sm text-ink-500">{t.analytics.hydrationNone}</p>
         ) : (
           <ul className="mt-4 space-y-2 text-sm">
             <li>{t.analytics.hydrationSummary.replace("{logged}", String(water.loggedDays)).replace("{days}", dayCount)}</li>
@@ -591,11 +591,11 @@ function HistoryCards({ state, goalLiters }: { state: HistoryState; goalLiters: 
         )}
       </section>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+      <section className="card p-6">
         <h2 className="font-semibold">{t.analytics.timingTitle}</h2>
-        <p className="mt-1 text-xs text-slate-500">{t.analytics.timingNote}</p>
+        <p className="mt-1 text-xs text-ink-500">{t.analytics.timingNote}</p>
         {windows.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">{t.analytics.timingNoData}</p>
+          <p className="mt-4 text-sm text-ink-500">{t.analytics.timingNoData}</p>
         ) : (
           <>
             <ul className="mt-4 space-y-1.5 text-sm">
@@ -603,14 +603,14 @@ function HistoryCards({ state, goalLiters }: { state: HistoryState; goalLiters: 
                 const average = meals[meal];
                 return (
                   <li key={meal} className="flex items-center justify-between gap-3">
-                    <span className="font-medium text-slate-700">{t.today.meals[meal]}</span>
-                    <span className="text-slate-600">{average === null ? t.analytics.timingNone : formatClock(average)}</span>
+                    <span className="font-medium text-ink-700">{t.today.meals[meal]}</span>
+                    <span className="text-ink-600">{average === null ? t.analytics.timingNone : formatClock(average)}</span>
                   </li>
                 );
               })}
             </ul>
             {firstAverage !== null && lastAverage !== null && (
-              <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
+              <p className="mt-4 border-t border-ink-100 pt-3 text-xs text-ink-500">
                 {t.analytics.timingFirstLast.replace("{first}", formatClock(firstAverage)).replace("{last}", formatClock(lastAverage))}
               </p>
             )}
@@ -624,12 +624,12 @@ function HistoryCards({ state, goalLiters }: { state: HistoryState; goalLiters: 
 function SoonCard({ title, text }: { title: string; text: string }): ReactNode {
   const { t } = useI18n();
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-semibold">{title}</h2>
-        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium uppercase text-slate-500">{t.common.comingSoon}</span>
+        <span className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-medium uppercase text-ink-500">{t.common.comingSoon}</span>
       </div>
-      <p className="mt-2 text-sm text-slate-500">{text}</p>
+      <p className="mt-2 text-sm text-ink-500">{text}</p>
     </section>
   );
 }

@@ -8,7 +8,7 @@ Personalized nutrition planning web application: nutrition targets, meal plannin
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18, TypeScript, Vite, React Router, Tailwind CSS, Transformers.js (on-device pantry scan) |
+| Frontend | React 18, TypeScript, Vite, React Router, Tailwind CSS, Plus Jakarta Sans (self-hosted) |
 | Backend | Java 21, Spring Boot 3.5, Spring Web, Spring Security, Spring Data JPA, Bean Validation, Maven |
 | Database | PostgreSQL 16 with Flyway migrations |
 | Deployment | Docker, Docker Compose |
@@ -18,6 +18,8 @@ Personalized nutrition planning web application: nutrition targets, meal plannin
     Controller -> Service -> Repository -> PostgreSQL
 
 Controllers accept and return DTOs. JPA entities are never exposed through the API. Business rules live in the backend.
+
+The browser only talks to this backend. Every outside service (Google sign-in, Open Food Facts, USDA, TheMealDB, Gemini) is called from the server. The session lives in two httpOnly cookies (`nd_access`, `nd_refresh`), and the frontend keeps nothing in localStorage or sessionStorage: language, the lunch-tip dismissal and recent barcode scans are saved per user in the database. Requests that change data must carry the `X-Requested-With: NutriDay` header (CSRF protection for cookie sessions).
 
 ## Requirements
 
@@ -59,4 +61,11 @@ The frontend runs on http://localhost:5173 and proxies `/api` to the backend on 
 
 Implemented: email sign-up with a confirmation code, login, password reset and Google sign-in; nutrition targets from the profile; food database (seed foods, custom foods, Open Food Facts and USDA lookups, barcode); food, water and weight logging; recipes and online recipes (TheMealDB); a 7-day meal plan generator; shopping list with prices and budget; fridge items; progress, analytics and summary pages; AI coach and analysis (Google Gemini); English and German. Each step is logged in `REPORT_NOTES.md`.
 
-Optional settings: without `GEMINI_API_KEY` the AI features answer "not set up yet"; with `MAIL_MODE=log` the confirmation code is printed in the backend console instead of being emailed.
+Optional settings:
+
+- Without `GEMINI_API_KEY` the AI features (coach, plate photo, pantry scan) answer "not set up yet".
+- With `MAIL_MODE=log` the confirmation code is printed in the backend console instead of being emailed.
+- Google sign-in appears only when `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set. In the Google Cloud console, add `http://localhost:5173/api/auth/google/callback` as an authorised redirect URI (or set `GOOGLE_REDIRECT_URI`).
+- Set `COOKIE_SECURE=true` when the app is served over HTTPS.
+
+The layout works from 375 px (phone, with a bottom tab bar and a menu drawer) through 768 px (icon rail) to 1280 px and wider (full sidebar).

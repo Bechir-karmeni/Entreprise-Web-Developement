@@ -106,15 +106,15 @@ export default function GeneratePlanPage() {
   return (
     <AppShell title={g.title} subtitle={g.subtitle}>
       <div className="mb-4">
-        <Link to="/dashboard" className="text-sm font-medium text-emerald-800 hover:underline">
+        <Link to="/dashboard" className="text-sm font-medium text-brand-800 hover:underline">
           ← {g.back}
         </Link>
       </div>
 
       {loading ? (
-        <p className="text-sm text-slate-500">…</p>
+        <p className="text-sm text-ink-500">…</p>
       ) : (
-        <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+        <section className="card p-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <YesNo label={g.vegetarian} value={prefs.vegetarian} onChange={(v) => update("vegetarian", v)} yes={g.yes} no={g.no} />
 
@@ -122,7 +122,7 @@ export default function GeneratePlanPage() {
               <select
                 value={prefs.dairy}
                 onChange={(event) => update("dairy", event.target.value as DairyChoice)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 [color-scheme:light]"
+                className="w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900"
               >
                 <option value="ALL">{g.dairyAll}</option>
                 <option value="LACTOSE_FREE">{g.dairyLactoseFree}</option>
@@ -139,7 +139,7 @@ export default function GeneratePlanPage() {
               <select
                 value={prefs.mealsPerDay}
                 onChange={(event) => update("mealsPerDay", Number(event.target.value))}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 [color-scheme:light]"
+                className="w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900"
               >
                 <option value={3}>{g.meals3}</option>
                 <option value={4}>{g.meals4}</option>
@@ -152,7 +152,7 @@ export default function GeneratePlanPage() {
                 value={prefs.excludedFoods}
                 maxLength={500}
                 onChange={(event) => update("excludedFoods", event.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 [color-scheme:light]"
+                className="w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900"
               />
             </Field>
           </div>
@@ -160,7 +160,7 @@ export default function GeneratePlanPage() {
           {notice && (
             <p
               role="status"
-              className={`mt-5 rounded-lg px-3 py-2 text-sm ${notice.tone === "ok" ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-700"}`}
+              className={`mt-5 rounded-lg px-3 py-2 text-sm ${notice.tone === "ok" ? "bg-brand-50 text-brand-800" : "bg-rose-50 text-rose-700"}`}
             >
               {notice.text}
               {planned && (
@@ -179,7 +179,7 @@ export default function GeneratePlanPage() {
               type="button"
               onClick={onSave}
               disabled={busy !== null}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-100 disabled:opacity-60"
+              className="btn-secondary"
             >
               {busy === "save" ? g.saving : g.save}
             </button>
@@ -187,7 +187,7 @@ export default function GeneratePlanPage() {
               type="button"
               onClick={onGenerate}
               disabled={busy !== null}
-              className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+              className="btn-primary"
             >
               {busy === "generate" ? g.generating : g.generate}
             </button>
@@ -203,7 +203,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
     <label className="block">
       <span className="text-sm font-medium">{label}</span>
       <div className="mt-1">{children}</div>
-      {hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-ink-500">{hint}</span>}
     </label>
   );
 }
@@ -232,7 +232,7 @@ function YesNo({
             aria-pressed={value === option}
             onClick={() => onChange(option)}
             className={`rounded-lg border px-4 py-1.5 text-sm font-medium ${
-              value === option ? "border-emerald-700 bg-emerald-700 text-white" : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100"
+              value === option ? "border-brand-700 bg-brand-700 text-white" : "border-ink-300 bg-white text-ink-800 hover:bg-ink-100"
             }`}
           >
             {option ? yes : no}

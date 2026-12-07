@@ -88,16 +88,16 @@ export default function OnlineRecipePage() {
 
   return (
     <AppShell title={recipe?.name ?? o.title} subtitle={[recipe?.area, recipe?.category].filter(Boolean).join(" · ") || undefined}>
-      <Link to="/recipes" className="text-sm font-medium text-emerald-700 hover:underline">← {o.back}</Link>
+      <Link to="/recipes" className="text-sm font-medium text-brand-700 hover:underline">← {o.back}</Link>
 
       {notice && (
         <p role={notice.tone === "error" ? "alert" : "status"}
-          className={`mt-4 rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-800"}`}>
+          className={`mt-4 rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"}`}>
           {notice.text}
         </p>
       )}
-      {loadError && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-4 text-sm text-red-700">{loadError}</p>}
-      {!recipe && !loadError && <p className="mt-4 text-sm text-slate-600">{t.common.loading}</p>}
+      {loadError && <p role="alert" className="alert-error mt-4">{loadError}</p>}
+      {!recipe && !loadError && <p className="mt-4 text-sm text-ink-600">{t.common.loading}</p>}
 
       {recipe && (
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
@@ -105,47 +105,47 @@ export default function OnlineRecipePage() {
             {recipe.thumbnail && (
               <img src={recipe.thumbnail} alt={recipe.name} className="w-full rounded-2xl object-cover shadow-sm" />
             )}
-            <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+            <section className="card p-6">
               <h2 className="font-semibold">{o.instructions}</h2>
               <ol className="mt-4 space-y-4">
                 {recipe.instructions.map((step, index) => (
                   <li key={index} className="flex gap-3">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-sm font-semibold text-white">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-700 text-sm font-semibold text-white">
                       {index + 1}
                     </span>
-                    <p className="pt-0.5 text-sm text-slate-700">{step}</p>
+                    <p className="pt-0.5 text-sm text-ink-700">{step}</p>
                   </li>
                 ))}
               </ol>
               <div className="mt-6 flex flex-wrap gap-4 text-sm">
                 {recipe.youtube && (
-                  <a href={recipe.youtube} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 hover:underline">
+                  <a href={recipe.youtube} target="_blank" rel="noreferrer" className="font-medium text-brand-700 hover:underline">
                     {o.watchVideo}
                   </a>
                 )}
                 {recipe.source && (
-                  <a href={recipe.source} target="_blank" rel="noreferrer" className="font-medium text-emerald-700 hover:underline">
+                  <a href={recipe.source} target="_blank" rel="noreferrer" className="font-medium text-brand-700 hover:underline">
                     {o.originalRecipe}
                   </a>
                 )}
               </div>
-              <p className="mt-6 text-xs text-slate-400">{o.source}</p>
+              <p className="mt-6 text-xs text-ink-500">{o.source}</p>
             </section>
           </div>
 
           <div className="space-y-4">
             <RecipeMacros name={recipe.name} />
-            <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+            <section className="card p-5">
               <h2 className="font-semibold">{o.ingredients}</h2>
-              <ul className="mt-3 divide-y divide-slate-100 text-sm">
+              <ul className="mt-3 divide-y divide-ink-100 text-sm">
                 {recipe.ingredients.map((item, index) => (
                   <li key={`${item.name}-${index}`} className="flex items-center justify-between gap-3 py-2">
                     <span>{item.name}</span>
                     <span className="flex items-center gap-3">
-                      <span className="whitespace-nowrap text-slate-500">{item.measure}</span>
+                      <span className="whitespace-nowrap text-ink-500">{item.measure}</span>
                       <button type="button" aria-label={`${o.addOne}: ${item.name}`} disabled={adding}
                         onClick={() => addToShopping([index])}
-                        className="rounded-full border border-emerald-700 px-2.5 py-0.5 text-xs font-medium text-emerald-800 hover:bg-emerald-50 disabled:opacity-50">
+                        className="rounded-full border border-brand-700 px-2.5 py-0.5 text-xs font-medium text-brand-800 hover:bg-brand-50 disabled:opacity-50">
                         + {o.addOne}
                       </button>
                     </span>
@@ -153,13 +153,13 @@ export default function OnlineRecipePage() {
                 ))}
               </ul>
               <button type="button" onClick={() => addToShopping()} disabled={adding || recipe.ingredients.length === 0}
-                className="mt-3 w-full rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50">
+                className="btn-primary mt-3 w-full">
                 {o.addAll}
               </button>
             </section>
 
             <button type="button" onClick={save} disabled={isSaved || saving}
-              className="w-full rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold hover:bg-slate-100 disabled:opacity-50">
+              className="btn-secondary w-full">
               {isSaved ? o.saved : o.saveToMine}
             </button>
           </div>

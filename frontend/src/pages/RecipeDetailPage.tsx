@@ -92,7 +92,7 @@ export default function RecipeDetailPage() {
               type="button"
               onClick={track}
               disabled={tracking}
-              className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+              className="btn-primary"
             >
               {t.recipeDetail.trackFor.replace("{count}", String(portions))}
             </button>
@@ -100,7 +100,7 @@ export default function RecipeDetailPage() {
         </>
       }
     >
-      <Link to="/recipes" className="text-sm font-medium text-emerald-700 hover:underline">
+      <Link to="/recipes" className="text-sm font-medium text-brand-700 hover:underline">
         ← {t.recipeDetail.back}
       </Link>
 
@@ -108,7 +108,7 @@ export default function RecipeDetailPage() {
         <p
           role={notice.tone === "error" ? "alert" : "status"}
           className={`mt-4 rounded-lg p-3 text-sm ${
-            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-800"
+            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"
           }`}
         >
           {notice.text}
@@ -116,55 +116,55 @@ export default function RecipeDetailPage() {
       )}
 
       {loadError && (
-        <p role="alert" className="mt-4 rounded-lg bg-red-50 p-4 text-sm text-red-700">
+        <p role="alert" className="alert-error mt-4">
           {loadError}
         </p>
       )}
 
-      {!recipe && !loadError && <p className="mt-4 text-sm text-slate-600">{t.common.loading}</p>}
+      {!recipe && !loadError && <p className="mt-4 text-sm text-ink-600">{t.common.loading}</p>}
 
       {recipe && (
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
           <div className="space-y-4 lg:col-span-2">
-            <section className="rounded-2xl bg-emerald-900 p-6 text-white shadow-sm">
+            <section className="rounded-2xl bg-brand-900 p-6 text-white shadow-sm">
               <div className="flex flex-wrap gap-1.5">
                 {recipe.tags.map((tag) => (
-                  <span key={tag} className="rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-medium">
+                  <span key={tag} className="rounded-full bg-white/15 px-2 py-0.5 text-xs font-medium">
                     {tagLabels[tag] ?? tag}
                   </span>
                 ))}
               </div>
               <dl className="mt-5 grid grid-cols-3 gap-3 text-sm">
                 <div>
-                  <dt className="text-emerald-200">{t.recipes.timeLabel}</dt>
+                  <dt className="text-brand-200">{t.recipes.timeLabel}</dt>
                   <dd className="text-lg font-semibold">{t.recipes.prepMinutes.replace("{minutes}", String(recipe.prepMinutes))}</dd>
                 </div>
                 <div>
-                  <dt className="text-emerald-200">{t.recipeDetail.servesLabel}</dt>
+                  <dt className="text-brand-200">{t.recipeDetail.servesLabel}</dt>
                   <dd className="text-lg font-semibold">{recipe.servings}</dd>
                 </div>
                 <div>
-                  <dt className="text-emerald-200">{t.recipes.kcalLabel}</dt>
+                  <dt className="text-brand-200">{t.recipes.kcalLabel}</dt>
                   <dd className="text-lg font-semibold">{recipe.perServing.calories}</dd>
                 </div>
               </dl>
             </section>
 
-            <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+            <section className="card p-6">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-semibold">{t.recipes.steps}</h2>
-                <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-400">
+                <span className="rounded-full bg-ink-100 px-2.5 py-1 text-xs text-ink-500">
                   {t.recipeDetail.timersTitle}{" "}
-                  <span className="text-[10px] font-medium uppercase">{t.common.comingSoon}</span>
+                  <span className="text-xs font-medium uppercase">{t.common.comingSoon}</span>
                 </span>
               </div>
               <ol className="mt-4 space-y-4">
                 {recipe.steps.map((step, index) => (
                   <li key={index} className="flex gap-3">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-sm font-semibold text-white">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-700 text-sm font-semibold text-white">
                       {index + 1}
                     </span>
-                    <p className="pt-0.5 text-sm text-slate-700">{step}</p>
+                    <p className="pt-0.5 text-sm text-ink-700">{step}</p>
                   </li>
                 ))}
               </ol>
@@ -174,23 +174,23 @@ export default function RecipeDetailPage() {
           </div>
 
           <div className="space-y-4">
-            <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+            <section className="card p-5">
               <h2 className="font-semibold">{t.recipes.perServing}</h2>
               <p className="mt-2 text-3xl font-bold">
                 {recipe.perServing.calories}{" "}
-                <span className="text-sm font-normal text-slate-500">{t.recipes.kcalLabel}</span>
+                <span className="text-sm font-normal text-ink-500">{t.recipes.kcalLabel}</span>
               </p>
               <dl className="mt-4 space-y-2 text-sm">
                 {nutrition.map(([label, value]) => (
                   <div key={label} className="flex justify-between gap-3">
-                    <dt className="text-slate-600">{label}</dt>
+                    <dt className="text-ink-600">{label}</dt>
                     <dd className="font-semibold">{value}</dd>
                   </div>
                 ))}
               </dl>
             </section>
 
-            <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+            <section className="card p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-semibold">{t.recipes.ingredients}</h2>
                 <div className="flex items-center gap-2" role="group" aria-label={t.recipeDetail.portionsLabel}>
@@ -199,7 +199,7 @@ export default function RecipeDetailPage() {
                     aria-label={t.recipeDetail.fewer}
                     disabled={portions <= 1}
                     onClick={() => setPortions((current) => Math.max(1, current - 1))}
-                    className="h-7 w-7 rounded-full border border-slate-300 text-sm disabled:opacity-40"
+                    className="h-7 w-7 rounded-full border border-ink-300 text-sm disabled:opacity-40"
                   >
                     −
                   </button>
@@ -211,18 +211,18 @@ export default function RecipeDetailPage() {
                     aria-label={t.recipeDetail.more}
                     disabled={portions >= MAX_PORTIONS}
                     onClick={() => setPortions((current) => Math.min(MAX_PORTIONS, current + 1))}
-                    className="h-7 w-7 rounded-full border border-slate-300 text-sm disabled:opacity-40"
+                    className="h-7 w-7 rounded-full border border-ink-300 text-sm disabled:opacity-40"
                   >
                     +
                   </button>
                 </div>
               </div>
-              <ul className="mt-3 divide-y divide-slate-100 text-sm">
+              <ul className="mt-3 divide-y divide-ink-100 text-sm">
                 {recipe.ingredients.map((item, index) => (
                   <li key={`${item.foodId}-${index}`} className="flex items-center justify-between gap-3 py-2">
                     <span>{item.foodName}</span>
                     <span className="flex items-center gap-3">
-                      <span className="whitespace-nowrap text-slate-500">
+                      <span className="whitespace-nowrap text-ink-500">
                         {t.recipes.grams.replace("{grams}", String(Math.round((item.grams / recipe.servings) * portions)))}
                       </span>
                       <button
@@ -230,7 +230,7 @@ export default function RecipeDetailPage() {
                         aria-label={`${t.recipeDetail.addOneToShopping}: ${item.foodName}`}
                         disabled={shopping}
                         onClick={() => addToShopping([item.foodId])}
-                        className="rounded-full border border-emerald-700 px-2.5 py-0.5 text-xs font-medium text-emerald-800 hover:bg-emerald-50 disabled:opacity-50"
+                        className="rounded-full border border-brand-700 px-2.5 py-0.5 text-xs font-medium text-brand-800 hover:bg-brand-50 disabled:opacity-50"
                       >
                         + {t.recipeDetail.addOneToShopping}
                       </button>
@@ -242,11 +242,11 @@ export default function RecipeDetailPage() {
                 type="button"
                 onClick={() => addToShopping()}
                 disabled={shopping}
-                className="mt-3 w-full rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+                className="btn-primary mt-3 w-full"
               >
                 {t.recipeDetail.addAllToShopping}
               </button>
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-ink-500">
                 {t.recipeDetail.totalKcal.replace("{kcal}", String(recipe.perServing.calories * portions))}
               </p>
             </section>
@@ -261,27 +261,27 @@ export default function RecipeDetailPage() {
 
 function SoonBadge() {
   const { t } = useI18n();
-  return <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium uppercase text-slate-500">{t.common.comingSoon}</span>;
+  return <span className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-medium uppercase text-ink-500">{t.common.comingSoon}</span>;
 }
 
 function SoonButton({ label }: { label: string }) {
   const { t } = useI18n();
   return (
-    <button type="button" disabled className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-400">
+    <button type="button" disabled className="flex items-center gap-2 rounded-lg border border-ink-200 px-3 py-2 text-sm text-ink-500">
       {label}
-      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium uppercase">{t.common.comingSoon}</span>
+      <span className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-medium uppercase">{t.common.comingSoon}</span>
     </button>
   );
 }
 
 function SoonCard({ title, text }: { title: string; text: string }) {
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-semibold">{title}</h2>
         <SoonBadge />
       </div>
-      <p className="mt-2 text-sm text-slate-500">{text}</p>
+      <p className="mt-2 text-sm text-ink-500">{text}</p>
     </section>
   );
 }

@@ -94,7 +94,7 @@ export default function ProgressPage() {
       subtitle={t.progress.subtitle}
       topStat={topStat}
       actions={
-        <div role="group" aria-label={t.progress.periodLabel} className="flex flex-wrap gap-1 rounded-lg bg-white p-1 ring-1 ring-slate-200">
+        <div role="group" aria-label={t.progress.periodLabel} className="flex flex-wrap gap-1 rounded-lg bg-white p-1 ring-1 ring-ink-200">
           {PERIODS.map((item) => (
             <button
               key={item}
@@ -102,7 +102,7 @@ export default function ProgressPage() {
               onClick={() => setPeriod(item)}
               aria-pressed={period === item}
               className={`rounded-md px-3 py-1.5 text-xs font-semibold ${
-                period === item ? "bg-emerald-700 text-white" : "text-slate-600 hover:bg-slate-100"
+                period === item ? "bg-brand-700 text-white" : "text-ink-600 hover:bg-ink-100"
               }`}
             >
               {item}
@@ -111,16 +111,16 @@ export default function ProgressPage() {
         </div>
       }
     >
-      {state.status === "loading" && <p className="text-sm text-slate-600">{t.common.loading}</p>}
+      {state.status === "loading" && <p className="text-sm text-ink-600">{t.common.loading}</p>}
 
       {state.status === "error" && (
-        <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
+        <p role="alert" className="alert-error">
           {state.message ?? t.common.genericError}
         </p>
       )}
 
       {state.status === "noProfile" && (
-        <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+        <section className="card p-6">
           <p className="font-medium">{t.progress.noProfile}</p>
         </section>
       )}
@@ -157,19 +157,19 @@ function ReadyView({
 
   return (
     <>
-      <section className="grid gap-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-white p-6 ring-1 ring-slate-200/70 lg:grid-cols-3">
+      <section className="grid gap-4 rounded-2xl bg-gradient-to-r from-brand-50 to-white p-6 ring-1 ring-ink-200/70 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">{t.progress.mainFocus}</p>
-          <p className="mt-2 text-3xl font-bold tracking-tight">{t.progress.goals[profile.goal]}</p>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="text-xs font-semibold uppercase tracking-wide text-brand-800">{t.progress.mainFocus}</p>
+          <p className="mt-2 text-3xl font-bold">{t.progress.goals[profile.goal]}</p>
+          <p className="mt-2 text-sm text-ink-600">
             {t.progress.activity}: {t.progress.activityLevels[profile.activityLevel]}
           </p>
-          <p className="mt-3 text-xs text-slate-500">{t.progress.focusNote}</p>
+          <p className="mt-3 text-xs text-ink-500">{t.progress.focusNote}</p>
         </div>
-        <div className="flex flex-col justify-center rounded-xl bg-white p-4 ring-1 ring-slate-200">
-          <p className="text-xs text-slate-500">{t.progress.currentWeight}</p>
+        <div className="flex flex-col justify-center rounded-xl bg-white p-4 ring-1 ring-ink-200">
+          <p className="text-xs text-ink-500">{t.progress.currentWeight}</p>
           <p className="mt-1 text-3xl font-bold">
-            {profile.weightKg.toFixed(1)} <span className="text-base font-medium text-slate-500">kg</span>
+            {profile.weightKg.toFixed(1)} <span className="text-base font-medium text-ink-500">kg</span>
           </p>
         </div>
       </section>
@@ -188,9 +188,9 @@ function ReadyView({
         />
       </div>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+      <section className="card p-6">
         <h2 className="font-semibold">{t.progress.goalStatusTitle}</h2>
-        <p className="text-xs text-slate-500">{t.progress.goalStatusSubtitle}</p>
+        <p className="text-xs text-ink-500">{t.progress.goalStatusSubtitle}</p>
         <div className="mt-5 space-y-5">
           <GoalRow label={t.progress.calories} consumed={totals.calories} target={targets.calories} unit="kcal" ofText={t.progress.ofTarget} statusText={statusLabel(caloriesPercent, t.progress)} />
           <GoalRow label={t.progress.protein} consumed={totals.proteinGrams} target={targets.proteinGrams} unit="g" ofText={t.progress.ofTarget} statusText={statusLabel(proteinPercent, t.progress)} />
@@ -200,7 +200,7 @@ function ReadyView({
         </div>
       </section>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+      <section className="card p-6">
         <CalorieChart days={history} target={targets.calories} />
       </section>
 
@@ -236,7 +236,7 @@ function CalorieChart({ days, target }: { days: DayPoint[]; target: number }) {
   return (
     <>
       <h2 className="font-semibold">{p.calorieChartTitle}</h2>
-      <p className="mt-1 text-xs text-slate-500">{p.calorieChartText}</p>
+      <p className="mt-1 text-xs text-ink-500">{p.calorieChartText}</p>
       <svg viewBox={`0 0 ${width} ${height}`} className="mt-5 h-48 w-full" role="img" aria-label={p.calorieChartTitle}>
         {target > 0 && (
           <line x1={pad} x2={width - pad} y1={y(target)} y2={y(target)} stroke="#94a3b8" strokeDasharray="6 4" strokeWidth={1.5} />
@@ -256,13 +256,13 @@ function CalorieChart({ days, target }: { days: DayPoint[]; target: number }) {
         )}
       </svg>
       {first && last && (
-        <div className="mt-2 flex justify-between text-xs text-slate-500">
+        <div className="mt-2 flex justify-between text-xs text-ink-500">
           <span>{formatDate(first.date)}</span>
           <span>{p.calorieChartTarget.replace("{target}", target.toLocaleString())}</span>
           <span>{formatDate(last.date)}</span>
         </div>
       )}
-      <p className="mt-3 text-xs text-slate-500">{p.calorieChartLegend}</p>
+      <p className="mt-3 text-xs text-ink-500">{p.calorieChartLegend}</p>
     </>
   );
 }
@@ -273,18 +273,18 @@ function ConsistencyCard({ days, target }: { days: DayPoint[]; target: number })
   const lastWeek = days.slice(-7);
   const hit = onTargetCount(lastWeek, target);
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <h2 className="font-semibold">{t.progress.consistencyTitle}</h2>
-      <p className="mt-1 text-xs text-slate-500">{t.progress.consistencyText}</p>
+      <p className="mt-1 text-xs text-ink-500">{t.progress.consistencyText}</p>
       <p className="mt-4 text-2xl font-bold">
-        {hit} <span className="text-sm font-normal text-slate-500">{t.progress.consistencyOf}</span>
+        {hit} <span className="text-sm font-normal text-ink-500">{t.progress.consistencyOf}</span>
       </p>
       <ul className="mt-4 flex justify-between gap-1" aria-label={t.progress.consistencyTitle}>
         {lastWeek.map((day) => {
           const weekday = new Date(`${day.date}T00:00:00`).toLocaleDateString(language === "de" ? "de-DE" : "en-GB", { weekday: "short" });
-          const tone = isOnTarget(day.calories, target) ? "bg-emerald-600" : day.calories > 0 ? "bg-amber-400" : "bg-slate-200";
+          const tone = isOnTarget(day.calories, target) ? "bg-brand-600" : day.calories > 0 ? "bg-amber-400" : "bg-ink-200";
           return (
-            <li key={day.date} className="flex flex-1 flex-col items-center gap-1 text-[10px] text-slate-500">
+            <li key={day.date} className="flex flex-1 flex-col items-center gap-1 text-xs text-ink-500">
               <span className={`h-6 w-full rounded-md ${tone}`} aria-hidden="true" />
               {weekday}
             </li>
@@ -300,13 +300,13 @@ function StreakCard({ days }: { days: DayPoint[] }) {
   const streak = currentStreak(days);
   const best = bestStreak(days);
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <h2 className="font-semibold">{t.progress.streakTitle}</h2>
-      <p className="mt-1 text-xs text-slate-500">{t.progress.streakText}</p>
+      <p className="mt-1 text-xs text-ink-500">{t.progress.streakText}</p>
       <p className="mt-4 text-2xl font-bold">
-        {streak} <span className="text-sm font-normal text-slate-500">{t.progress.streakDays}</span>
+        {streak} <span className="text-sm font-normal text-ink-500">{t.progress.streakDays}</span>
       </p>
-      <p className="mt-2 text-xs text-slate-500">
+      <p className="mt-2 text-xs text-ink-500">
         {streak === 0 ? t.progress.streakNone : t.progress.streakBest.replace("{count}", String(best))}
       </p>
     </section>
@@ -316,21 +316,21 @@ function StreakCard({ days }: { days: DayPoint[] }) {
 function AchievementsCard({ days, target }: { days: DayPoint[]; target: number }) {
   const { t } = useI18n();
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <h2 className="font-semibold">{t.progress.achievementsTitle}</h2>
-      <p className="mt-1 text-xs text-slate-500">{t.progress.achievementsText}</p>
+      <p className="mt-1 text-xs text-ink-500">{t.progress.achievementsText}</p>
       <ul className="mt-4 space-y-2 text-sm">
         {achievements(days, target).map((item) => (
           <li key={item.key} className="flex items-center gap-2">
             <span
               className={`flex h-5 w-5 items-center justify-center rounded-full text-xs font-bold ${
-                item.unlocked ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-400"
+                item.unlocked ? "bg-brand-600 text-white" : "bg-ink-100 text-ink-500"
               }`}
               aria-hidden="true"
             >
               {item.unlocked ? "✓" : ""}
             </span>
-            <span className={item.unlocked ? "font-medium text-slate-800" : "text-slate-400"}>
+            <span className={item.unlocked ? "font-medium text-ink-800" : "text-ink-500"}>
               {t.progress.achievementLabels[item.key as AchievementKey]}
             </span>
           </li>
@@ -346,9 +346,9 @@ function InsightCard({ days, periodDays, target }: { days: DayPoint[]; periodDay
   const logged = loggedCount(days);
   const average = averageOnLoggedDays(days);
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <h2 className="font-semibold">{t.progress.insightTitle}</h2>
-      <p className="mt-1 text-xs text-slate-500">{t.progress.insightText}</p>
+      <p className="mt-1 text-xs text-ink-500">{t.progress.insightText}</p>
       <ul className="mt-4 space-y-1 text-sm">
         <li>{t.progress.insightLogged.replace("{count}", String(logged)).replace("{days}", String(periodDays))}</li>
         <li>
@@ -373,10 +373,10 @@ function statusLabel(percent: number, labels: { statusOn: string; statusBelow: s
 
 function StatCard({ label, value, detail }: { label: string; value: string; detail?: string }) {
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
-      <p className="text-sm text-slate-600">{label}</p>
+    <div className="card p-5">
+      <p className="text-sm text-ink-600">{label}</p>
       <p className="mt-2 text-2xl font-bold">{value}</p>
-      {detail && <p className="mt-1 text-xs text-slate-500">{detail}</p>}
+      {detail && <p className="mt-1 text-xs text-ink-500">{detail}</p>}
     </div>
   );
 }
@@ -402,15 +402,15 @@ function GoalRow({
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <p className="font-medium">{label}</p>
-        <p className="text-slate-600">
-          {Math.round(consumed * 10) / 10} {unit} <span className="text-slate-400">{ofText.replace("{target}", `${target} ${unit}`)}</span>
+        <p className="text-ink-600">
+          {Math.round(consumed * 10) / 10} {unit} <span className="text-ink-500">{ofText.replace("{target}", `${target} ${unit}`)}</span>
         </p>
       </div>
       <div className="mt-2 flex items-center gap-3">
-        <div className="h-2 flex-1 rounded-full bg-slate-100" aria-hidden="true">
-          <div className={`h-2 rounded-full ${onTarget ? "bg-emerald-600" : "bg-amber-500"}`} style={{ width: `${Math.min(100, percent)}%` }} />
+        <div className="h-2 flex-1 rounded-full bg-ink-100" aria-hidden="true">
+          <div className={`h-2 rounded-full ${onTarget ? "bg-brand-600" : "bg-amber-500"}`} style={{ width: `${Math.min(100, percent)}%` }} />
         </div>
-        <span className={`w-28 shrink-0 text-right text-xs font-semibold ${onTarget ? "text-emerald-700" : "text-amber-700"}`}>
+        <span className={`w-28 shrink-0 text-right text-xs font-semibold ${onTarget ? "text-brand-700" : "text-amber-700"}`}>
           {percent}% · {statusText}
         </span>
       </div>
@@ -421,12 +421,12 @@ function GoalRow({
 function SoonCard({ title, text }: { title: string; text: string }): ReactNode {
   const { t } = useI18n();
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-semibold">{title}</h2>
-        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium uppercase text-slate-500">{t.common.comingSoon}</span>
+        <span className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-medium uppercase text-ink-500">{t.common.comingSoon}</span>
       </div>
-      <p className="mt-2 text-sm text-slate-500">{text}</p>
+      <p className="mt-2 text-sm text-ink-500">{text}</p>
     </section>
   );
 }

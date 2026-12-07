@@ -382,3 +382,35 @@ Problems and fixes:
 - README: the status still said "Foundation only" and listed Recharts, which is not used. Updated.
 Not errors: TheMealDB returns 503 when the server has no internet access; the AI coach answers "not set up yet" without GEMINI_API_KEY.
 Verification: mvn test 133 tests, 0 failures; npm run build passed; npx vitest run 101 of 101 passed; browser run without page errors.
+
+## Step 25: Server-only API calls, no browser storage, responsive redesign
+What:
+- Session: login, sign-up, Google and refresh now set two httpOnly, SameSite=Lax cookies (nd_access on /api, nd_refresh on /api/auth). Tokens never reach JavaScript. Logout clears both. A filter rejects POST/PUT/PATCH/DELETE under /api without the X-Requested-With: NutriDay header, which blocks cross-site form posts against the cookie session.
+- Google sign-in moved to the server: GET /api/auth/google/start redirects to Google with a state cookie, and /api/auth/google/callback checks the state, exchanges the code for an ID token and continues with the existing email code step. The Google script is no longer loaded in the browser. The button only shows when the server reports Google as configured (GET /api/auth/providers).
+- Pantry scan: the on-device model (Transformers.js, downloaded from Hugging Face in the browser) was removed. The photo goes to POST /api/fridge/scan, which asks Gemini for a list of pantry foods (at most 15 unique names).
+- No browser storage: language, the lunch tip dismissal (table user_preferences, GET/PATCH /api/users/me/preferences) and the last 8 barcode scans (table recent_barcode_scans, GET /api/foods/recent-scans) are stored per user. Migration V21.
+- Redesign: a new design system chosen with the ui-ux-pro-max skill (profile "calorie and nutrition counter", minimal Swiss style) and checked with the VectorLab UX rules. Plus Jakarta Sans (self-hosted), one green accent, neutral canvas, white cards with a hairline border and a very light shadow, at most three font weights, no text under 12 px, 44 px touch targets, visible focus rings, reduced motion respected. Shared CSS classes (card, btn-primary, btn-secondary, input, chip, segmented, meter) replace the many one-off colour values.
+- Responsive app shell: full sidebar from 1280 px, icon rail from 768 px, and on phones a top bar with a menu drawer (focus trap, Escape closes) plus a bottom tab bar with a central "log meal" button. Page content is capped at 1280 px; the shell spans the screen. Dialogs open full screen on phones.
+- Auth pages: one centred card. Claims that were not true (HIPAA, "biometric", "+12k users", free trial, "remember device") were removed.
+Problems and fixes:
+- Dialogs were rendered inside a container with vertical spacing, which pushed the fixed overlay 24 px down. They now render into document.body (portal).
+- On the Today page the food name was cut to "Ba..." on phones next to four buttons. The actions now sit on their own row.
+Not done: the auth pages are still English only. FigCraft (a desktop design app) could not be used in the headless environment.
+Verification: mvn test 139 tests, 0 failures; npx vitest run 101 of 101; npm run build passed; browser run of 11 pages at 375, 768 and 1280 px without horizontal overflow or page errors; localStorage, sessionStorage and document.cookie are empty in the browser (only the two httpOnly cookies exist); no request from the browser leaves localhost.
+Presentation slide idea: "The browser talks to one server only. Keys, tokens and outside services stay on the backend."
+
+## Schritt 25: API-Aufrufe nur im Backend, kein Browserspeicher, responsives Redesign
+Was:
+- Sitzung: Login, Registrierung, Google und Refresh setzen jetzt zwei httpOnly-Cookies mit SameSite=Lax (nd_access für /api, nd_refresh für /api/auth). Tokens erreichen JavaScript nicht mehr. Logout löscht beide. Ein Filter lehnt POST/PUT/PATCH/DELETE unter /api ohne den Header X-Requested-With: NutriDay ab und verhindert so Formular-Angriffe von fremden Seiten.
+- Google-Anmeldung läuft auf dem Server: GET /api/auth/google/start leitet mit einem State-Cookie zu Google weiter, /api/auth/google/callback prüft den State, tauscht den Code gegen ein ID-Token und geht weiter zum bestehenden E-Mail-Code. Das Google-Skript wird im Browser nicht mehr geladen. Der Button erscheint nur, wenn der Server Google als eingerichtet meldet (GET /api/auth/providers).
+- Vorratsscan: das Modell im Browser (Transformers.js, von Hugging Face geladen) wurde entfernt. Das Foto geht an POST /api/fridge/scan, das Gemini nach einer Liste von Lebensmitteln fragt (höchstens 15 eindeutige Namen).
+- Kein Browserspeicher: Sprache, das Ausblenden des Mittagstipps (Tabelle user_preferences, GET/PATCH /api/users/me/preferences) und die letzten 8 Barcode-Scans (Tabelle recent_barcode_scans, GET /api/foods/recent-scans) werden pro Nutzer gespeichert. Migration V21.
+- Redesign: ein neues Designsystem, gewählt mit dem Skill ui-ux-pro-max (Profil "Kalorien- und Nährwertzähler", minimaler Schweizer Stil) und geprüft mit den VectorLab-UX-Regeln. Schrift Plus Jakarta Sans (lokal eingebunden), eine grüne Akzentfarbe, neutraler Hintergrund, weiße Karten mit feinem Rand und sehr leichtem Schatten, höchstens drei Schriftstärken, kein Text unter 12 px, Touch-Flächen von 44 px, sichtbarer Fokus, reduzierte Bewegung wird beachtet. Gemeinsame CSS-Klassen (card, btn-primary, btn-secondary, input, chip, segmented, meter) ersetzen viele einzelne Farbwerte.
+- Responsive App-Hülle: volle Seitenleiste ab 1280 px, Symbolleiste ab 768 px, auf dem Handy eine obere Leiste mit Menü (Fokusfalle, Escape schließt) und eine untere Tab-Leiste mit einem mittleren Button "Mahlzeit erfassen". Der Seiteninhalt ist auf 1280 px begrenzt, die Hülle nutzt die ganze Breite. Dialoge öffnen sich auf dem Handy im Vollbild.
+- Anmeldeseiten: eine zentrierte Karte. Unwahre Angaben (HIPAA, "biometrisch", "+12k Nutzer", Testphase, "Gerät merken") wurden entfernt.
+Probleme und Lösungen:
+- Dialoge lagen in einem Container mit vertikalem Abstand, dadurch rutschte das feste Overlay 24 px nach unten. Sie werden jetzt in document.body gerendert (Portal).
+- Auf der Seite Heute wurde der Lebensmittelname auf dem Handy neben vier Buttons zu "Ba..." gekürzt. Die Aktionen stehen jetzt in einer eigenen Zeile.
+Nicht erledigt: die Anmeldeseiten sind weiterhin nur auf Englisch. FigCraft (eine Desktop-Design-App) ließ sich in der Umgebung ohne Bildschirm nicht nutzen.
+Verifikation: mvn test 139 Tests, 0 Fehler; npx vitest run 101 von 101; npm run build bestanden; Browserlauf über 11 Seiten bei 375, 768 und 1280 px ohne horizontales Überlaufen und ohne Seitenfehler; localStorage, sessionStorage und document.cookie sind im Browser leer (nur die zwei httpOnly-Cookies existieren); keine Anfrage aus dem Browser verlässt localhost.
+Folienidee für die Präsentation: "Der Browser spricht nur mit einem Server. Schlüssel, Tokens und externe Dienste bleiben im Backend."

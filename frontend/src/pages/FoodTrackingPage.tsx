@@ -312,21 +312,21 @@ export default function FoodTrackingPage() {
           <button
             type="button"
             onClick={() => changeMode("BARCODE")}
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50"
+            className="rounded-lg border border-ink-200 px-3 py-2 text-sm text-ink-700 hover:bg-ink-50"
           >
             {t.food.recentScans}
           </button>
           <button
             type="button"
             onClick={() => setDialogOpen(true)}
-            className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+            className="btn-primary"
           >
             {t.food.quickAdd}
           </button>
         </>
       }
     >
-      <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 sm:p-6">
+      <section className="card p-4 sm:p-6">
         <div className="flex flex-wrap gap-2">
           <ModeButton active={mode === "SEARCH"} onClick={() => changeMode("SEARCH")}>
             {t.food.modeSearch}
@@ -341,8 +341,8 @@ export default function FoodTrackingPage() {
 
         {mode === "SEARCH" ? (
           <>
-            <div className="mt-4 flex items-center gap-3 rounded-xl border border-slate-300 px-4 py-2.5 focus-within:border-emerald-600 bg-white text-slate-900 [color-scheme:light]">
-              <span aria-hidden="true" className="text-slate-400">
+            <div className="mt-4 flex items-center gap-3 rounded-xl border border-ink-300 px-4 py-2.5 focus-within:border-brand-600 bg-white text-ink-900">
+              <span aria-hidden="true" className="text-ink-500">
                 &#x2315;
               </span>
               <input
@@ -351,9 +351,9 @@ export default function FoodTrackingPage() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t.food.searchPlaceholder}
                 aria-label={t.food.searchPlaceholder}
-                className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 [color-scheme:light] focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-sm text-ink-900 focus:outline-none"
               />
-              <kbd className="hidden rounded border border-slate-300 px-1.5 text-[10px] text-slate-500 sm:inline">
+              <kbd className="hidden rounded border border-ink-300 px-1.5 text-xs text-ink-500 sm:inline">
                 {t.food.escHint}
               </kbd>
             </div>
@@ -378,7 +378,7 @@ export default function FoodTrackingPage() {
             <button
               type="button"
               onClick={() => setScanning((current) => !current)}
-              className="rounded-lg border border-emerald-700 px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"
+              className="rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50"
             >
               {scanning ? t.food.stopScanning : t.food.scanWithCamera}
             </button>
@@ -394,27 +394,27 @@ export default function FoodTrackingPage() {
               onChange={(event) => setBarcodeText(event.target.value)}
               placeholder={t.food.barcodePlaceholder}
               aria-label={t.food.barcodePlaceholder}
-              className="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+              className="input min-w-0 flex-1"
             />
             <button
               type="submit"
               disabled={onlineBusy || barcodeText.trim().length === 0}
-              className="rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+              className="btn-primary"
             >
               {onlineBusy ? t.food.lookingUp : t.food.lookupBarcode}
             </button>
-            <p className="w-full text-xs text-slate-500">{t.food.barcodeHint}</p>
+            <p className="w-full text-xs text-ink-500">{t.food.barcodeHint}</p>
           </form>
           </div>
         )}
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-sm text-slate-600">
+          <label className="flex items-center gap-2 text-sm text-ink-600">
             {t.food.addTo}
             <select
               value={meal}
               onChange={(event) => setMeal(event.target.value as MealType)}
-              className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"
+              className="rounded-lg border border-ink-300 bg-white px-2 py-1.5 text-sm"
             >
               {MEAL_ORDER.map((mealType) => (
                 <option key={mealType} value={mealType}>
@@ -428,31 +428,31 @@ export default function FoodTrackingPage() {
               type="button"
               onClick={searchOnline}
               disabled={query.trim().length < MIN_QUERY_LENGTH || onlineBusy}
-              className="rounded-lg border border-emerald-700 px-3 py-1.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 disabled:opacity-50"
+              className="rounded-lg border border-brand-700 px-3 py-1.5 text-sm font-semibold text-brand-800 hover:bg-brand-50 disabled:opacity-50"
             >
               {onlineBusy ? t.food.searching : t.food.searchOnline}
             </button>
           )}
         </div>
-        {mode === "SEARCH" && view === "COMMON" && <p className="mt-2 text-xs text-slate-500">{t.food.onlineHint}</p>}
-        {mode === "SEARCH" && view === "BRANDED" && <p className="mt-2 text-xs text-slate-500">{t.food.brandedHint}</p>}
+        {mode === "SEARCH" && view === "COMMON" && <p className="mt-2 text-xs text-ink-500">{t.food.onlineHint}</p>}
+        {mode === "SEARCH" && view === "BRANDED" && <p className="mt-2 text-xs text-ink-500">{t.food.brandedHint}</p>}
 
-        {notice && <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
+        {notice && <p className="mt-4 rounded-lg bg-brand-50 p-3 text-sm text-brand-800">{notice}</p>}
         {searchError && (
-          <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+          <p role="alert" className="alert-error mt-4">
             {searchError}
           </p>
         )}
         {mode === "SEARCH" && !typedEnough && query.trim().length > 0 && (
-          <p className="mt-4 text-sm text-slate-500">{t.food.minChars}</p>
+          <p className="mt-4 text-sm text-ink-500">{t.food.minChars}</p>
         )}
-        {searching && <p className="mt-4 text-sm text-slate-500">{t.common.loading}</p>}
+        {searching && <p className="mt-4 text-sm text-ink-500">{t.common.loading}</p>}
         {mode === "SEARCH" && !searching && typedEnough && !searchError && shownResults.length === 0 && (
-          <p className="mt-4 text-sm text-slate-500">{emptyMessage}</p>
+          <p className="mt-4 text-sm text-ink-500">{emptyMessage}</p>
         )}
 
         {shownResults.length > 0 && (
-          <ul className="mt-4 divide-y divide-slate-200">
+          <ul className="mt-4 divide-y divide-ink-200">
             {shownResults.map((food, index) => (
               <FoodRow
                 key={food.id}
@@ -476,12 +476,12 @@ export default function FoodTrackingPage() {
               type="button"
               onClick={() => onlineResults && scannedBarcode && addToShopping(onlineResults[0], scannedBarcode)}
               disabled={addingToShopping}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-100 disabled:opacity-50"
+              className="btn-secondary"
             >
               {t.food.addToShopping}
             </button>
             {shoppingNotice && (
-              <p role="status" className="text-sm text-emerald-700">
+              <p role="status" className="text-sm text-brand-700">
                 {shoppingNotice}
               </p>
             )}
@@ -491,9 +491,9 @@ export default function FoodTrackingPage() {
           <div className="mt-6">
             <h3 className="text-sm font-semibold">{t.food.recentScansTitle}</h3>
             {recentScans.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-500">{t.food.recentScansEmpty}</p>
+              <p className="mt-2 text-sm text-ink-500">{t.food.recentScansEmpty}</p>
             ) : (
-              <ul className="mt-2 divide-y divide-slate-200">
+              <ul className="mt-2 divide-y divide-ink-200">
                 {recentScans.map((food) => (
                   <FoodRow
                     key={food.id}
@@ -526,12 +526,12 @@ export default function FoodTrackingPage() {
       </div>
 
       {actionError && (
-        <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <p role="alert" className="alert-error">
           {actionError}
         </p>
       )}
       {dayError && (
-        <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
+        <p role="alert" className="alert-error">
           {dayError}
         </p>
       )}
@@ -613,9 +613,9 @@ function CameraScanner({ onDetected, onClose }: { onDetected: (code: string) => 
 
   if (status === "unsupported") {
     return (
-      <div className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
+      <div className="rounded-xl bg-ink-50 p-4 text-sm text-ink-600">
         <p>{t.food.cameraUnsupported}</p>
-        <button type="button" onClick={onClose} className="mt-3 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-100">
+        <button type="button" onClick={onClose} className="btn-secondary btn-sm mt-3">
           {t.food.stopScanning}
         </button>
       </div>
@@ -624,14 +624,14 @@ function CameraScanner({ onDetected, onClose }: { onDetected: (code: string) => 
 
   return (
     <div className="space-y-3">
-      <video ref={videoRef} playsInline muted className="aspect-video w-full rounded-xl bg-slate-900 object-cover" />
+      <video ref={videoRef} playsInline muted className="aspect-video w-full rounded-xl bg-ink-900 object-cover" />
       <p
         role={status === "denied" ? "alert" : undefined}
-        className={`text-xs ${status === "denied" ? "text-red-700" : "text-slate-500"}`}
+        className={`text-xs ${status === "denied" ? "text-red-700" : "text-ink-500"}`}
       >
         {status === "denied" ? t.food.cameraDenied : t.food.scanHint}
       </p>
-      <button type="button" onClick={onClose} className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-100">
+      <button type="button" onClick={onClose} className="btn-secondary btn-sm">
         {t.food.stopScanning}
       </button>
     </div>
@@ -645,7 +645,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       onClick={onClick}
       aria-pressed={active}
       className={`rounded-full px-3 py-1.5 text-xs font-semibold ${
-        active ? "bg-emerald-700 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+        active ? "bg-brand-700 text-white" : "bg-ink-100 text-ink-700 hover:bg-ink-200"
       }`}
     >
       {children}
@@ -660,7 +660,7 @@ function ModeButton({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       aria-pressed={active}
       className={`rounded-lg px-4 py-2 text-sm font-semibold ${
-        active ? "bg-emerald-700 text-white" : "border border-slate-200 text-slate-700 hover:bg-slate-50"
+        active ? "bg-brand-700 text-white" : "border border-ink-200 text-ink-700 hover:bg-ink-50"
       }`}
     >
       {children}
@@ -700,7 +700,7 @@ function FoodRow({
   return (
     <li className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 flex-1 gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-sm font-bold text-emerald-800">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-sm font-bold text-brand-800">
           {food.name.charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0">
@@ -720,13 +720,13 @@ function FoodRow({
               <button
                 type="button"
                 onClick={onAddToShopping}
-                className="shrink-0 rounded border border-slate-300 px-2 py-0.5 text-xs font-medium hover:bg-slate-100"
+                className="btn-secondary btn-sm shrink-0"
               >
                 {t.food.addToShopping}
               </button>
             )}
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-500">
             {origin}
             {origin && " · "}
             {t.food.perPortion.replace("{amount}", String(food.servingSize)).replace("{unit}", food.servingUnit)}
@@ -747,7 +747,7 @@ function FoodRow({
 
       <div className="flex items-center gap-3 sm:flex-col sm:items-end">
         <p className="text-xl font-bold">
-          {food.calories} <span className="text-xs font-medium text-slate-500">kcal</span>
+          {food.calories} <span className="text-xs font-medium text-ink-500">kcal</span>
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <input
@@ -755,17 +755,17 @@ function FoodRow({
             value={amount}
             onChange={(event) => onAmountChange(event.target.value)}
             aria-label={t.food.amount}
-            className="w-20 rounded-lg border border-slate-300 px-2 py-1.5 text-sm"
+            className="w-20 rounded-lg border border-ink-300 px-2 py-1.5 text-sm"
           />
-          <span className="text-xs text-slate-500">{food.servingUnit}</span>
+          <span className="text-xs text-ink-500">{food.servingUnit}</span>
           <button
             type="button"
             onClick={onAdd}
             disabled={busy}
             className={`rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${
               isTopMatch
-                ? "bg-emerald-700 text-white hover:bg-emerald-800"
-                : "border border-emerald-700 text-emerald-800 hover:bg-emerald-50"
+                ? "bg-brand-700 text-white hover:bg-brand-800"
+                : "border border-brand-700 text-brand-800 hover:bg-brand-50"
             }`}
           >
             {addLabel}
@@ -775,7 +775,7 @@ function FoodRow({
               type="button"
               onClick={onDelete}
               disabled={busy}
-              className="rounded-lg border border-slate-300 px-2.5 py-2 text-xs font-medium hover:bg-slate-100 disabled:opacity-50"
+              className="btn-secondary btn-sm"
             >
               {t.food.deleteFood}
             </button>
@@ -802,26 +802,26 @@ function IntakeTimeline({
   const percent = targetCalories ? Math.min(100, Math.round((totals.calories / targetCalories) * 100)) : 0;
 
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 sm:p-6">
+    <section className="card p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-semibold">{t.food.intakeTitle}</h2>
-          <p className="text-xs text-slate-500">{t.food.intakeSubtitle}</p>
+          <p className="text-xs text-ink-500">{t.food.intakeSubtitle}</p>
         </div>
         <div className="text-right">
           <p className="text-sm font-bold">
             {totals.calories.toLocaleString()}
-            {targetCalories !== null && <span className="font-medium text-slate-500"> / {targetCalories.toLocaleString()} kcal</span>}
-            {targetCalories === null && <span className="font-medium text-slate-500"> kcal</span>}
+            {targetCalories !== null && <span className="font-medium text-ink-500"> / {targetCalories.toLocaleString()} kcal</span>}
+            {targetCalories === null && <span className="font-medium text-ink-500"> kcal</span>}
           </p>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-ink-500">
             P {totals.proteinGrams} g · C {totals.carbsGrams} g · F {totals.fatGrams} g
           </p>
         </div>
       </div>
       {targetCalories !== null && (
-        <div className="mt-3 h-2 rounded-full bg-slate-100" aria-hidden="true">
-          <div className="h-2 rounded-full bg-emerald-600" style={{ width: `${percent}%` }} />
+        <div className="mt-3 h-2 rounded-full bg-ink-100" aria-hidden="true">
+          <div className="h-2 rounded-full bg-brand-600" style={{ width: `${percent}%` }} />
         </div>
       )}
 
@@ -857,29 +857,29 @@ function MealColumn({
   const logged = entries.length > 0;
 
   return (
-    <div className="rounded-xl border border-slate-200 p-4">
+    <div className="rounded-xl border border-ink-200 p-4">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold">{title}</h3>
         <span
-          className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
-            logged ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-500"
+          className={`rounded-full px-2 py-0.5 text-xs font-semibold uppercase ${
+            logged ? "bg-brand-50 text-brand-800" : "bg-ink-100 text-ink-500"
           }`}
         >
           {logged ? t.food.logged : t.food.empty}
         </span>
       </div>
       <p className="mt-2 text-xl font-bold">
-        {kcal} <span className="text-xs font-medium text-slate-500">kcal</span>
+        {kcal} <span className="text-xs font-medium text-ink-500">kcal</span>
       </p>
-      <p className="text-xs text-slate-500">P {protein} g</p>
+      <p className="text-xs text-ink-500">P {protein} g</p>
 
-      {!logged && <p className="mt-4 text-xs text-slate-500">{t.food.emptyMeal}</p>}
-      <ul className="mt-3 divide-y divide-slate-100">
+      {!logged && <p className="mt-4 text-xs text-ink-500">{t.food.emptyMeal}</p>}
+      <ul className="mt-3 divide-y divide-ink-100">
         {entries.map((entry) => (
           <li key={entry.id} className="flex items-center justify-between gap-2 py-2">
             <div className="min-w-0">
               <p className="truncate text-sm font-medium">{entry.foodName}</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-500">
                 {entry.amount} {entry.servingUnit} · {entry.calories} kcal
               </p>
             </div>
@@ -887,7 +887,7 @@ function MealColumn({
               type="button"
               onClick={() => onRemove(entry.id)}
               disabled={busyId === entry.id}
-              className="shrink-0 rounded-lg border border-slate-300 px-2 py-1 text-xs font-medium hover:bg-slate-100 disabled:opacity-50"
+              className="btn-secondary btn-sm shrink-0"
             >
               {t.food.remove}
             </button>

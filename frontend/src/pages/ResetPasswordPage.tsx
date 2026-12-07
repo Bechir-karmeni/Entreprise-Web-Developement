@@ -57,12 +57,12 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <AuthLayout panel={<ResetPanel />}>
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200/70">
-        <h1 className="text-3xl font-bold tracking-tight">Set a new password</h1>
+    <AuthLayout>
+      <div className="card w-full p-6 sm:p-8">
+        <h1 className="text-2xl font-semibold">Set a new password</h1>
         {email ? (
-          <p className="mt-1 text-sm text-slate-600">
-            Enter the 6-digit code we sent to <span className="font-semibold text-slate-800">{email}</span>.
+          <p className="mt-1 text-sm text-ink-600">
+            Enter the 6-digit code we sent to <span className="font-semibold text-ink-800">{email}</span>.
           </p>
         ) : (
           <p className="mt-1 text-sm text-red-700">
@@ -81,7 +81,7 @@ export default function ResetPasswordPage() {
               value={code}
               onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))}
               placeholder="123456"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-center text-2xl font-semibold tracking-[0.4em] text-slate-900 [color-scheme:light] placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+              className="input mt-1 text-center text-2xl font-semibold tracking-[0.4em] placeholder:text-ink-400"
             />
           </label>
 
@@ -103,16 +103,16 @@ export default function ResetPasswordPage() {
           />
 
           {error && (
-            <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+            <p role="alert" className="alert-error">
               {error}
             </p>
           )}
-          {notice && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
+          {notice && <p className="rounded-lg bg-brand-50 p-3 text-sm text-brand-800">{notice}</p>}
 
           <button
             type="submit"
             disabled={submitting || !email}
-            className="flex h-12 w-full items-center justify-center rounded-lg bg-[#00613f] text-sm font-semibold text-white shadow-sm hover:bg-[#004f33] disabled:opacity-60"
+            className="btn-primary h-12 w-full"
           >
             {submitting ? "Saving..." : "Change password"}
           </button>
@@ -123,26 +123,15 @@ export default function ResetPasswordPage() {
             type="button"
             onClick={handleResend}
             disabled={!email}
-            className="font-medium text-emerald-800 underline disabled:text-slate-400 disabled:no-underline"
+            className="font-medium text-brand-800 underline disabled:text-ink-400 disabled:no-underline"
           >
             Send a new code
           </button>
-          <Link to="/login" className="text-slate-500 underline">
+          <Link to="/login" className="text-ink-500 underline">
             Back to log in
           </Link>
         </div>
       </div>
     </AuthLayout>
-  );
-}
-
-function ResetPanel() {
-  return (
-    <div className="rounded-2xl bg-[#00613f] p-8 text-white shadow-sm">
-      <h2 className="text-2xl font-bold">Almost done</h2>
-      <p className="mt-2 text-sm text-emerald-100">
-        Enter the code from your email and choose a new password. You can then log in with it.
-      </p>
-    </div>
   );
 }

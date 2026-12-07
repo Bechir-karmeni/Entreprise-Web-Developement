@@ -151,3 +151,101 @@ export function AppleIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function GridIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <rect x="3" y="3" width="7" height="9" rx="1.5" />
+      <rect x="14" y="3" width="7" height="5" rx="1.5" />
+      <rect x="14" y="12" width="7" height="9" rx="1.5" />
+      <rect x="3" y="16" width="7" height="5" rx="1.5" />
+    </Svg>
+  );
+}
+
+export function SunIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </Svg>
+  );
+}
+
+export function CalendarIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <rect x="3" y="4.5" width="18" height="16.5" rx="2" />
+      <path d="M16 2.5v4M8 2.5v4M3 10h18" />
+    </Svg>
+  );
+}
+
+export function SearchIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </Svg>
+  );
+}
+
+export function BookIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20" />
+      <path d="M8 7h8M8 11h6" />
+    </Svg>
+  );
+}
+
+export function CartIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <circle cx="9" cy="20" r="1.5" />
+      <circle cx="18" cy="20" r="1.5" />
+      <path d="M2.5 3h3l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.5L21.5 7H6.4" />
+    </Svg>
+  );
+}
+
+export function TrendIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="m3 17 6-6 4 4 8-8" />
+      <path d="M15 7h6v6" />
+    </Svg>
+  );
+}
+
+export function BarChartIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M3 21h18" />
+      <rect x="5" y="11" width="3" height="7" rx="1" />
+      <rect x="10.5" y="6" width="3" height="12" rx="1" />
+      <rect x="16" y="13" width="3" height="5" rx="1" />
+    </Svg>
+  );
+}
+
+export function MenuIcon({ className }: IconProps) {
+  return <Svg className={className}><path d="M4 6h16M4 12h16M4 18h16" /></Svg>;
+}
+
+export function CloseIcon({ className }: IconProps) {
+  return <Svg className={className}><path d="M6 6l12 12M18 6 6 18" /></Svg>;
+}
+
+export function PlusIcon({ className }: IconProps) {
+  return <Svg className={className}><path d="M12 5v14M5 12h14" /></Svg>;
+}
+
+export function LogoutIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <path d="m16 17 5-5-5-5M21 12H9" />
+    </Svg>
+  );
+}

@@ -66,12 +66,12 @@ export function ProfileForm({ initial, onSaved, onCancel }: ProfileFormProps) {
 
   const today = new Date().toISOString().slice(0, 10);
   const inputClass =
-    "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none";
+    "mt-1 w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm focus:border-brand-600 focus:outline-none";
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+    <form noValidate onSubmit={handleSubmit} className="card p-6">
       <h2 className="text-lg font-bold">{p.title}</h2>
-      <p className="mt-1 text-sm text-slate-600">{p.subtitle}</p>
+      <p className="mt-1 text-sm text-ink-600">{p.subtitle}</p>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <ChoiceField label={p.sex} error={errors.sex ? p.errors.sex : null}>
@@ -144,7 +144,7 @@ export function ProfileForm({ initial, onSaved, onCancel }: ProfileFormProps) {
             type="checkbox"
             checked={values.medicalConfirmed}
             onChange={(event) => set("medicalConfirmed", event.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-emerald-700"
+            className="mt-0.5 h-4 w-4 rounded border-ink-300 accent-brand-700"
           />
           <span>{p.medical}</span>
         </label>
@@ -152,21 +152,21 @@ export function ProfileForm({ initial, onSaved, onCancel }: ProfileFormProps) {
       </div>
 
       {formError && (
-        <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <p role="alert" className="alert-error mt-4">
           {formError}
         </p>
       )}
 
       <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
         {onCancel && (
-          <button type="button" onClick={onCancel} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100">
+          <button type="button" onClick={onCancel} className="btn-secondary">
             {p.cancel}
           </button>
         )}
         <button
           type="submit"
           disabled={saving}
-          className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+          className="btn-primary"
         >
           {saving ? p.saving : p.save}
         </button>
@@ -203,7 +203,7 @@ function ChoiceButton({ pressed, onClick, children }: { pressed: boolean; onClic
       aria-pressed={pressed}
       onClick={onClick}
       className={`rounded-lg border px-3 py-2 text-left text-sm font-medium ${
-        pressed ? "border-emerald-700 bg-emerald-50 text-emerald-900" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+        pressed ? "border-brand-700 bg-brand-50 text-brand-900" : "border-ink-300 bg-white text-ink-700 hover:bg-ink-50"
       }`}
     >
       {children}

@@ -5,7 +5,7 @@ import { fridgeApi, recommendationApi } from "../api/recommendationApi";
 import { useI18n } from "../i18n/useI18n";
 import type { FridgeItem, FridgeRecommendation } from "../types/recommendation";
 
-const FIELD = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 [color-scheme:light]";
+const FIELD = "w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900";
 
 interface Notice {
   tone: "ok" | "error";
@@ -78,27 +78,27 @@ export default function FridgeCard() {
   const none = result !== null && result.ownRecipes.length === 0 && result.onlineRecipes.length === 0;
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <h2 className="font-semibold">{f.title}</h2>
-      <p className="mt-1 text-sm text-slate-500">{f.text}</p>
+      <p className="mt-1 text-sm text-ink-500">{f.text}</p>
 
       <form onSubmit={add} className="mt-4 flex gap-2">
         <input type="text" value={name} maxLength={100} placeholder={f.placeholder} aria-label={f.placeholder}
           onChange={(event) => setName(event.target.value)} className={FIELD} />
-        <button type="submit" className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800">
+        <button type="submit" className="btn-primary">
           {f.add}
         </button>
       </form>
 
       {items.length === 0 ? (
-        <p className="mt-3 text-sm text-slate-500">{f.empty}</p>
+        <p className="mt-3 text-sm text-ink-500">{f.empty}</p>
       ) : (
         <ul className="mt-3 flex flex-wrap gap-2">
           {items.map((item) => (
-            <li key={item.id} className="flex items-center gap-1.5 rounded-full bg-emerald-50 py-1 pl-3 pr-1 text-sm text-emerald-900">
+            <li key={item.id} className="flex items-center gap-1.5 rounded-full bg-brand-50 py-1 pl-3 pr-1 text-sm text-brand-900">
               {item.name}
               <button type="button" aria-label={`${f.remove}: ${item.name}`} onClick={() => remove(item)}
-                className="flex h-5 w-5 items-center justify-center rounded-full text-emerald-700 hover:bg-emerald-100">
+                className="flex h-5 w-5 items-center justify-center rounded-full text-brand-700 hover:bg-brand-100">
                 ×
               </button>
             </li>
@@ -107,28 +107,28 @@ export default function FridgeCard() {
       )}
 
       <button type="button" onClick={find} disabled={busy || items.length === 0}
-        className="mt-4 rounded-lg border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 disabled:opacity-50">
+        className="mt-4 rounded-lg border border-brand-700 px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50 disabled:opacity-50">
         {f.find}
       </button>
 
       {notice && (
         <p role={notice.tone === "error" ? "alert" : "status"}
-          className={`mt-3 rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-800"}`}>
+          className={`mt-3 rounded-lg p-3 text-sm ${notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"}`}>
           {notice.text}
         </p>
       )}
 
       {result && (
         <div className="mt-4 space-y-4">
-          {none && <p className="text-sm text-slate-500">{f.none}</p>}
+          {none && <p className="text-sm text-ink-500">{f.none}</p>}
           {result.ownRecipes.length > 0 && (
             <div>
               <h3 className="text-sm font-semibold">{f.ownTitle}</h3>
-              <ul className="mt-2 divide-y divide-slate-100 text-sm">
+              <ul className="mt-2 divide-y divide-ink-100 text-sm">
                 {result.ownRecipes.map((match) => (
                   <li key={match.recipe.id} className="flex items-center justify-between gap-3 py-2">
-                    <Link to={`/recipes/${match.recipe.id}`} className="font-medium text-emerald-800 hover:underline">{match.recipe.name}</Link>
-                    <span className="whitespace-nowrap text-xs text-slate-500">
+                    <Link to={`/recipes/${match.recipe.id}`} className="font-medium text-brand-800 hover:underline">{match.recipe.name}</Link>
+                    <span className="whitespace-nowrap text-xs text-ink-500">
                       {f.matchedOwn.replace("{matched}", String(match.matchedIngredients)).replace("{total}", String(match.totalIngredients))}
                     </span>
                   </li>
@@ -139,11 +139,11 @@ export default function FridgeCard() {
           {result.onlineRecipes.length > 0 && (
             <div>
               <h3 className="text-sm font-semibold">{f.onlineTitle}</h3>
-              <ul className="mt-2 divide-y divide-slate-100 text-sm">
+              <ul className="mt-2 divide-y divide-ink-100 text-sm">
                 {result.onlineRecipes.map((match) => (
                   <li key={match.recipe.id} className="flex items-center justify-between gap-3 py-2">
-                    <Link to={`/recipes/online/${match.recipe.id}`} className="font-medium text-emerald-800 hover:underline">{match.recipe.name}</Link>
-                    <span className="whitespace-nowrap text-xs text-slate-500">
+                    <Link to={`/recipes/online/${match.recipe.id}`} className="font-medium text-brand-800 hover:underline">{match.recipe.name}</Link>
+                    <span className="whitespace-nowrap text-xs text-ink-500">
                       {f.matchedOnline.replace("{matched}", String(match.matchedItems))}
                     </span>
                   </li>

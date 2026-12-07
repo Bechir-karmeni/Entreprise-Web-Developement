@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useState } from "react";
 import { ApiError } from "../api/http";
 import { foodApi } from "../api/foodApi";
@@ -34,9 +35,9 @@ function isPlausible(entered: number, calculated: number): boolean {
 function SoonChip({ label }: { label: string }) {
   const { t } = useI18n();
   return (
-    <span className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-400">
+    <span className="flex items-center gap-2 rounded-lg border border-ink-200 px-3 py-2 text-xs text-ink-500">
       {label}
-      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium uppercase">{t.common.comingSoon}</span>
+      <span className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-medium uppercase">{t.common.comingSoon}</span>
     </span>
   );
 }
@@ -103,41 +104,41 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
   }
 
   const inputClass =
-    "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none disabled:bg-slate-50 disabled:text-slate-400";
-  const cardClass = "rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70";
+    "mt-1 w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm focus:border-brand-600 focus:outline-none disabled:bg-ink-50 disabled:text-ink-400";
+  const cardClass = "card p-5";
   const macroFields = [
     { id: "custom-protein", label: t.customFood.protein, value: form.protein, key: "protein" as const, tone: "text-rose-600", kcal: proteinKcal },
     { id: "custom-carbs", label: t.customFood.carbs, value: form.carbs, key: "carbs" as const, tone: "text-amber-600", kcal: carbsKcal },
-    { id: "custom-fat", label: t.customFood.fat, value: form.fat, key: "fat" as const, tone: "text-emerald-700", kcal: fatKcal },
-    { id: "custom-fiber", label: t.customFood.fiber, value: form.fiber, key: "fiber" as const, tone: "text-slate-600", kcal: 0 },
+    { id: "custom-fat", label: t.customFood.fat, value: form.fat, key: "fat" as const, tone: "text-brand-700", kcal: fatKcal },
+    { id: "custom-fiber", label: t.customFood.fiber, value: form.fiber, key: "fiber" as const, tone: "text-ink-600", kcal: 0 },
   ];
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-3 sm:p-6" onClick={onClose}>
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-ink-900/40 sm:items-center sm:p-6" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="quick-add-title"
-        className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-[#f6f7fb] shadow-xl"
+        className="flex h-full w-full max-w-5xl flex-col overflow-hidden bg-canvas shadow-overlay sm:h-auto sm:max-h-[92vh] sm:rounded-card sm:border sm:border-line"
         onClick={(event) => event.stopPropagation()}
       >
-        <header className="flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-6 py-4">
+        <header className="flex items-start justify-between gap-4 border-b border-ink-200 bg-white px-6 py-4">
           <div>
             <div className="flex items-center gap-2">
               <h2 id="quick-add-title" className="text-lg font-bold">
                 {t.customFood.title}
               </h2>
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-emerald-800">
+              <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold uppercase text-brand-800">
                 {t.customFood.badge}
               </span>
             </div>
-            <p className="mt-1 text-sm text-slate-500">{t.customFood.subtitle}</p>
+            <p className="mt-1 text-sm text-ink-500">{t.customFood.subtitle}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.mealLog.close}
-            className="rounded-lg border border-slate-300 px-2.5 py-1 text-sm hover:bg-slate-100"
+            className="btn-secondary btn-sm"
           >
             ✕
           </button>
@@ -154,8 +155,8 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
           >
             <section className={cardClass}>
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.customFood.sectionBasics}</h3>
-                <span className="text-[11px] text-slate-500">{t.customFood.requiredNote}</span>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.customFood.sectionBasics}</h3>
+                <span className="text-xs text-ink-500">{t.customFood.requiredNote}</span>
               </div>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <label className="text-sm font-medium sm:col-span-2">
@@ -176,16 +177,16 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
             </section>
 
             <section className={cardClass}>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.customFood.sectionPortion}</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.customFood.sectionPortion}</h3>
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 <fieldset>
                   <legend className="text-sm font-medium">{t.customFood.basisLabel}</legend>
-                  <div className="mt-1 inline-flex rounded-lg bg-slate-100 p-1 text-xs font-semibold">
+                  <div className="segmented mt-1">
                     <button
                       type="button"
                       aria-pressed={basis === "per100"}
                       onClick={() => setBasis("per100")}
-                      className={`rounded-md px-3 py-1.5 ${basis === "per100" ? "bg-white shadow-sm" : "text-slate-500"}`}
+                      className="segmented-item"
                     >
                       {t.customFood.basisPer100}
                     </button>
@@ -193,7 +194,7 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
                       type="button"
                       aria-pressed={basis === "perPortion"}
                       onClick={() => setBasis("perPortion")}
-                      className={`rounded-md px-3 py-1.5 ${basis === "perPortion" ? "bg-white shadow-sm" : "text-slate-500"}`}
+                      className="segmented-item"
                     >
                       {t.customFood.basisPerPortion}
                     </button>
@@ -222,43 +223,43 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
             </section>
 
             <section className={cardClass}>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-500">
                 {t.customFood.sectionMacros.replace("{basis}", referenceLabel)}
               </h3>
-              <label className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-emerald-50 p-4 text-sm font-medium">
+              <label className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-brand-50 p-4 text-sm font-medium">
                 <span>
                   {t.customFood.energyLabel}
-                  <span className="block text-xs font-normal text-slate-500">{t.customFood.required}</span>
+                  <span className="block text-xs font-normal text-ink-500">{t.customFood.required}</span>
                 </span>
                 <span className="flex items-center gap-2">
                   <input
-                    className="w-28 rounded-lg border border-slate-300 bg-white px-3 py-2 text-right text-lg font-bold focus:border-emerald-600 focus:outline-none"
+                    className="input w-28 text-right text-lg font-bold"
                     inputMode="decimal"
                     value={form.calories}
                     onChange={(e) => update("calories", e.target.value)}
                     required
                   />
-                  <span className="text-sm text-slate-500">kcal</span>
+                  <span className="text-sm text-ink-500">kcal</span>
                 </span>
               </label>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {macroFields.map((field) => (
-                  <div key={field.id} className="rounded-xl border border-slate-200 p-3">
+                  <div key={field.id} className="rounded-xl border border-ink-200 p-3">
                     <label htmlFor={field.id} className={`text-xs font-semibold ${field.tone}`}>
                       {field.label}
                     </label>
                     <div className="mt-1 flex items-center gap-2">
                       <input
                         id={field.id}
-                        className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm font-semibold focus:border-emerald-600 focus:outline-none"
+                        className="input font-semibold"
                         inputMode="decimal"
                         value={field.value}
                         onChange={(e) => update(field.key, e.target.value)}
                       />
-                      <span className="text-xs text-slate-500">g</span>
+                      <span className="text-xs text-ink-500">g</span>
                     </div>
                     {field.kcal > 0 && (
-                      <p className="mt-2 text-[11px] text-slate-500">{t.customFood.energyShare.replace("{kcal}", String(Math.round(field.kcal)))}</p>
+                      <p className="mt-2 text-xs text-ink-500">{t.customFood.energyShare.replace("{kcal}", String(Math.round(field.kcal)))}</p>
                     )}
                   </div>
                 ))}
@@ -266,10 +267,10 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
             </section>
 
             <section className={cardClass}>
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.food.fieldAllergens}</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.food.fieldAllergens}</h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {ALLERGEN_OPTIONS.map((name) => (
-                  <label key={name} className="flex items-center gap-1.5 rounded-full border border-slate-300 px-3 py-1 text-xs">
+                  <label key={name} className="flex items-center gap-1.5 rounded-full border border-ink-300 px-3 py-1 text-xs">
                     <input type="checkbox" checked={form.allergens.includes(name)} onChange={() => toggleAllergen(name)} />
                     {formatAllergen(name)}
                   </label>
@@ -281,7 +282,7 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
             </section>
 
             {error && (
-              <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+              <p role="alert" className="alert-error">
                 {error}
               </p>
             )}
@@ -290,47 +291,47 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
           <aside className="space-y-4">
             <section className={cardClass}>
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.customFood.previewTitle}</h3>
-                <span className="text-[11px] text-slate-500">{t.customFood.previewNote}</span>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.customFood.previewTitle}</h3>
+                <span className="text-xs text-ink-500">{t.customFood.previewNote}</span>
               </div>
-              <p className="mt-3 text-xs font-semibold text-emerald-700">{form.brand.trim() || t.customFood.noBrand}</p>
+              <p className="mt-3 text-xs font-semibold text-brand-700">{form.brand.trim() || t.customFood.noBrand}</p>
               <p className="text-lg font-bold">{form.name.trim() || t.customFood.namePlaceholder}</p>
-              <p className="text-xs text-slate-500">{t.customFood.portionLine.replace("{amount}", referenceLabel)}</p>
+              <p className="text-xs text-ink-500">{t.customFood.portionLine.replace("{amount}", referenceLabel)}</p>
 
-              <p className="mt-4 text-xs font-medium text-slate-600">{t.customFood.distributionTitle}</p>
-              <div className="mt-1 flex h-2 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
+              <p className="mt-4 text-xs font-medium text-ink-600">{t.customFood.distributionTitle}</p>
+              <div className="mt-1 flex h-2 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
                 <div className="bg-rose-500" style={{ width: `${share(proteinKcal)}%` }} />
                 <div className="bg-amber-500" style={{ width: `${share(carbsKcal)}%` }} />
-                <div className="bg-emerald-600" style={{ width: `${share(fatKcal)}%` }} />
+                <div className="bg-brand-600" style={{ width: `${share(fatKcal)}%` }} />
               </div>
               <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs">
                 <div className="rounded-lg bg-rose-50 p-2">
                   <p className="font-semibold text-rose-700">{t.customFood.protein}</p>
                   <p className="font-bold">{protein} g</p>
-                  <p className="text-slate-500">{share(proteinKcal)}%</p>
+                  <p className="text-ink-500">{share(proteinKcal)}%</p>
                 </div>
                 <div className="rounded-lg bg-amber-50 p-2">
                   <p className="font-semibold text-amber-700">{t.customFood.carbs}</p>
                   <p className="font-bold">{carbs} g</p>
-                  <p className="text-slate-500">{share(carbsKcal)}%</p>
+                  <p className="text-ink-500">{share(carbsKcal)}%</p>
                 </div>
-                <div className="rounded-lg bg-emerald-50 p-2">
-                  <p className="font-semibold text-emerald-700">{t.customFood.fat}</p>
+                <div className="rounded-lg bg-brand-50 p-2">
+                  <p className="font-semibold text-brand-700">{t.customFood.fat}</p>
                   <p className="font-bold">{fat} g</p>
-                  <p className="text-slate-500">{share(fatKcal)}%</p>
+                  <p className="text-ink-500">{share(fatKcal)}%</p>
                 </div>
               </div>
 
-              <div className="mt-4 rounded-xl border-2 border-slate-800 p-3">
+              <div className="mt-4 rounded-xl border-2 border-ink-800 p-3">
                 <p className="text-lg font-extrabold">{t.customFood.labelTitle}</p>
-                <p className="text-[11px] text-slate-500">{t.customFood.labelReference.replace("{amount}", referenceLabel)}</p>
-                <div className="mt-2 flex justify-between border-b-4 border-slate-800 pb-1 text-sm font-bold">
+                <p className="text-xs text-ink-500">{t.customFood.labelReference.replace("{amount}", referenceLabel)}</p>
+                <div className="mt-2 flex justify-between border-b-4 border-ink-800 pb-1 text-sm font-bold">
                   <span>{t.customFood.energyRow}</span>
                   <span>
                     {Math.round(kcal)} kcal / {Math.round(kcal * 4.184)} kJ
                   </span>
                 </div>
-                <dl className="divide-y divide-slate-200 text-sm">
+                <dl className="divide-y divide-ink-200 text-sm">
                   <div className="flex justify-between py-1">
                     <dt>{t.customFood.fat}</dt>
                     <dd>{fat} g</dd>
@@ -351,7 +352,7 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
               </div>
 
               {hasMacros && kcal > 0 && (
-                <div className={`mt-4 rounded-xl p-3 text-xs ${plausible ? "bg-emerald-50 text-emerald-900" : "bg-amber-50 text-amber-900"}`}>
+                <div className={`mt-4 rounded-xl p-3 text-xs ${plausible ? "bg-brand-50 text-brand-900" : "bg-amber-50 text-amber-900"}`}>
                   <p className="font-semibold">
                     {t.customFood.plausibilityTitle} · {plausible ? t.customFood.plausible : t.customFood.check}
                   </p>
@@ -372,13 +373,13 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
           </aside>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-white px-6 py-4">
-          <p className="text-xs text-slate-500">{t.customFood.footerNote}</p>
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-200 bg-white px-6 py-4">
+          <p className="text-xs text-ink-500">{t.customFood.footerNote}</p>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100"
+              className="btn-secondary"
             >
               {t.common.cancel}
             </button>
@@ -386,7 +387,7 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
               type="button"
               disabled={saving}
               onClick={() => void submit(true)}
-              className="rounded-lg border border-emerald-600 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 disabled:opacity-50"
+              className="rounded-lg border border-brand-600 px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50 disabled:opacity-50"
             >
               {t.customFood.saveAndNext}
             </button>
@@ -394,13 +395,14 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
               type="submit"
               form="custom-food-form"
               disabled={saving}
-              className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+              className="btn-primary"
             >
               {saving ? t.common.loading : t.customFood.save}
             </button>
           </div>
         </footer>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

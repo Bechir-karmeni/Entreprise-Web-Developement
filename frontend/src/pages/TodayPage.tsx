@@ -156,7 +156,7 @@ export default function TodayPage() {
     { key: "protein", label: t.today.protein, value: protein, goal: targets?.proteinGrams ?? 0, tone: "bg-rose-500" },
     { key: "carbs", label: t.today.carbs, value: carbs, goal: targets?.carbsGrams ?? 0, tone: "bg-amber-500" },
     { key: "fat", label: t.today.fat, value: fat, goal: targets?.fatGrams ?? 0, tone: "bg-orange-700" },
-    { key: "fiber", label: t.today.fiber, value: fiber, goal: targets?.fiberGrams ?? 0, tone: "bg-emerald-600" },
+    { key: "fiber", label: t.today.fiber, value: fiber, goal: targets?.fiberGrams ?? 0, tone: "bg-brand-600" },
   ];
 
   return (
@@ -165,13 +165,13 @@ export default function TodayPage() {
       subtitle={t.today.routineLine.replace("{date}", longDate)}
       actions={
         <>
-          <div className="rounded-xl bg-white px-4 py-2 text-right shadow-sm ring-1 ring-slate-200/70">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{t.today.budgetLabel}</p>
+          <div className="rounded-xl bg-white px-4 py-2 text-right shadow-sm ring-1 ring-ink-200/70">
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.today.budgetLabel}</p>
             <p className="text-sm font-semibold">
               {consumed} / {target} kcal
             </p>
           </div>
-          <Link to="/food-tracking" className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800">
+          <Link to="/food-tracking" className="btn-primary">
             {t.today.quickLog}
           </Link>
         </>
@@ -179,29 +179,31 @@ export default function TodayPage() {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">{weekLine}</span>
-          <button
-            type="button"
-            aria-label={t.today.previousDay}
-            onClick={() => setDate((current) => shiftDate(current, -1))}
-            className="h-8 w-8 rounded-full border border-slate-300 bg-white hover:bg-slate-50"
-          >
-            ‹
-          </button>
-          <p className="min-w-[8rem] text-center font-semibold">{dayLabel}</p>
-          <button
-            type="button"
-            aria-label={t.today.nextDay}
-            disabled={date >= todayIso}
-            onClick={() => setDate((current) => shiftDate(current, 1))}
-            className="h-8 w-8 rounded-full border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40"
-          >
-            ›
-          </button>
+          <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800">{weekLine}</span>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              aria-label={t.today.previousDay}
+              onClick={() => setDate((current) => shiftDate(current, -1))}
+              className="icon-btn"
+            >
+              ‹
+            </button>
+            <p className="min-w-[7rem] text-center font-semibold">{dayLabel}</p>
+            <button
+              type="button"
+              aria-label={t.today.nextDay}
+              disabled={date >= todayIso}
+              onClick={() => setDate((current) => shiftDate(current, 1))}
+              className="icon-btn disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              ›
+            </button>
+          </div>
         </div>
-        <div className="rounded-xl bg-white px-4 py-2 text-sm shadow-sm ring-1 ring-slate-200/70">
-          <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-            <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
+        <div className="card px-4 py-2 text-sm">
+          <span className="inline-flex items-center gap-1.5 text-xs text-ink-500">
+            <span className="h-2 w-2 rounded-full bg-brand-600" aria-hidden="true" />
             {t.today.dayStatus}
           </span>{" "}
           <span className="font-semibold">{statusText}</span>
@@ -209,23 +211,23 @@ export default function TodayPage() {
       </div>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-lg bg-red-50 p-4 text-sm text-red-700">
+        <p role="alert" className="alert-error mt-4">
           {error}
         </p>
       )}
 
-      {!data && !error && <p className="mt-4 text-sm text-slate-600">{t.common.loading}</p>}
+      {!data && !error && <p className="mt-4 text-sm text-ink-600">{t.common.loading}</p>}
 
       {data && (
         <>
           <div className="mt-4 grid gap-4 lg:grid-cols-3">
-            <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.today.energyLabel}</p>
+            <section className="card p-6">
+              <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.today.energyLabel}</p>
               <div className="flex items-start justify-between gap-2">
                 <h2 className="text-lg font-semibold">{t.today.energyTitle}</h2>
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                    remaining >= 0 ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-700"
+                    remaining >= 0 ? "bg-brand-50 text-brand-800" : "bg-red-50 text-red-700"
                   }`}
                 >
                   {remaining >= 0 ? t.today.onTrack : t.today.overTarget}
@@ -235,7 +237,7 @@ export default function TodayPage() {
               <ul className="mt-5 space-y-3 text-sm">
                 <li className="flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2">
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-brand-600" aria-hidden="true" />
                     {t.today.intake}
                   </span>
                   <span className="font-semibold">{consumed} kcal</span>
@@ -257,7 +259,7 @@ export default function TodayPage() {
                   </span>
                 </li>
               </ul>
-              <div className="mt-5 space-y-1 border-t border-slate-100 pt-4 text-xs text-slate-500">
+              <div className="mt-5 space-y-1 border-t border-ink-100 pt-4 text-xs text-ink-500">
                 {targets && <p>{t.today.bmrLine.replace("{kcal}", String(targets.bmr))}</p>}
                 {targets && <p>{t.today.tdeeLine.replace("{kcal}", String(targets.tdee))}</p>}
                 <p>
@@ -271,24 +273,24 @@ export default function TodayPage() {
                 {macros.map((macro) => {
                   const left = macro.goal - macro.value;
                   return (
-                    <section key={macro.key} className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+                    <section key={macro.key} className="card p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{macro.label}</h3>
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
+                        <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-500">{macro.label}</h3>
+                        <span className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-semibold text-ink-700">
                           {percentOf(macro.value, macro.goal)}%
                         </span>
                       </div>
                       <p className="mt-2 text-2xl font-bold">
                         {macro.value}
-                        <span className="text-sm font-normal text-slate-500"> / {macro.goal} g</span>
+                        <span className="text-sm font-normal text-ink-500"> / {macro.goal} g</span>
                       </p>
-                      <div className="mt-3 h-2 rounded-full bg-slate-100" aria-hidden="true">
+                      <div className="mt-3 h-2 rounded-full bg-ink-100" aria-hidden="true">
                         <div
                           className={`h-2 rounded-full ${macro.tone}`}
                           style={{ width: `${Math.min(100, percentOf(macro.value, macro.goal))}%` }}
                         />
                       </div>
-                      <p className="mt-2 text-xs text-slate-500">
+                      <p className="mt-2 text-xs text-ink-500">
                         {left > 0 ? t.today.leftGrams.replace("{grams}", String(left)) : t.today.goalReached}
                       </p>
                     </section>
@@ -304,14 +306,14 @@ export default function TodayPage() {
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <h2 className="font-semibold">{t.today.mealsTitle}</h2>
-                <p className="text-sm text-slate-500">{t.today.mealsSubtitle}</p>
+                <p className="text-sm text-ink-500">{t.today.mealsSubtitle}</p>
               </div>
-              <label className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600">
+              <label className="flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-2.5 py-1 text-xs text-ink-600">
                 {t.today.sortLabel}
                 <select
                   value={sortMode}
                   onChange={(event) => setSortMode(event.target.value as SortMode)}
-                  className="bg-transparent font-medium text-slate-800 focus:outline-none"
+                  className="bg-transparent font-medium text-ink-800 focus:outline-none"
                 >
                   <option value="chronological">{t.today.sortChronological}</option>
                   <option value="calories">{t.today.sortCalories}</option>
@@ -337,14 +339,14 @@ export default function TodayPage() {
 
             <Link
               to="/food-tracking"
-              className="block rounded-2xl border border-dashed border-slate-300 bg-white p-4 text-center text-sm font-medium text-emerald-700 hover:bg-emerald-50"
+              className="card block border-dashed p-4 text-center text-sm font-medium text-brand-700 hover:bg-brand-50"
             >
               + {t.today.addMore}
             </Link>
           </section>
 
           <div className="mt-6">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.today.intelligenceLabel}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.today.intelligenceLabel}</p>
             <h2 className="font-semibold">{t.today.coachingTitle}</h2>
           </div>
           <div className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -381,7 +383,7 @@ function CalorieRing({ percent, value, caption }: { percent: number; value: numb
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-3xl font-bold">{value}</span>
-        <span className="text-xs text-slate-500">{caption}</span>
+        <span className="text-xs text-ink-500">{caption}</span>
       </div>
     </div>
   );
@@ -412,31 +414,31 @@ function MealCard({
   const logged = items.length > 0;
 
   return (
-    <article className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <article className="card p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="font-semibold">{t.today.meals[meal]}</h3>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
             <span
               className={`rounded-full px-2 py-0.5 font-medium ${
-                logged ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-500"
+                logged ? "bg-brand-50 text-brand-800" : "bg-ink-100 text-ink-500"
               }`}
             >
               {logged ? t.today.statusLogged : t.today.statusNotLogged}
             </span>
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-700">{t.today.kcalShort.replace("{kcal}", String(kcal))}</span>
+            <span className="rounded-full bg-ink-100 px-2 py-0.5 font-medium text-ink-700">{t.today.kcalShort.replace("{kcal}", String(kcal))}</span>
             <span className="rounded-full bg-rose-50 px-2 py-0.5 font-medium text-rose-700">{t.today.shortProtein.replace("{g}", String(proteinSum))}</span>
             <span className="rounded-full bg-amber-50 px-2 py-0.5 font-medium text-amber-700">{t.today.shortCarbs.replace("{g}", String(carbsSum))}</span>
             <span className="rounded-full bg-orange-50 px-2 py-0.5 font-medium text-orange-800">{t.today.shortFat.replace("{g}", String(fatSum))}</span>
           </div>
         </div>
-        <Link to="/food-tracking" className="text-sm font-medium text-emerald-700 hover:underline">
+        <Link to="/food-tracking" className="text-sm font-medium text-brand-700 hover:underline">
           {t.today.addFood}
         </Link>
       </div>
 
       {logged ? (
-        <ul className="mt-3 divide-y divide-slate-100">
+        <ul className="mt-3 divide-y divide-ink-100">
           {sortEntries(items, sortMode).map((entry) => (
             <EntryRow
               key={entry.id}
@@ -449,7 +451,7 @@ function MealCard({
           ))}
         </ul>
       ) : (
-        <p className="mt-3 text-sm text-slate-400">{t.today.nothingLogged}</p>
+        <p className="mt-3 text-sm text-ink-500">{t.today.nothingLogged}</p>
       )}
 
     </article>
@@ -483,8 +485,7 @@ function EntryRow({
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(String(entry.amount));
   const [error, setError] = useState<string | null>(null);
-  const buttonClass =
-    "rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-100 disabled:opacity-50";
+  const buttonClass = "btn-ghost btn-sm";
 
   async function save() {
     const value = Number(draft);
@@ -500,14 +501,16 @@ function EntryRow({
 
   return (
     <li className="py-2 text-sm">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">{entry.foodName}</p>
-          <p className="text-xs text-slate-500">
+          <p className="break-words font-medium">{entry.foodName}</p>
+          <p className="text-xs text-ink-500">
             {entry.amount} {entry.servingUnit}
           </p>
         </div>
         <span className="whitespace-nowrap font-semibold">{entry.calories} kcal</span>
+      </div>
+      <div className="-ml-2 mt-1 flex flex-wrap items-center gap-1">
         <button
           type="button"
           onClick={() => {
@@ -529,7 +532,7 @@ function EntryRow({
       </div>
       {editing && (
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <label className="flex items-center gap-2 text-xs text-slate-500">
+          <label className="flex items-center gap-2 text-xs text-ink-500">
             {t.today.amountLabel}
             <input
               type="number"
@@ -537,15 +540,15 @@ function EntryRow({
               max={5000}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
-              className="w-24 rounded-lg border border-slate-300 px-2 py-1 text-sm"
+              className="input w-24"
             />
           </label>
-          <span className="text-xs text-slate-500">{entry.servingUnit}</span>
+          <span className="text-xs text-ink-500">{entry.servingUnit}</span>
           <button
             type="button"
             onClick={save}
             disabled={busy}
-            className="rounded-lg bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+            className="btn-primary btn-sm"
           >
             {t.today.save}
           </button>
@@ -566,9 +569,9 @@ function EntryRow({
 function SoonChip({ label }: { label?: string }) {
   const { t } = useI18n();
   return (
-    <span className="flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-400">
+    <span className="flex items-center gap-1.5 rounded-full bg-ink-100 px-2.5 py-1 text-xs text-ink-500">
       {label ?? ""}
-      <span className="text-[10px] font-medium uppercase">{t.common.comingSoon}</span>
+      <span className="text-xs font-medium uppercase">{t.common.comingSoon}</span>
     </span>
   );
 }
@@ -583,17 +586,17 @@ function MicronutrientCard({ day }: { day: MicronutrientDay }) {
   const hasData = day.entriesWithDetails > 0;
   const counts = { done: String(day.entriesWithDetails), total: String(day.entriesTotal) };
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 sm:col-span-2 xl:col-span-4">
+    <section className="card p-5 sm:col-span-2 xl:col-span-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-semibold">{t.today.micronutrientTitle}</h2>
-        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+        <span className="rounded-full bg-ink-100 px-2 py-0.5 text-xs font-medium text-ink-700">
           {t.today.micronutrientCount.replace("{done}", counts.done).replace("{total}", counts.total)}
         </span>
       </div>
       {hasData ? (
         <>
           {day.entriesWithDetails < day.entriesTotal && (
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-ink-500">
               {t.today.micronutrientPartial.replace("{done}", counts.done).replace("{total}", counts.total)}
             </p>
           )}
@@ -601,17 +604,17 @@ function MicronutrientCard({ day }: { day: MicronutrientDay }) {
             {day.nutrients.map((nutrient) => (
               <li key={nutrient.key}>
                 <div className="flex items-baseline justify-between gap-2 text-sm">
-                  <span className="font-medium text-slate-700">{names[nutrient.key as keyof typeof names] ?? nutrient.key}</span>
-                  <span className="text-xs text-slate-500">
+                  <span className="font-medium text-ink-700">{names[nutrient.key as keyof typeof names] ?? nutrient.key}</span>
+                  <span className="text-xs text-ink-500">
                     {nutrient.amount}
                     {nutrient.referenceAmount !== null && ` / ${nutrient.referenceAmount}`} {nutrient.unit}
                     {nutrient.percentOfReference !== null && ` · ${nutrient.percentOfReference}%`}
                   </span>
                 </div>
                 {nutrient.percentOfReference !== null && (
-                  <div className="mt-1 h-2 rounded-full bg-slate-100" aria-hidden="true">
+                  <div className="mt-1 h-2 rounded-full bg-ink-100" aria-hidden="true">
                     <div
-                      className="h-2 rounded-full bg-emerald-600"
+                      className="h-2 rounded-full bg-brand-600"
                       style={{ width: `${Math.min(100, nutrient.percentOfReference)}%` }}
                     />
                   </div>
@@ -621,9 +624,9 @@ function MicronutrientCard({ day }: { day: MicronutrientDay }) {
           </ul>
         </>
       ) : (
-        <p className="mt-2 text-sm text-slate-500">{t.today.micronutrientNone}</p>
+        <p className="mt-2 text-sm text-ink-500">{t.today.micronutrientNone}</p>
       )}
-      <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">{t.today.micronutrientNote}</p>
+      <p className="mt-4 border-t border-ink-100 pt-3 text-xs text-ink-500">{t.today.micronutrientNote}</p>
     </section>
   );
 }
@@ -632,9 +635,9 @@ function MicronutrientCard({ day }: { day: MicronutrientDay }) {
 function EnergySpreadCard({ meals, target }: { meals: TodayMeal[]; target: number }) {
   const { t } = useI18n();
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <h2 className="font-semibold">{t.today.curveTitle}</h2>
-      <p className="mt-1 text-xs text-slate-500">{t.today.energySpreadHint}</p>
+      <p className="mt-1 text-xs text-ink-500">{t.today.energySpreadHint}</p>
       <ul className="mt-4 space-y-3">
         {MEAL_ORDER.map((meal) => {
           const kcal = meals.find((item) => item.meal === meal)?.calories ?? 0;
@@ -643,13 +646,13 @@ function EnergySpreadCard({ meals, target }: { meals: TodayMeal[]; target: numbe
           return (
             <li key={meal}>
               <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="font-medium text-slate-700">{t.today.meals[meal]}</span>
-                <span className="text-slate-500">
+                <span className="font-medium text-ink-700">{t.today.meals[meal]}</span>
+                <span className="text-ink-500">
                   {t.today.ofShare.replace("{kcal}", String(kcal)).replace("{share}", String(share))}
                 </span>
               </div>
-              <div className="mt-1 h-2 rounded-full bg-slate-100" aria-hidden="true">
-                <div className="h-2 rounded-full bg-emerald-600" style={{ width: `${width}%` }} />
+              <div className="mt-1 h-2 rounded-full bg-ink-100" aria-hidden="true">
+                <div className="h-2 rounded-full bg-brand-600" style={{ width: `${width}%` }} />
               </div>
             </li>
           );
@@ -665,16 +668,16 @@ function EatingTimesCard({ eating }: { eating: EatingWindow | null }) {
   const time = (iso: string) =>
     new Date(iso).toLocaleTimeString(language === "de" ? "de-DE" : "en-GB", { hour: "2-digit", minute: "2-digit" });
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <h2 className="font-semibold">{t.today.fastingTitle}</h2>
-      <p className="mt-1 text-xs text-slate-500">{t.today.eatingNote}</p>
+      <p className="mt-1 text-xs text-ink-500">{t.today.eatingNote}</p>
       {eating ? (
         <ul className="mt-4 space-y-1 text-sm">
           <li>{t.today.eatingFirst.replace("{time}", time(eating.firstLoggedAt))}</li>
           <li>{t.today.eatingLast.replace("{time}", time(eating.lastLoggedAt))}</li>
         </ul>
       ) : (
-        <p className="mt-4 text-sm text-slate-400">{t.today.eatingNone}</p>
+        <p className="mt-4 text-sm text-ink-500">{t.today.eatingNone}</p>
       )}
     </section>
   );
@@ -701,18 +704,18 @@ function CoachCard({ date }: { date: string }) {
   }
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <h2 className="font-semibold">{t.today.coachTitle}</h2>
-      <p className="mt-1 text-xs text-slate-500">{t.today.coachIntro}</p>
+      <p className="mt-1 text-xs text-ink-500">{t.today.coachIntro}</p>
       <button
         type="button"
         onClick={ask}
         disabled={busy}
-        className="mt-4 rounded-lg bg-emerald-700 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+        className="btn-primary mt-4"
       >
         {busy ? t.today.coachBusy : t.today.coachAsk}
       </button>
-      {note && <p className="mt-3 text-sm text-slate-700">{note}</p>}
+      {note && <p className="mt-3 text-sm text-ink-700">{note}</p>}
       {error && (
         <p role="alert" className="mt-3 text-sm text-red-700">
           {error}

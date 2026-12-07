@@ -102,7 +102,7 @@ export default function RecipesPage() {
               aria-pressed={active}
               onClick={() => setFilter(option.key)}
               className={`rounded-full px-3 py-1.5 text-sm font-medium ${
-                active ? "bg-emerald-700 text-white" : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50"
+                active ? "bg-brand-700 text-white" : "bg-white text-ink-700 ring-1 ring-ink-200 hover:bg-ink-50"
               }`}
             >
               {option.label}
@@ -115,7 +115,7 @@ export default function RecipesPage() {
         <p
           role={notice.tone === "error" ? "alert" : "status"}
           className={`mb-4 rounded-lg p-3 text-sm ${
-            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-800"
+            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"
           }`}
         >
           {notice.text}
@@ -123,17 +123,17 @@ export default function RecipesPage() {
       )}
 
       {loadError && (
-        <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
+        <p role="alert" className="alert-error">
           {loadError}
         </p>
       )}
 
-      {recipes === null && !loadError && <p className="text-sm text-slate-600">{t.common.loading}</p>}
+      {recipes === null && !loadError && <p className="text-sm text-ink-600">{t.common.loading}</p>}
 
       {recipes !== null && (
         <>
           {visible.length === 0 ? (
-            <p className="rounded-2xl bg-white p-6 text-sm text-slate-500 shadow-sm ring-1 ring-slate-200/70">
+            <p className="card p-6 text-sm text-ink-500">
               {filter === "PERSONALISED" && goal === null ? t.recipes.personalisedNoProfile : t.recipes.empty}
             </p>
           ) : (
@@ -169,28 +169,28 @@ function RecipeCard({ recipe, busy, onTrack }: { recipe: Recipe; busy: boolean; 
   const { t } = useI18n();
   const tagLabels = t.recipes.tags as Record<string, string>;
   return (
-    <article className="flex flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <article className="card flex flex-col p-5">
       <div className="flex flex-wrap gap-1.5">
         {recipe.tags.map((tag) => (
-          <span key={tag} className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800">
+          <span key={tag} className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-800">
             {tagLabels[tag] ?? tag}
           </span>
         ))}
       </div>
       <h3 className="mt-3 font-semibold">{recipe.name}</h3>
-      <p className="mt-1 text-sm text-slate-500">{recipe.description}</p>
+      <p className="mt-1 text-sm text-ink-500">{recipe.description}</p>
 
-      <dl className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-center text-sm">
+      <dl className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-ink-50 p-3 text-center text-sm">
         <div>
-          <dt className="text-xs text-slate-500">{t.recipes.timeLabel}</dt>
+          <dt className="text-xs text-ink-500">{t.recipes.timeLabel}</dt>
           <dd className="font-semibold">{t.recipes.prepMinutes.replace("{minutes}", String(recipe.prepMinutes))}</dd>
         </div>
         <div>
-          <dt className="text-xs text-slate-500">{t.recipes.kcalLabel}</dt>
+          <dt className="text-xs text-ink-500">{t.recipes.kcalLabel}</dt>
           <dd className="font-semibold">{recipe.perServing.calories}</dd>
         </div>
         <div>
-          <dt className="text-xs text-slate-500">{t.recipes.macrosLabel}</dt>
+          <dt className="text-xs text-ink-500">{t.recipes.macrosLabel}</dt>
           <dd className="font-semibold">
             {`${recipe.perServing.proteinGrams} / ${recipe.perServing.carbsGrams} / ${recipe.perServing.fatGrams}`}
           </dd>
@@ -200,7 +200,7 @@ function RecipeCard({ recipe, busy, onTrack }: { recipe: Recipe; busy: boolean; 
       <div className="mt-4 flex gap-2">
         <Link
           to={`/recipes/${recipe.id}`}
-          className="flex-1 rounded-lg bg-emerald-700 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-emerald-800"
+          className="btn-primary flex-1 text-center"
         >
           {t.recipes.viewRecipe}
         </Link>
@@ -208,7 +208,7 @@ function RecipeCard({ recipe, busy, onTrack }: { recipe: Recipe; busy: boolean; 
           type="button"
           onClick={onTrack}
           disabled={busy}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-100 disabled:opacity-50"
+          className="btn-secondary"
         >
           {t.recipes.track}
         </button>
@@ -224,9 +224,9 @@ function RecipeCard({ recipe, busy, onTrack }: { recipe: Recipe; busy: boolean; 
 function SoonChip({ label }: { label: string }) {
   const { t } = useI18n();
   return (
-    <span className="flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-400">
+    <span className="flex items-center gap-1.5 rounded-full bg-ink-100 px-2.5 py-1 text-xs text-ink-500">
       {label}
-      <span className="text-[10px] font-medium uppercase">{t.common.comingSoon}</span>
+      <span className="text-xs font-medium uppercase">{t.common.comingSoon}</span>
     </span>
   );
 }
@@ -248,22 +248,22 @@ function CollectionsCard({
     { key: "VEGETARIAN", label: t.recipes.filterVegetarian },
   ];
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <h2 className="font-semibold">{t.recipes.collectionsTitle}</h2>
-      <p className="mt-1 text-xs text-slate-500">{t.recipes.collectionsText}</p>
-      <ul className="mt-4 divide-y divide-slate-100">
+      <p className="mt-1 text-xs text-ink-500">{t.recipes.collectionsText}</p>
+      <ul className="mt-4 divide-y divide-ink-100">
         {collections.map((collection) => {
           const count = recipes.filter((recipe) => matchesFilter(recipe, collection.key, goal)).length;
           return (
             <li key={collection.key} className="flex items-center justify-between gap-3 py-2 text-sm">
-              <span className="font-medium text-slate-700">{collection.label}</span>
+              <span className="font-medium text-ink-700">{collection.label}</span>
               <span className="flex items-center gap-3">
-                <span className="text-xs text-slate-500">{t.recipes.collectionCount.replace("{count}", String(count))}</span>
+                <span className="text-xs text-ink-500">{t.recipes.collectionCount.replace("{count}", String(count))}</span>
                 <button
                   type="button"
                   onClick={() => onSelect(collection.key)}
                   disabled={count === 0}
-                  className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-100 disabled:opacity-50"
+                  className="btn-secondary btn-sm"
                 >
                   {t.recipes.collectionShow}
                 </button>

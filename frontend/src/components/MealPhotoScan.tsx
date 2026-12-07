@@ -140,12 +140,12 @@ export function MealPhotoScan({ title, mealType, mealLabel, date, onLogged }: Pr
   const chosenCount = items?.filter((item) => item.keep).length ?? 0;
 
   return (
-    <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-6">
       <div className="flex items-center justify-between gap-3">
         <h2 className="font-semibold">{title}</h2>
-        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium uppercase text-emerald-800">{p.photoBadge}</span>
+        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium uppercase text-brand-800">{p.photoBadge}</span>
       </div>
-      <p className="mt-1 text-sm text-slate-500">{p.photoIntro.replace("{meal}", mealLabel)}</p>
+      <p className="mt-1 text-sm text-ink-500">{p.photoIntro.replace("{meal}", mealLabel)}</p>
 
       <input
         ref={inputRef}
@@ -162,7 +162,7 @@ export function MealPhotoScan({ title, mealType, mealLabel, date, onLogged }: Pr
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={busy !== null}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100 disabled:opacity-50"
+          className="btn-secondary"
         >
           {file ? p.photoChangeFile : p.photoChoose}
         </button>
@@ -171,7 +171,7 @@ export function MealPhotoScan({ title, mealType, mealLabel, date, onLogged }: Pr
             type="button"
             onClick={analyse}
             disabled={busy !== null}
-            className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+            className="btn-primary"
           >
             {busy === "analyse" ? p.photoBusy : p.photoAnalyse}
           </button>
@@ -179,31 +179,31 @@ export function MealPhotoScan({ title, mealType, mealLabel, date, onLogged }: Pr
       </div>
 
       {preview && (
-        <img src={preview} alt="" className="mt-4 max-h-64 w-auto rounded-xl object-contain ring-1 ring-slate-200" />
+        <img src={preview} alt="" className="mt-4 max-h-64 w-auto rounded-xl object-contain ring-1 ring-ink-200" />
       )}
 
-      {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-      {notice && <p role="status" className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
+      {error && <p role="alert" className="alert-error mt-4">{error}</p>}
+      {notice && <p role="status" className="mt-4 rounded-lg bg-brand-50 p-3 text-sm text-brand-800">{notice}</p>}
 
       {items && items.length > 0 && (
         <div className="mt-5">
           <h3 className="text-sm font-semibold">{p.photoDetected}</h3>
-          <p className="mt-1 text-xs text-slate-500">{p.photoHint}</p>
-          <ul className="mt-3 divide-y divide-slate-100">
+          <p className="mt-1 text-xs text-ink-500">{p.photoHint}</p>
+          <ul className="mt-3 divide-y divide-ink-100">
             {items.map((item, index) => (
               <li key={`${item.name}-${index}`} className="flex items-start gap-3 py-3">
                 <input
                   type="checkbox"
                   checked={item.keep}
                   onChange={() => toggle(index)}
-                  className="mt-1 h-4 w-4 accent-emerald-700"
+                  className="mt-1 h-4 w-4 accent-brand-700"
                   aria-label={item.name}
                 />
                 <div className="min-w-0 flex-1 text-sm">
-                  <p className="font-medium text-slate-800">
-                    {item.name} <span className="font-normal text-slate-500">· {Math.round(item.grams)} g</span>
+                  <p className="font-medium text-ink-800">
+                    {item.name} <span className="font-normal text-ink-500">· {Math.round(item.grams)} g</span>
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-ink-500">
                     {p.photoMacros
                       .replace("{kcal}", String(Math.round(item.calories)))
                       .replace("{protein}", item.proteinGrams.toFixed(1))
@@ -218,14 +218,14 @@ export function MealPhotoScan({ title, mealType, mealLabel, date, onLogged }: Pr
             type="button"
             onClick={addSelected}
             disabled={busy !== null || chosenCount === 0}
-            className="mt-3 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+            className="btn-primary mt-3"
           >
             {busy === "add" ? p.photoAdding : p.photoAddSelected.replace("{count}", String(chosenCount)).replace("{meal}", mealLabel)}
           </button>
         </div>
       )}
 
-      <p className="mt-5 text-xs text-slate-500">{p.photoDisclaimer}</p>
+      <p className="mt-5 text-xs text-ink-500">{p.photoDisclaimer}</p>
     </section>
   );
 }

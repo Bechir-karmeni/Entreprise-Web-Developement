@@ -16,6 +16,14 @@ export const de: Messages = {
     settings: "Einstellungen",
     cancel: "Abbrechen",
   },
+  shell: {
+    mainNav: "Hauptnavigation",
+    quickNav: "Schnellnavigation",
+    openMenu: "Menü öffnen",
+    closeMenu: "Menü schließen",
+    groups: { daily: "Täglich", plan: "Planen", insights: "Auswertung" },
+    tabPlanner: "Planer",
+  },
   nav: {
     dashboard: "Übersicht",
     today: "Heute",
@@ -437,6 +445,7 @@ export const de: Messages = {
     title: "Fortschritt",
     open: "Fortschritt öffnen",
     streak: "Tagesserie",
+    streakValueOne: "{count} Tag",
     streakValue: "{count} Tage",
     onTarget: "Diese Woche im Ziel",
     onTargetValue: "{count} von 7",

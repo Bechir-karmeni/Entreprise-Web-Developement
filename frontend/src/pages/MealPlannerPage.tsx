@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
@@ -211,7 +211,7 @@ export default function MealPlannerPage() {
             type="button"
             onClick={fillEmptyMeals}
             disabled={!canFill}
-            className="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+            className="btn-primary"
           >
             {t.mealPlanner.fill}
           </button>
@@ -219,7 +219,7 @@ export default function MealPlannerPage() {
             type="button"
             onClick={addPlanToShopping}
             disabled={busy || entries === null}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-100 disabled:opacity-50"
+            className="btn-secondary"
           >
             {t.mealPlanner.addToShopping}
           </button>
@@ -227,7 +227,7 @@ export default function MealPlannerPage() {
             type="button"
             onClick={exportCsv}
             disabled={busy || entries === null}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-100 disabled:opacity-50"
+            className="btn-secondary"
           >
             {t.mealPlanner.exportCsv}
           </button>
@@ -235,7 +235,7 @@ export default function MealPlannerPage() {
             type="button"
             onClick={exportPdf}
             disabled={busy || entries === null}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-100 disabled:opacity-50"
+            className="btn-secondary"
           >
             {t.mealPlanner.exportPdf}
           </button>
@@ -246,7 +246,7 @@ export default function MealPlannerPage() {
         <p
           role={notice.tone === "error" ? "alert" : "status"}
           className={`mb-4 rounded-lg p-3 text-sm ${
-            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-800"
+            notice.tone === "error" ? "bg-red-50 text-red-700" : "bg-brand-50 text-brand-800"
           }`}
         >
           {notice.text}
@@ -254,55 +254,55 @@ export default function MealPlannerPage() {
       )}
 
       {loadError && (
-        <p role="alert" className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-700">
+        <p role="alert" className="alert-error mb-4">
           {loadError}
         </p>
       )}
 
       {noRecipes && (
-        <section className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
-          <p className="text-sm text-slate-600">{t.mealPlanner.noRecipes}</p>
+        <section className="card mb-4 flex flex-wrap items-center justify-between gap-3 p-5">
+          <p className="text-sm text-ink-600">{t.mealPlanner.noRecipes}</p>
           <Link
             to="/recipes"
-            className="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+            className="btn-primary"
           >
             {t.mealPlanner.openRecipes}
           </Link>
         </section>
       )}
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+      <section className="card p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-semibold">{t.mealPlanner.weekTitle}</h2>
-            <p className="mt-0.5 text-xs text-slate-500">{weekRange}</p>
+            <p className="mt-0.5 text-xs text-ink-500">{weekRange}</p>
           </div>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => shiftWeek(-1)}
-              className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-100"
+              className="btn-secondary btn-sm"
             >
               {t.mealPlanner.previousWeek}
             </button>
             <button
               type="button"
               onClick={() => setWeekStart(startOfWeek(new Date()))}
-              className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-100"
+              className="btn-secondary btn-sm"
             >
               {t.mealPlanner.thisWeek}
             </button>
             <button
               type="button"
               onClick={() => shiftWeek(1)}
-              className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium hover:bg-slate-100"
+              className="btn-secondary btn-sm"
             >
               {t.mealPlanner.nextWeek}
             </button>
           </div>
         </div>
 
-        {entries === null && !loadError && <p className="mt-5 text-sm text-slate-600">{t.common.loading}</p>}
+        {entries === null && !loadError && <p className="mt-5 text-sm text-ink-600">{t.common.loading}</p>}
 
         {entries !== null && (
           <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-7">
@@ -310,9 +310,9 @@ export default function MealPlannerPage() {
               const dayEntries = (entries ?? []).filter((entry) => entry.date === date);
               const totals = dayTotals(dayEntries, recipesById);
               return (
-                <div key={date} className="rounded-xl bg-slate-50 p-3">
+                <div key={date} className="rounded-xl bg-ink-50 p-3">
                   <p className="text-sm font-semibold">{formatDay(date, dateLocale)}</p>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-ink-500">
                     {dailyCalories !== null && totals.planned > 0
                       ? t.mealPlanner.dayTotal
                           .replace("{kcal}", String(Math.round(totals.calories)))
@@ -326,11 +326,11 @@ export default function MealPlannerPage() {
                       const recipe = entry ? recipesById.get(entry.recipeId) : undefined;
                       const mealLabel = t.mealPlanner.meals[meal];
                       return (
-                        <li key={meal} className="rounded-lg border border-slate-200 bg-white p-2">
+                        <li key={meal} className="rounded-lg border border-ink-200 bg-white p-2">
                           <div className="flex items-center justify-between gap-1">
-                            <p className="text-[11px] font-medium text-slate-500">{mealLabel}</p>
+                            <p className="text-xs font-medium text-ink-500">{mealLabel}</p>
                             {targets !== null && (
-                              <p className="text-[10px] text-slate-400">
+                              <p className="text-xs text-ink-500">
                                 {t.mealPlanner.slotTarget.replace("{kcal}", String(mealTargets(targets, meal).calories))}
                               </p>
                             )}
@@ -340,7 +340,7 @@ export default function MealPlannerPage() {
                             value={entry?.recipeId ?? ""}
                             disabled={savingSlot === key || busy || noRecipes}
                             onChange={(event) => chooseRecipe(date, meal, event.target.value)}
-                            className="mt-1 w-full rounded-md border border-slate-300 bg-white px-1.5 py-1 text-xs disabled:opacity-60"
+                            className="mt-1 w-full rounded-md border border-ink-300 bg-white px-1.5 py-1 text-xs disabled:opacity-60"
                           >
                             <option value="">{t.mealPlanner.chooseRecipe}</option>
                             {(recipes ?? []).map((option) => (
@@ -350,7 +350,7 @@ export default function MealPlannerPage() {
                             ))}
                           </select>
                           {recipe && (
-                            <p className="mt-1 text-[11px] text-slate-500">
+                            <p className="mt-1 text-xs text-ink-500">
                               {t.mealPlanner.slotKcal.replace("{kcal}", String(recipe.perServing.calories))}
                             </p>
                           )}
@@ -367,9 +367,9 @@ export default function MealPlannerPage() {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
         <MealTargetsCard targets={targets} />
-        <Link to="/generate-plan" className="block rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 hover:ring-emerald-500">
+        <Link to="/generate-plan" className="card block p-5 hover:ring-brand-500">
           <h2 className="font-semibold">{t.mealPlanner.wizardTitle}</h2>
-          <p className="mt-2 text-sm text-slate-500">{t.mealPlanner.wizardText}</p>
+          <p className="mt-2 text-sm text-ink-500">{t.mealPlanner.wizardText}</p>
         </Link>
       </div>
     </AppShell>
@@ -384,20 +384,20 @@ function formatDay(isoDate: string, locale: string): string {
 function MealTargetsCard({ targets }: { targets: DailyTargets | null }) {
   const { t } = useI18n();
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <h2 className="font-semibold">{t.mealPlanner.targetsTitle}</h2>
-      <p className="mt-1 text-xs text-slate-500">{t.mealPlanner.targetsText}</p>
+      <p className="mt-1 text-xs text-ink-500">{t.mealPlanner.targetsText}</p>
       {targets === null ? (
-        <p className="mt-4 text-sm text-slate-500">{t.mealPlanner.noTargets}</p>
+        <p className="mt-4 text-sm text-ink-500">{t.mealPlanner.noTargets}</p>
       ) : (
-        <ul className="mt-4 divide-y divide-slate-100 text-sm">
+        <ul className="mt-4 divide-y divide-ink-100 text-sm">
           {PLAN_MEALS.map((meal) => {
             const share = mealTargets(targets, meal);
             return (
               <li key={meal} className="flex items-center justify-between gap-3 py-2">
-                <span className="font-medium text-slate-700">{t.mealPlanner.meals[meal]}</span>
-                <span className="text-right text-xs text-slate-500">
-                  <span className="block font-semibold text-slate-700">
+                <span className="font-medium text-ink-700">{t.mealPlanner.meals[meal]}</span>
+                <span className="text-right text-xs text-ink-500">
+                  <span className="block font-semibold text-ink-700">
                     {t.mealPlanner.slotKcal.replace("{kcal}", String(share.calories))}
                   </span>
                   <span className="block">

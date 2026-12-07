@@ -1,32 +1,63 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { MealLogDialog } from "./MealLogDialog";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { LunchSuggestionHost } from "./LunchSuggestionHost";
+import {
+  AppleIcon,
+  BarChartIcon,
+  BookIcon,
+  CalendarIcon,
+  CartIcon,
+  CloseIcon,
+  GridIcon,
+  LogoutIcon,
+  MenuIcon,
+  PlusIcon,
+  SunIcon,
+  TrendIcon,
+} from "./icons";
 import { useAuth } from "../auth/useAuth";
 import { useI18n } from "../i18n/useI18n";
 
-type NavKey =
-  | "dashboard"
-  | "today"
-  | "mealPlanner"
-  | "foodTracking"
-  | "recipes"
-  | "shoppingList"
-  | "progress"
-  | "analytics";
+type NavKey = "dashboard" | "today" | "mealPlanner" | "foodTracking" | "recipes" | "shoppingList" | "progress" | "analytics";
+type GroupKey = "daily" | "plan" | "insights";
 
-/** Sections with an href exist; the others are shown but marked as coming soon. */
-const NAV_ITEMS: { key: NavKey; href: string | null }[] = [
-  { key: "dashboard", href: "/dashboard" },
-  { key: "today", href: "/today" },
-  { key: "mealPlanner", href: "/meal-planner" },
-  { key: "foodTracking", href: "/food-tracking" },
-  { key: "recipes", href: "/recipes" },
-  { key: "shoppingList", href: "/shopping-list" },
-  { key: "progress", href: "/progress" },
-  { key: "analytics", href: "/analytics" },
+interface NavItem {
+  key: NavKey;
+  href: string;
+  icon: ComponentType<{ className?: string }>;
+}
+
+const NAV_GROUPS: { key: GroupKey; items: NavItem[] }[] = [
+  {
+    key: "daily",
+    items: [
+      { key: "dashboard", href: "/dashboard", icon: GridIcon },
+      { key: "today", href: "/today", icon: SunIcon },
+      { key: "foodTracking", href: "/food-tracking", icon: AppleIcon },
+    ],
+  },
+  {
+    key: "plan",
+    items: [
+      { key: "mealPlanner", href: "/meal-planner", icon: CalendarIcon },
+      { key: "recipes", href: "/recipes", icon: BookIcon },
+      { key: "shoppingList", href: "/shopping-list", icon: CartIcon },
+    ],
+  },
+  {
+    key: "insights",
+    items: [
+      { key: "progress", href: "/progress", icon: TrendIcon },
+      { key: "analytics", href: "/analytics", icon: BarChartIcon },
+    ],
+  },
 ];
+
+/** The four destinations in the phone tab bar; the rest are in the menu. */
+const TAB_KEYS: NavKey[] = ["dashboard", "today", "mealPlanner", "recipes"];
+const TAB_ITEMS = TAB_KEYS.map((key) => NAV_GROUPS.flatMap((group) => group.items).find((item) => item.key === key)!);
 
 interface AppShellProps {
   title: string;
@@ -38,130 +69,234 @@ interface AppShellProps {
   children: ReactNode;
 }
 
+/**
+ * App frame. Wide screens: full sidebar. Medium: icon rail. Phones: top bar with a menu drawer
+ * and a bottom tab bar. The page content is capped at 1280px; the frame itself spans the window.
+ */
 export function AppShell({ title, subtitle, actions, topStat, children }: AppShellProps) {
   const { user, logout } = useAuth();
   const { t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
   const [logOpen, setLogOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   async function handleLogout() {
     await logout();
     navigate("/login", { replace: true });
   }
 
-  const initial = user?.firstName?.charAt(0).toUpperCase() ?? "?";
+  const isActive = (href: string) => location.pathname === href || location.pathname.startsWith(`${href}/`);
 
   return (
-    <div className="min-h-screen bg-[#f6f7fb] text-slate-900 lg:flex">
-      <aside className="flex flex-col border-b border-slate-200 bg-white p-4 lg:w-64 lg:shrink-0 lg:border-b-0 lg:border-r lg:p-6">
-        <div className="flex items-center gap-2">
-          <img src="/logo.svg" alt="" width={32} height={32} className="h-8 w-8" />
-          <span className="text-lg font-bold tracking-tight text-emerald-900">NutriDay</span>
-          <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-700">
-            NUTRITION
-          </span>
-        </div>
-
-        <nav className="mt-6 flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
-          {NAV_ITEMS.map(({ key, href }) => {
-            if (href === null) {
-              return (
-                <span
-                  key={key}
-                  className="flex items-center justify-between gap-3 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-slate-400"
-                >
-                  {t.nav[key]}
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium uppercase">
-                    {t.common.comingSoon}
-                  </span>
-                </span>
-              );
-            }
-            const active = location.pathname === href;
-            return (
-              <Link
-                key={key}
-                to={href}
-                aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium ${
-                  active ? "bg-emerald-700 text-white" : "text-slate-600 hover:bg-slate-100"
-                }`}
-              >
-                {t.nav[key]}
-              </Link>
-            );
-          })}
+    <div className="min-h-screen w-full bg-canvas text-ink-900 md:flex">
+      {/* Medium: icon rail. Wide: full sidebar. */}
+      <aside className="sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-white md:flex md:w-[76px] xl:w-64">
+        <Link to="/dashboard" className="flex h-16 items-center gap-2.5 px-5 xl:px-6" aria-label="NutriDay">
+          <img src="/logo.svg" alt="" width={32} height={32} className="h-8 w-8 shrink-0" />
+          <span className="hidden text-lg font-semibold text-ink-900 xl:inline">NutriDay</span>
+        </Link>
+        <nav aria-label={t.shell.mainNav} className="flex-1 overflow-y-auto px-3 pb-4 xl:px-4">
+          <NavGroups t={t} isActive={isActive} variant="sidebar" />
         </nav>
-
-        <div className="mt-auto hidden pt-8 lg:block">
-          <span className="block px-3 py-2 text-sm text-slate-400">
-            {t.common.aiAssistant} <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] uppercase">{t.common.comingSoon}</span>
-          </span>
-          <span className="block px-3 py-2 text-sm text-slate-400">
-            {t.common.settings} <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] uppercase">{t.common.comingSoon}</span>
-          </span>
-          <div className="mt-4 flex items-center gap-3 rounded-xl border border-slate-200 p-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-800">
-              {initial}
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold">{user?.firstName ?? ""}</p>
-              <p className="text-xs text-slate-500">{t.common.member}</p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="mt-3 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100"
-          >
-            {t.common.logout}
-          </button>
+        <div className="border-t border-line p-3 xl:p-4">
+          <UserBlock name={user?.firstName ?? ""} email={user?.email ?? ""} onLogout={handleLogout} logoutLabel={t.common.logout} compact />
         </div>
       </aside>
 
-      <div className="min-w-0 flex-1">
-        <header className="flex flex-wrap items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6">
-          <div className="min-w-0 flex-1 basis-56">
-            <input
-              type="search"
-              aria-label={t.common.searchPlaceholder}
-              placeholder={t.common.searchPlaceholder}
-              className="w-full rounded-lg bg-slate-100 px-3 py-2 text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-600"
-            />
-          </div>
-          {topStat && (
-            <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-800">{topStat}</span>
-          )}
-          <button
-            type="button"
-            onClick={() => setLogOpen(true)}
-            className="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
-          >
-            + {t.common.logMeal}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-white px-2 sm:px-4 md:px-8">
+          <button type="button" className="icon-btn md:hidden" onClick={() => setMenuOpen(true)} aria-label={t.shell.openMenu} aria-expanded={menuOpen}>
+            <MenuIcon />
           </button>
-          {logOpen && <MealLogDialog onClose={() => setLogOpen(false)} />}
-          <LunchSuggestionHost />
-          <LanguageSwitcher />
-          <button
-            type="button"
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100"
-            onClick={handleLogout}
-          >
-            {t.common.logout}
+          <Link to="/dashboard" className="flex items-center gap-2 md:hidden" aria-label="NutriDay">
+            <img src="/logo.svg" alt="" width={28} height={28} className="h-7 w-7" />
+            <span className="text-base font-semibold">NutriDay</span>
+          </Link>
+          <div className="flex-1" />
+          {topStat && <span className="chip-brand hidden px-3 py-1.5 text-sm sm:inline-flex">{topStat}</span>}
+          <div className="hidden md:block">
+            <LanguageSwitcher />
+          </div>
+          <button type="button" onClick={() => setLogOpen(true)} className="btn-primary hidden md:inline-flex">
+            <PlusIcon className="h-4 w-4" />
+            {t.common.logMeal}
           </button>
         </header>
 
-        <div className="p-4 sm:p-6 lg:p-8">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-              {subtitle && <p className="mt-1 text-sm text-slate-600">{subtitle}</p>}
+        <main className="page flex-1 pb-28 md:pb-10">
+          <div className="page-header">
+            <div className="min-w-0">
+              <h1 className="page-title break-words">{title}</h1>
+              {subtitle && <p className="page-subtitle">{subtitle}</p>}
             </div>
             {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
           </div>
-          <main className="mt-6 space-y-6">{children}</main>
+          <div className="space-y-6">{children}</div>
+        </main>
+      </div>
+
+      {/* Phone tab bar: four destinations and the log button in the middle. */}
+      <nav aria-label={t.shell.quickNav} className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+        <ul className="mx-auto grid max-w-md grid-cols-5 items-center px-1">
+          {TAB_ITEMS.slice(0, 2).map((item) => (
+            <TabLink key={item.key} item={item} label={item.key === "mealPlanner" ? t.shell.tabPlanner : t.nav[item.key]} active={isActive(item.href)} />
+          ))}
+          <li className="flex justify-center">
+            <button type="button" onClick={() => setLogOpen(true)} className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-700 text-white shadow-soft" aria-label={t.common.logMeal}>
+              <PlusIcon className="h-6 w-6" />
+            </button>
+          </li>
+          {TAB_ITEMS.slice(2).map((item) => (
+            <TabLink key={item.key} item={item} label={item.key === "mealPlanner" ? t.shell.tabPlanner : t.nav[item.key]} active={isActive(item.href)} />
+          ))}
+        </ul>
+      </nav>
+
+      {menuOpen && (
+        <MenuDrawer onClose={() => setMenuOpen(false)} label={t.shell.mainNav} closeLabel={t.shell.closeMenu}>
+          <NavGroups t={t} isActive={isActive} variant="drawer" onNavigate={() => setMenuOpen(false)} />
+          <div className="mt-6 space-y-4 border-t border-line pt-6">
+            <LanguageSwitcher />
+            <UserBlock name={user?.firstName ?? ""} email={user?.email ?? ""} onLogout={handleLogout} logoutLabel={t.common.logout} />
+          </div>
+        </MenuDrawer>
+      )}
+
+      {logOpen && <MealLogDialog onClose={() => setLogOpen(false)} />}
+      <LunchSuggestionHost />
+    </div>
+  );
+}
+
+type Messages = ReturnType<typeof useI18n>["t"];
+
+function NavGroups({
+  t,
+  isActive,
+  variant,
+  onNavigate,
+}: {
+  t: Messages;
+  isActive: (href: string) => boolean;
+  variant: "sidebar" | "drawer";
+  onNavigate?: () => void;
+}) {
+  const full = variant === "drawer";
+  return (
+    <div className="space-y-6">
+      {NAV_GROUPS.map((group) => (
+        <div key={group.key}>
+          <p className={`mb-2 px-3 text-xs font-semibold uppercase tracking-wide text-ink-500 ${full ? "" : "hidden xl:block"}`}>
+            {t.shell.groups[group.key]}
+          </p>
+          <ul className="space-y-1">
+            {group.items.map(({ key, href, icon: Icon }) => {
+              const active = isActive(href);
+              return (
+                <li key={key}>
+                  <Link
+                    to={href}
+                    onClick={onNavigate}
+                    aria-current={active ? "page" : undefined}
+                    title={full ? undefined : t.nav[key]}
+                    className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${
+                      full ? "" : "justify-center xl:justify-start"
+                    } ${active ? "bg-brand-50 text-brand-800" : "text-ink-600 hover:bg-ink-100 hover:text-ink-900"}`}
+                  >
+                    <Icon className={`h-5 w-5 shrink-0 ${active ? "text-brand-700" : ""}`} />
+                    <span className={full ? "" : "sr-only xl:not-sr-only"}>{t.nav[key]}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
+      ))}
+    </div>
+  );
+}
+
+function TabLink({ item, label, active }: { item: NavItem; label: string; active: boolean }) {
+  const Icon = item.icon;
+  return (
+    <li>
+      <Link
+        to={item.href}
+        aria-current={active ? "page" : undefined}
+        className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-medium ${active ? "text-brand-700" : "text-ink-500"}`}
+      >
+        <Icon className="h-5 w-5" />
+        <span className="max-w-full truncate px-0.5">{label}</span>
+      </Link>
+    </li>
+  );
+}
+
+function UserBlock({ name, email, onLogout, logoutLabel, compact = false }: { name: string; email: string; onLogout: () => void; logoutLabel: string; compact?: boolean }) {
+  const initial = name.charAt(0).toUpperCase() || "?";
+  return (
+    <div className={`flex items-center gap-3 ${compact ? "justify-center xl:justify-start" : ""}`}>
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-800" aria-hidden="true">
+        {initial}
+      </span>
+      <div className={`min-w-0 flex-1 ${compact ? "hidden xl:block" : ""}`}>
+        <p className="truncate text-sm font-semibold">{name}</p>
+        <p className="truncate text-xs text-ink-500">{email}</p>
+      </div>
+      <button type="button" onClick={onLogout} className={`icon-btn ${compact ? "hidden xl:inline-flex" : ""}`} aria-label={logoutLabel} title={logoutLabel}>
+        <LogoutIcon />
+      </button>
+    </div>
+  );
+}
+
+/** Full-height panel from the left on phones. Escape and the backdrop close it; focus moves in and back. */
+function MenuDrawer({ children, onClose, label, closeLabel }: { children: ReactNode; onClose: () => void; label: string; closeLabel: string }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null;
+    panelRef.current?.querySelector<HTMLElement>("button, a")?.focus();
+    const original = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+      if (event.key !== "Tab" || !panelRef.current) return;
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>("a, button, input, select");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = original;
+      previous?.focus();
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-50 md:hidden">
+      <div className="absolute inset-0 bg-ink-900/30" onClick={onClose} aria-hidden="true" />
+      <div ref={panelRef} role="dialog" aria-modal="true" aria-label={label} className="absolute inset-y-0 left-0 flex w-[min(20rem,86vw)] flex-col overflow-y-auto bg-white p-4 shadow-overlay">
+        <div className="mb-4 flex items-center justify-between">
+          <span className="flex items-center gap-2 text-base font-semibold">
+            <img src="/logo.svg" alt="" width={28} height={28} className="h-7 w-7" />
+            NutriDay
+          </span>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={closeLabel}>
+            <CloseIcon />
+          </button>
+        </div>
+        {children}
       </div>
     </div>
   );

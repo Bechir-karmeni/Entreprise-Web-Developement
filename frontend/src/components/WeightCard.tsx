@@ -83,11 +83,11 @@ export function WeightCard() {
   const recent = [...sorted].reverse().slice(0, 5);
 
   return (
-    <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-6">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="font-semibold">{t.progress.weightTitle}</h2>
-          <p className="text-xs text-slate-500">{t.weight.period}</p>
+          <p className="text-xs text-ink-500">{t.weight.period}</p>
         </div>
         {change !== null && (
           <p className="text-sm font-semibold">{t.weight.change.replace("{kg}", `${change > 0 ? "+" : ""}${change}`)}</p>
@@ -95,17 +95,17 @@ export function WeightCard() {
       </div>
 
       <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <label className="text-xs font-medium text-slate-600">
+        <label className="text-xs font-medium text-ink-600">
           {t.weight.date}
           <input
             type="date"
             value={date}
             max={today}
             onChange={(event) => setDate(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white text-slate-900 [color-scheme:light]"
+            className="mt-1 w-full rounded-lg border border-ink-300 px-3 py-2 text-sm bg-white text-ink-900"
           />
         </label>
-        <label className="text-xs font-medium text-slate-600">
+        <label className="text-xs font-medium text-ink-600">
           {t.weight.kg}
           <input
             type="number"
@@ -115,49 +115,49 @@ export function WeightCard() {
             max={MAX_WEIGHT_KG}
             value={kgText}
             onChange={(event) => setKgText(event.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white text-slate-900 [color-scheme:light]"
+            className="mt-1 w-full rounded-lg border border-ink-300 px-3 py-2 text-sm bg-white text-ink-900"
           />
         </label>
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+          className="btn-primary"
         >
           {t.weight.save}
         </button>
       </form>
 
       {formError && (
-        <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-xs text-red-700">
+        <p role="alert" className="alert-error mt-3 text-xs">
           {formError}
         </p>
       )}
       {error && (
-        <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-xs text-red-700">
+        <p role="alert" className="alert-error mt-3 text-xs">
           {error}
         </p>
       )}
 
-      {entries === null && !error && <p className="mt-6 text-sm text-slate-600">{t.common.loading}</p>}
+      {entries === null && !error && <p className="mt-6 text-sm text-ink-600">{t.common.loading}</p>}
 
       {entries !== null &&
         (sorted.length === 0 ? (
-          <p className="mt-6 text-sm text-slate-500">{t.weight.noEntries}</p>
+          <p className="mt-6 text-sm text-ink-500">{t.weight.noEntries}</p>
         ) : (
           <>
             <WeightChart entries={sorted} />
-            {sorted.length < 2 && <p className="mt-2 text-xs text-slate-500">{t.weight.needTwo}</p>}
-            <h3 className="mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500">{t.weight.recent}</h3>
-            <ul className="mt-2 divide-y divide-slate-100">
+            {sorted.length < 2 && <p className="mt-2 text-xs text-ink-500">{t.weight.needTwo}</p>}
+            <h3 className="mt-5 text-xs font-semibold uppercase tracking-wide text-ink-500">{t.weight.recent}</h3>
+            <ul className="mt-2 divide-y divide-ink-100">
               {recent.map((entry) => (
                 <li key={entry.id} className="flex items-center justify-between gap-3 py-2 text-sm">
-                  <span className="text-slate-600">{entry.date}</span>
+                  <span className="text-ink-600">{entry.date}</span>
                   <span className="font-semibold">{entry.weightKg.toFixed(1)} kg</span>
                   <button
                     type="button"
                     onClick={() => remove(entry.id)}
                     disabled={busy}
-                    className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-100 disabled:opacity-50"
+                    className="btn-secondary btn-sm"
                   >
                     {t.weight.delete}
                   </button>

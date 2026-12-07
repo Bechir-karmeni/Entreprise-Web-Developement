@@ -17,22 +17,22 @@ export function FormField({ label, error, hint, icon, trailing, id, className = 
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={inputId} className="text-sm font-medium text-slate-800">
+        <label htmlFor={inputId} className="text-sm font-medium text-ink-800">
           {label}
         </label>
         {hint}
       </div>
       <div className="relative">
         {icon && (
-          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">{icon}</span>
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-500">{icon}</span>
         )}
         <input
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className={`h-11 w-full rounded-lg border-0 bg-[#f2f4fb] text-sm text-slate-900 placeholder:text-slate-400 outline-none transition focus:ring-2 ${
-            icon ? "pl-10" : "pl-3.5"
-          } ${trailing ? "pr-20" : "pr-3.5"} ${error ? "ring-2 ring-red-400" : "focus:ring-emerald-600/40"} ${className}`}
+          className={`input ${icon ? "pl-10" : ""} ${trailing ? "pr-20" : ""} ${
+            error ? "border-red-400 focus:border-red-500 focus:ring-red-500/25" : ""
+          } ${className}`}
           {...inputProps}
         />
         {trailing && <span className="absolute right-3.5 top-1/2 flex -translate-y-1/2 items-center gap-2">{trailing}</span>}
@@ -60,12 +60,12 @@ export function PasswordField({ matched = false, ...props }: PasswordFieldProps)
       icon={<LockGlyph />}
       trailing={
         <>
-          {matched && <CheckCircleIcon className="h-5 w-5 text-emerald-700" />}
+          {matched && <CheckCircleIcon className="h-5 w-5 text-brand-700" />}
           <button
             type="button"
             onClick={() => setVisible((current) => !current)}
             aria-label={visible ? "Hide password" : "Show password"}
-            className="text-slate-400 hover:text-slate-700"
+            className="text-ink-500 hover:text-ink-700"
           >
             {visible ? <EyeOffIcon className="h-5 w-5" /> : <EyeIcon className="h-5 w-5" />}
           </button>

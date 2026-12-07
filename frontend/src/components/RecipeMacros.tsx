@@ -67,10 +67,10 @@ export default function RecipeMacros({ name }: { name: string }) {
   if (failed) return null;
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <h2 className="font-semibold">{m.title}</h2>
-      {!result && <p className="mt-2 text-sm text-slate-500">{t.common.loading}</p>}
-      {result && result.matchedName === null && <p className="mt-2 text-sm text-slate-500">{m.noMatch}</p>}
+      {!result && <p className="mt-2 text-sm text-ink-500">{t.common.loading}</p>}
+      {result && result.matchedName === null && <p className="mt-2 text-sm text-ink-500">{m.noMatch}</p>}
       {result && result.matchedName !== null && (
         <>
           <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
@@ -79,16 +79,16 @@ export default function RecipeMacros({ name }: { name: string }) {
             <Stat label={m.carbs} value={result.carbsG} unit="g" />
             <Stat label={m.fat} value={result.fatG} unit="g" />
           </dl>
-          <p className="mt-3 text-xs text-slate-500">{m.note.replace("{name}", result.matchedName)}</p>
+          <p className="mt-3 text-xs text-ink-500">{m.note.replace("{name}", result.matchedName)}</p>
           <button
             type="button"
             onClick={logServing}
             disabled={logging || result.calories === null}
-            className="mt-3 rounded-lg border border-emerald-700 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 disabled:opacity-50"
+            className="mt-3 rounded-lg border border-brand-700 px-4 py-2 text-sm font-semibold text-brand-800 hover:bg-brand-50 disabled:opacity-50"
           >
             {logging ? t.common.loading : m.logServing}
           </button>
-          {logNotice && <p role="status" className="mt-2 text-xs text-slate-600">{logNotice}</p>}
+          {logNotice && <p role="status" className="mt-2 text-xs text-ink-600">{logNotice}</p>}
         </>
       )}
     </section>
@@ -97,9 +97,9 @@ export default function RecipeMacros({ name }: { name: string }) {
 
 function Stat({ label, value, unit }: { label: string; value: number | null; unit: string }) {
   return (
-    <div className="rounded-lg bg-slate-50 p-2">
-      <dt className="text-xs text-slate-500">{label}</dt>
-      <dd className="font-semibold text-slate-800">{value === null ? "–" : `${Math.round(value * 10) / 10} ${unit}`}</dd>
+    <div className="rounded-lg bg-ink-50 p-2">
+      <dt className="text-xs text-ink-500">{label}</dt>
+      <dd className="font-semibold text-ink-800">{value === null ? "–" : `${Math.round(value * 10) / 10} ${unit}`}</dd>
     </div>
   );
 }

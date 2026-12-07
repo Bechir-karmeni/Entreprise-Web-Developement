@@ -62,26 +62,26 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
   const limitReached = total >= MAX_DAILY_ML;
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t.water.title}</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-500">{t.water.title}</h3>
           <p className="mt-1 text-2xl font-bold">
-            {formatLiters(total)} <span className="text-sm font-normal text-slate-500">L / {goalLiters.toFixed(1)} L</span>
+            {formatLiters(total)} <span className="text-sm font-normal text-ink-500">L / {goalLiters.toFixed(1)} L</span>
           </p>
-          <p className="text-xs text-slate-500">{percent >= 100 ? t.water.goalReached : t.water.ofGoal.replace("{percent}", String(percent))}</p>
+          <p className="text-xs text-ink-500">{percent >= 100 ? t.water.goalReached : t.water.ofGoal.replace("{percent}", String(percent))}</p>
         </div>
         <button
           type="button"
           onClick={undoLast}
           disabled={!lastEntry || busy}
-          className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-100 disabled:opacity-40"
+          className="btn-secondary btn-sm"
         >
           {t.water.undo}
         </button>
       </div>
 
-      <div className="mt-3 h-2 rounded-full bg-slate-100" aria-hidden="true">
+      <div className="mt-3 h-2 rounded-full bg-ink-100" aria-hidden="true">
         <div className="h-2 rounded-full bg-sky-500" style={{ width: `${percent}%` }} />
       </div>
 
@@ -92,7 +92,7 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
             type="button"
             onClick={() => add(amountMl)}
             disabled={!day || busy || !canAddWater(total, amountMl)}
-            className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:border-slate-200 disabled:bg-white disabled:text-slate-400"
+            className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:border-ink-200 disabled:bg-white disabled:text-ink-400"
           >
             {t.water.add.replace("{amount}", amountMl.toLocaleString())}
           </button>
@@ -100,15 +100,15 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
       </div>
 
       {error && (
-        <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-xs text-red-700">
+        <p role="alert" className="alert-error mt-3 text-xs">
           {error}
         </p>
       )}
 
-      {!day && !error && <p className="mt-3 text-xs text-slate-500">{t.common.loading}</p>}
+      {!day && !error && <p className="mt-3 text-xs text-ink-500">{t.common.loading}</p>}
 
       {day && (
-        <p className="mt-3 text-xs text-slate-500">
+        <p className="mt-3 text-xs text-ink-500">
           {limitReached
             ? t.water.limitReached
             : day.entries.length > 0
@@ -116,7 +116,7 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
               : t.water.nothingLogged}
         </p>
       )}
-      <p className="mt-1 text-[11px] text-slate-400">{t.water.limitNote}</p>
+      <p className="mt-1 text-xs text-ink-500">{t.water.limitNote}</p>
     </section>
   );
 }

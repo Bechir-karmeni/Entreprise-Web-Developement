@@ -39,26 +39,26 @@ export default function ProgressSummaryCard() {
   if (failed) return null;
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70">
+    <section className="card p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 className="font-semibold">{p.title}</h2>
-        <Link to="/progress" className="text-sm font-medium text-emerald-700 hover:underline">{p.open}</Link>
+        <Link to="/progress" className="text-sm font-medium text-brand-700 hover:underline">{p.open}</Link>
       </div>
       {!summary ? (
-        <p className="mt-3 text-sm text-slate-500">{t.common.loading}</p>
+        <p className="mt-3 text-sm text-ink-500">{t.common.loading}</p>
       ) : (
         <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-lg bg-slate-50 p-3">
-            <dt className="text-xs text-slate-500">{p.streak}</dt>
-            <dd className="text-xl font-bold">{p.streakValue.replace("{count}", String(summary.streak))}</dd>
+          <div className="rounded-lg bg-ink-50 p-3">
+            <dt className="text-xs text-ink-500">{p.streak}</dt>
+            <dd className="text-xl font-bold">{(summary.streak === 1 ? p.streakValueOne : p.streakValue).replace("{count}", String(summary.streak))}</dd>
           </div>
-          <div className="rounded-lg bg-slate-50 p-3">
-            <dt className="text-xs text-slate-500">{p.onTarget}</dt>
+          <div className="rounded-lg bg-ink-50 p-3">
+            <dt className="text-xs text-ink-500">{p.onTarget}</dt>
             <dd className="text-xl font-bold">{p.onTargetValue.replace("{count}", String(summary.onTargetLastWeek))}</dd>
           </div>
         </dl>
       )}
-      {summary && !summary.loggedToday && <p className="mt-3 text-xs text-slate-500">{p.notLoggedToday}</p>}
+      {summary && !summary.loggedToday && <p className="mt-3 text-xs text-ink-500">{p.notLoggedToday}</p>}
     </section>
   );
 }

@@ -13,6 +13,14 @@ export const en = {
     settings: "Settings",
     cancel: "Cancel",
   },
+  shell: {
+    mainNav: "Main navigation",
+    quickNav: "Quick navigation",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    groups: { daily: "Daily", plan: "Plan", insights: "Insights" },
+    tabPlanner: "Planner",
+  },
   nav: {
     dashboard: "Dashboard",
     today: "Today",
@@ -434,6 +442,7 @@ export const en = {
     title: "Progress",
     open: "Open progress",
     streak: "Day streak",
+    streakValueOne: "{count} day",
     streakValue: "{count} days",
     onTarget: "On target this week",
     onTargetValue: "{count} of 7",
