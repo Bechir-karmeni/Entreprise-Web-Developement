@@ -30,6 +30,15 @@ The browser only talks to this backend. Every outside service (Google sign-in, O
 
 ## Setup
 
+### Quick start on Windows (double-click)
+
+1. Install Java 21, Maven 3.9+, Node.js 22 or 24 and Docker Desktop. Open Docker Desktop.
+2. Double-click `start-backend.cmd` in the project folder. The first time, it creates `.env` with local settings (random secrets, `MAIL_MODE=log`), starts PostgreSQL in Docker and runs the backend on http://localhost:8080. Keep the window open.
+3. Double-click `start-frontend.cmd`. Keep this window open too.
+4. Open http://localhost:5173. When you sign up, the 6-digit code appears in the backend window.
+
+### Manual setup (any system)
+
 1. Copy the environment template and fill in your values:
 
        copy .env.example .env
@@ -38,7 +47,7 @@ The browser only talks to this backend. Every outside service (Google sign-in, O
 
        docker compose up -d postgres
 
-3. Start the backend (from `backend/`):
+3. Start the backend (from `backend/`). It reads `../.env` by itself; real environment variables take priority:
 
        mvn spring-boot:run
 
@@ -48,6 +57,8 @@ The browser only talks to this backend. Every outside service (Google sign-in, O
        npm run dev
 
 The frontend runs on http://localhost:5173 and proxies `/api` to the backend on http://localhost:8080.
+
+Everything in Docker instead: `docker compose up -d --build` starts PostgreSQL and the backend; then run the frontend as in step 4.
 
 ## Project structure
 
