@@ -29,10 +29,28 @@ if errorlevel 1 (
   echo [ERROR] Docker could not start PostgreSQL. Open Docker Desktop, wait until it says "running", then run this file again.
   goto :end
 )
+rem An older backend container from "docker compose up -d" would keep port 8080 busy.
+docker compose stop backend >nul 2>nul
 echo Waiting for the database...
 timeout /t 5 /nobreak >nul
 
 :run
+rem Port 8080 must be free, otherwise an older backend keeps answering the website.
+set "PORTPID="
+for /f "tokens=5" %%p in ('netstat -ano ^| findstr /r /c:":8080 .*LISTENING"') do set "PORTPID=%%p"
+if not defined PORTPID goto :portfree
+echo.
+echo [WARNING] Port 8080 is already used by another program (an older backend?):
+tasklist /fi "PID eq %PORTPID%"
+choice /m "Stop that program now so the current backend can start"
+if errorlevel 2 (
+  echo Close that program yourself, then run this file again.
+  goto :end
+)
+taskkill /pid %PORTPID% /f
+timeout /t 2 /nobreak >nul
+:portfree
+
 echo Starting the backend on http://localhost:8080 ...
 echo The 6-digit sign-up code is printed in this window (MAIL_MODE=log).
 cd backend
