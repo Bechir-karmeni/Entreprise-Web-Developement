@@ -23,6 +23,27 @@ if errorlevel 1 (
   echo [INFO] Docker was not found. Using a PostgreSQL server on localhost:5432 with the values from .env.
   goto :run
 )
+rem Docker Desktop must be running (the "docker" command alone is not enough).
+docker info >nul 2>nul
+if not errorlevel 1 goto :dockerready
+echo Docker Desktop is not running. Starting it...
+if exist "%ProgramFiles%\Docker\Docker\Docker Desktop.exe" (
+  start "" "%ProgramFiles%\Docker\Docker\Docker Desktop.exe"
+) else (
+  echo [ERROR] Docker Desktop was not found. Open it from the Start menu, wait until it says "Engine running", then run this file again.
+  goto :end
+)
+echo Waiting for Docker Desktop to be ready (this can take a minute)...
+set /a DOCKERWAIT=0
+:waitdocker
+timeout /t 5 /nobreak >nul
+docker info >nul 2>nul
+if not errorlevel 1 goto :dockerready
+set /a DOCKERWAIT+=5
+if %DOCKERWAIT% lss 180 goto :waitdocker
+echo [ERROR] Docker Desktop did not start within 3 minutes. Open it from the Start menu, wait until it says "Engine running", then run this file again.
+goto :end
+:dockerready
 echo Starting PostgreSQL in Docker...
 docker compose up -d postgres
 if errorlevel 1 (
@@ -33,7 +54,15 @@ rem An older backend container from "docker compose up -d" would keep port 8080 
 docker compose stop backend >nul 2>nul
 docker compose rm -f backend >nul 2>nul
 echo Waiting for the database...
-timeout /t 5 /nobreak >nul
+set /a DBWAIT=0
+:waitdb
+docker compose exec -T postgres pg_isready >nul 2>nul
+if not errorlevel 1 goto :dbready
+timeout /t 2 /nobreak >nul
+set /a DBWAIT+=2
+if %DBWAIT% lss 60 goto :waitdb
+echo [WARNING] The database did not answer within 60 seconds. Trying to start the backend anyway.
+:dbready
 
 :run
 rem Port 8080 must be free, otherwise an older backend keeps answering the website.
