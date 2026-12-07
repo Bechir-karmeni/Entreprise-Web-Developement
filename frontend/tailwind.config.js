@@ -3,7 +3,43 @@
 // Warm paper, black ink, one paprika accent. Serif for headings and numbers, IBM Plex for the interface.
 // Square corners and ruled lines instead of soft shadows and pills.
 export default {
-  content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  // relative: content paths resolve from this file, not from the folder the dev server was started in.
+  content: {
+    relative: true,
+    files: ["./index.html", "./src/**/*.{ts,tsx}"],
+  },
+  // The app frame (sidebar, top bar, tab bar) must never lose its responsive rules, even if a dev server
+  // misses a file while scanning. These are the variant classes used in AppShell.tsx and BrandMark.tsx.
+  safelist: [
+    "before:absolute",
+    "before:bg-brand-500",
+    "before:h-[3px]",
+    "before:inset-x-3",
+    "before:inset-y-2",
+    "before:left-0",
+    "before:top-0",
+    "before:w-[3px]",
+    "lg:inline",
+    "md:block",
+    "md:flex",
+    "md:hidden",
+    "md:inline-flex",
+    "md:pb-10",
+    "md:px-8",
+    "md:w-[76px]",
+    "sm:inline",
+    "sm:px-4",
+    "xl:block",
+    "xl:hidden",
+    "xl:inline",
+    "xl:inline-flex",
+    "xl:justify-start",
+    "xl:not-sr-only",
+    "xl:p-4",
+    "xl:px-4",
+    "xl:px-6",
+    "xl:w-60",
+  ],
   theme: {
     screens: {
       // Three viewport tokens: narrow (default), medium 768px, wide 1280px. lg is kept for 3-column grids.
