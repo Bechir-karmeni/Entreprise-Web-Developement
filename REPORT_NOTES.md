@@ -466,3 +466,19 @@ Probleme und Lösungen:
 - Die versteckten Hover-Beschriftungen am Bildschirmrand zählten zur Seitenbreite und verursachten auf dem Handy seitliches Scrollen. Sie sind jetzt bis zum Anzeigen aus dem Layout entfernt.
 - Eine Tailwind-Klasse (border-current/30) ist in Tailwind 3.4 ungültig und brach den CSS-Build. Ersetzt.
 Verifikation: npx tsc -b bestanden, npx vitest run 101 von 101, npm run build bestanden; Browsertest jeder Interaktion; 11 Seiten bei 375, 768 und 1280 px ohne horizontales Überlaufen und ohne Seitenfehler; localStorage und sessionStorage bleiben leer.
+
+## Step 28: Dashboard redesign and the "Ask NutriDay" assistant (RAG)
+What:
+- Dashboard: one "Calorie status" card holds the calorie figure, remaining / active burn / BMR, the energy split bar and the four nutrient bars (each shows what is left on hover or focus). Water and the streak sit next to it. The four meals are one strip: calories against each meal's share of the target, what was eaten and a "+" that opens the log dialog for that meal. A new "Last 7 days" chart shows each day against the target (value on hover, today outlined, average and days within ±10 %). The separate meal chart, meal cards, fiber card and macro copilot card were removed because they repeated the same numbers.
+- Assistant: a chat panel ("Ask NutriDay") opens from a button on every app page and from a card on the dashboard. The conversation is kept in memory only (not in browser storage, not on the server) and ends at logout.
+- Backend: POST /api/assistant/chat and GET /api/assistant/status. Before every answer the backend retrieves the facts the model needs (retrieval-augmented generation): profile and targets, today's log and water, the last 7 days, the food preferences, and the four app recipes that best match the question. Recipes that conflict with the preferences (allergens, vegetarian, excluded foods; unknown allergen lists when something is avoided) are removed before ranking. The model is told to use only these facts; recipes named in the reply come back as links. One message every 3 seconds per user.
+Problems and fixes:
+- A test run against a local fake Gemini server found a formatting error (whole-number targets formatted as decimals). Fixed, and a unit test now runs the whole chat flow with realistic data.
+Verification: mvn test 146 tests, 0 failures (7 new assistant tests); npx vitest run 103 of 103; npm run build passed; browser run of the dashboard and the chat panel at 1280 and 375 px; 11 pages at 375, 768 and 1280 px without overflow or page errors. Without GEMINI_API_KEY the panel explains how to set it up.
+
+## Schritt 28: Dashboard-Redesign und der Assistent "NutriDay fragen" (RAG)
+Was:
+- Dashboard: eine Karte "Kalorienstatus" enthält die Kalorienzahl, Rest / aktiver Verbrauch / Grundumsatz, den Energie-Balken und die vier Nährstoffbalken (zeigen beim Hover den Rest). Wasser und die Serie stehen daneben. Die vier Mahlzeiten sind ein Streifen: Kalorien gegen den Anteil am Ziel, was gegessen wurde, und ein "+", das den Dialog für diese Mahlzeit öffnet. Ein neues Diagramm "Letzte 7 Tage" zeigt jeden Tag gegen das Ziel. Doppelte Karten wurden entfernt.
+- Assistent: ein Chat-Fenster öffnet sich über einen Button auf jeder Seite und über eine Karte im Dashboard. Das Gespräch bleibt nur im Arbeitsspeicher und endet beim Abmelden.
+- Backend: POST /api/assistant/chat und GET /api/assistant/status. Vor jeder Antwort holt das Backend die nötigen Fakten (Retrieval-Augmented Generation): Profil und Ziele, das heutige Tagebuch, die letzten 7 Tage, die Vorlieben und die vier passendsten Rezepte der App. Rezepte, die nicht zu den Vorlieben passen, werden vorher entfernt. Genannte Rezepte kommen als Links zurück.
+Verifikation: mvn test 146 Tests, 0 Fehler; npx vitest run 103 von 103; npm run build bestanden; Browserlauf bei 1280 und 375 px ohne Fehler.

@@ -67,6 +67,18 @@ public class GeminiClient {
         return sendParts(systemPrompt, List.of(textPart(userMessage), image), true);
     }
 
+    /** One message of a conversation: role "user" or "model". */
+    public record Turn(String role, String text) {
+    }
+
+    /** Sends a whole conversation (oldest first, ending with the user's message) and returns the model's reply. */
+    public String chat(String systemPrompt, List<Turn> turns) {
+        List<Map<String, Object>> contents = turns.stream()
+                .map(turn -> Map.<String, Object>of("role", turn.role(), "parts", List.of(textPart(turn.text()))))
+                .toList();
+        return sendContents(systemPrompt, contents, false);
+    }
+
     private static Map<String, Object> textPart(String text) {
         return Map.of("text", text);
     }
@@ -76,6 +88,10 @@ public class GeminiClient {
     }
 
     private String sendParts(String systemPrompt, List<Map<String, Object>> parts, boolean json) {
+        return sendContents(systemPrompt, List.of(Map.of("role", "user", "parts", parts)), json);
+    }
+
+    private String sendContents(String systemPrompt, List<Map<String, Object>> contents, boolean json) {
         if (!isConfigured()) {
             throw new ExternalServiceUnavailableException("The AI analysis is not set up yet.");
         }
@@ -86,7 +102,7 @@ public class GeminiClient {
         }
         Map<String, Object> body = Map.of(
                 "systemInstruction", Map.of("parts", List.of(Map.of("text", systemPrompt))),
-                "contents", List.of(Map.of("role", "user", "parts", parts)),
+                "contents", contents,
                 "generationConfig", generation);
         try {
             GenerateResponse response = restClient.post()

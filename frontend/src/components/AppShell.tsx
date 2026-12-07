@@ -6,6 +6,8 @@ import { LunchSuggestionHost } from "./LunchSuggestionHost";
 import { Wordmark } from "./BrandMark";
 import { LogMealContext } from "./logMealContext";
 import { LayoutDebug } from "./LayoutDebug";
+import { AssistantButton } from "./AssistantPanel";
+import { useAssistant } from "./assistantContext";
 import type { MealType } from "../types/food";
 import {
   AppleIcon,
@@ -82,6 +84,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
   const { t } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
+  const openAssistant = useAssistant();
   const [logOpen, setLogOpen] = useState(false);
   const [logMeal, setLogMeal] = useState<MealType | undefined>(undefined);
   const openLog = useCallback((meal?: MealType) => {
@@ -198,6 +201,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
       )}
 
       {logOpen && <MealLogDialog initialMeal={logMeal} onClose={() => setLogOpen(false)} />}
+      <AssistantButton label={t.assistant.open} onOpen={() => openAssistant()} />
       <LunchSuggestionHost />
       {import.meta.env.DEV && location.search.includes("debug") && <LayoutDebug />}
     </div>

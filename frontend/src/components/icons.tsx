@@ -249,3 +249,20 @@ export function LogoutIcon({ className }: IconProps) {
     </Svg>
   );
 }
+
+export function ChatIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
+      <path d="M8 9.5h8M8 12.5h5" />
+    </Svg>
+  );
+}
+
+export function SendIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M4 12 20 4l-6 16-3-7-7-1Z" />
+    </Svg>
+  );
+}
