@@ -122,7 +122,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
   return (
     <div className="min-h-screen w-full bg-canvas text-ink-900 md:flex">
       {/* Medium: icon rail. Wide: full sidebar. */}
-      <aside className="sticky top-0 hidden h-screen shrink-0 flex-col border-r border-ink-900/15 bg-canvas md:flex md:w-[76px] xl:w-60">
+      <aside className="sticky top-0 flex h-screen shrink-0 flex-col border-r border-ink-900/15 bg-canvas max-md:hidden md:w-[76px] xl:w-60">
         <Link to="/dashboard" className="flex h-16 items-center justify-center border-b border-ink-900/15 px-5 xl:justify-start xl:px-6" aria-label="NutriDay">
           <Wordmark compactFrom="xl" />
         </Link>
@@ -143,14 +143,14 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
             <Wordmark />
           </Link>
           <div className="flex-1" />
-          {topStat && <span className="num hidden text-lg text-ink-800 sm:inline">{topStat}</span>}
-          <div className="hidden md:block">
+          {topStat && <span className="num text-lg text-ink-800 max-sm:hidden">{topStat}</span>}
+          <div className="max-md:hidden">
             <LanguageSwitcher />
           </div>
-          <button type="button" onClick={() => openLog()} className="btn-primary hidden md:inline-flex" title={t.shell.logShortcut}>
+          <button type="button" onClick={() => openLog()} className="btn-primary max-md:hidden" title={t.shell.logShortcut}>
             <PlusIcon className="h-4 w-4" />
             {t.common.logMeal}
-            <kbd className="kbd ml-1 hidden lg:inline">N</kbd>
+            <kbd className="kbd ml-1 max-lg:hidden">N</kbd>
           </button>
         </header>
 
@@ -222,7 +222,7 @@ function NavGroups({
     <div className="space-y-6">
       {NAV_GROUPS.map((group) => (
         <div key={group.key}>
-          <p className={`eyebrow mb-2 px-3 ${full ? "" : "hidden xl:block"}`}>
+          <p className={`eyebrow mb-2 px-3 ${full ? "" : "max-xl:hidden"}`}>
             {t.shell.groups[group.key]}
           </p>
           <ul className="space-y-0.5">
@@ -240,7 +240,7 @@ function NavGroups({
                     } ${active ? "font-medium text-ink-900 before:bg-brand-500" : "text-ink-600 hover:bg-ink-100 hover:text-ink-900"}`}
                   >
                     <Icon className={`h-[18px] w-[18px] shrink-0 ${full ? "" : "xl:hidden"}`} />
-                    <span className={full ? "" : "sr-only xl:not-sr-only"}>{t.nav[key]}</span>
+                    <span className={full ? "" : "max-xl:sr-only"}>{t.nav[key]}</span>
                   </Link>
                 </li>
               );
@@ -275,11 +275,11 @@ function UserBlock({ name, email, onLogout, logoutLabel, compact = false }: { na
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-ink-900/30 font-serif text-lg text-ink-900" aria-hidden="true">
         {initial}
       </span>
-      <div className={`min-w-0 flex-1 ${compact ? "hidden xl:block" : ""}`}>
+      <div className={`min-w-0 flex-1 ${compact ? "max-xl:hidden" : ""}`}>
         <p className="truncate text-sm font-medium">{name}</p>
         <p className="truncate text-xs text-ink-500">{email}</p>
       </div>
-      <button type="button" onClick={onLogout} className={`icon-btn ${compact ? "hidden xl:inline-flex" : ""}`} aria-label={logoutLabel} title={logoutLabel}>
+      <button type="button" onClick={onLogout} className={`icon-btn ${compact ? "max-xl:hidden" : ""}`} aria-label={logoutLabel} title={logoutLabel}>
         <LogoutIcon />
       </button>
     </div>

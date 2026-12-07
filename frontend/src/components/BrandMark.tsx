@@ -5,7 +5,7 @@ export function Wordmark({ compactFrom }: { compactFrom?: "xl" }) {
   return (
     <span className="flex items-center gap-2.5">
       <img src="/logo.svg" alt="" width={28} height={28} className="h-7 w-7 shrink-0" />
-      <span className={`font-serif text-[1.375rem] leading-none text-ink-900 ${compactFrom === "xl" ? "hidden xl:inline" : ""}`}>
+      <span className={`font-serif text-[1.375rem] leading-none text-ink-900 ${compactFrom === "xl" ? "max-xl:hidden" : ""}`}>
         Nutri<span className="italic">day</span>
       </span>
     </span>

@@ -352,7 +352,7 @@ export default function FoodTrackingPage() {
                 aria-label={t.food.searchPlaceholder}
                 className="min-w-0 flex-1 bg-transparent text-sm text-ink-900 focus:outline-none"
               />
-              <kbd className="kbd hidden text-ink-600 sm:inline">/</kbd>
+              <kbd className="kbd text-ink-600 max-sm:hidden">/</kbd>
             </div>
 
             <div className="mt-3 flex flex-wrap gap-2">
