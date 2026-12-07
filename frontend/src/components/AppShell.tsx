@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { MealLogDialog } from "./MealLogDialog";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { LunchSuggestionHost } from "./LunchSuggestionHost";
 import { Wordmark } from "./BrandMark";
+import { LogMealContext } from "./logMealContext";
+import type { MealType } from "../types/food";
 import {
   AppleIcon,
   BarChartIcon,
@@ -80,6 +82,33 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
   const navigate = useNavigate();
   const location = useLocation();
   const [logOpen, setLogOpen] = useState(false);
+  const [logMeal, setLogMeal] = useState<MealType | undefined>(undefined);
+  const openLog = useCallback((meal?: MealType) => {
+    setLogMeal(meal);
+    setLogOpen(true);
+  }, []);
+
+  // Keyboard: N opens "Log meal", / jumps to the first search field. Ignored while typing.
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))) return;
+      if (document.querySelector("[aria-modal='true']")) return;
+      if (event.key === "n" || event.key === "N") {
+        event.preventDefault();
+        openLog();
+      } else if (event.key === "/") {
+        const search = document.querySelector<HTMLInputElement>("main input[type='search'], main input[data-search]");
+        if (search) {
+          event.preventDefault();
+          search.focus();
+        }
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [openLog]);
   const [menuOpen, setMenuOpen] = useState(false);
 
   async function handleLogout() {
@@ -117,9 +146,10 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
           <div className="hidden md:block">
             <LanguageSwitcher />
           </div>
-          <button type="button" onClick={() => setLogOpen(true)} className="btn-primary hidden md:inline-flex">
+          <button type="button" onClick={() => openLog()} className="btn-primary hidden md:inline-flex" title={t.shell.logShortcut}>
             <PlusIcon className="h-4 w-4" />
             {t.common.logMeal}
+            <kbd className="kbd ml-1 hidden lg:inline">N</kbd>
           </button>
         </header>
 
@@ -131,7 +161,11 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
             </div>
             {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
           </div>
-          <div className="space-y-6">{children}</div>
+          <LogMealContext.Provider value={openLog}>
+            <div key={location.pathname} className="animate-fade-in space-y-6">
+              {children}
+            </div>
+          </LogMealContext.Provider>
         </main>
       </div>
 
@@ -142,7 +176,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
             <TabLink key={item.key} item={item} label={item.key === "mealPlanner" ? t.shell.tabPlanner : t.nav[item.key]} active={isActive(item.href)} />
           ))}
           <li className="flex justify-center">
-            <button type="button" onClick={() => setLogOpen(true)} className="flex h-12 w-12 items-center justify-center rounded bg-ink-900 text-white" aria-label={t.common.logMeal}>
+            <button type="button" onClick={() => openLog()} className="flex h-12 w-12 items-center justify-center rounded bg-ink-900 text-white" aria-label={t.common.logMeal}>
               <PlusIcon className="h-6 w-6" />
             </button>
           </li>
@@ -162,7 +196,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
         </MenuDrawer>
       )}
 
-      {logOpen && <MealLogDialog onClose={() => setLogOpen(false)} />}
+      {logOpen && <MealLogDialog initialMeal={logMeal} onClose={() => setLogOpen(false)} />}
       <LunchSuggestionHost />
     </div>
   );

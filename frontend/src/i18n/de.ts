@@ -3,6 +3,7 @@ import type { Messages } from "./en";
 /** German translation. TypeScript reports an error if a key from en.ts is missing here. */
 export const de: Messages = {
   common: {
+    dismiss: "Schließen",
     logout: "Abmelden",
     comingSoon: "Demnächst",
     loading: "Wird geladen...",
@@ -16,7 +17,17 @@ export const de: Messages = {
     settings: "Einstellungen",
     cancel: "Abbrechen",
   },
+  toast: {
+    loggedOne: "1 Lebensmittel zu {meal} hinzugefügt",
+    loggedMany: "{count} Lebensmittel zu {meal} hinzugefügt",
+    removed: "{name} entfernt",
+    water: "{amount} ml Wasser hinzugefügt",
+    undo: "Rückgängig",
+    duplicated: "{name} noch einmal hinzugefügt",
+  },
   shell: {
+    logShortcut: "Mahlzeit erfassen (Taste N)",
+    tapToAdd: "Tippe auf das Glas, um {amount} ml hinzuzufügen",
     mainNav: "Hauptnavigation",
     quickNav: "Schnellnavigation",
     openMenu: "Menü öffnen",
@@ -607,6 +618,8 @@ export const de: Messages = {
     micronutrientsText: "Übersicht der Mikronährstoffe für dieses Rezept. Demnächst verfügbar.",
   },
   today: {
+    energySplit: "Woher die Kalorien kommen",
+    energySplitEmpty: "Noch nichts erfasst",
     title: "Heute",
     routineLine: "Tägliche Ernährungsausführung · {date}",
     weekLine: "KW {week} · Tag {day}",

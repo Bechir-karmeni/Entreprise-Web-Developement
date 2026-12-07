@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PageSkeleton } from "../components/PageSkeleton";
 import { Link } from "react-router-dom";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
@@ -128,7 +129,7 @@ export default function RecipesPage() {
         </p>
       )}
 
-      {recipes === null && !loadError && <p className="text-sm text-ink-600">{t.common.loading}</p>}
+      {recipes === null && !loadError && <PageSkeleton variant="grid" />}
 
       {recipes !== null && (
         <>
@@ -169,7 +170,7 @@ function RecipeCard({ recipe, busy, onTrack }: { recipe: Recipe; busy: boolean; 
   const { t } = useI18n();
   const tagLabels = t.recipes.tags as Record<string, string>;
   return (
-    <article className="card flex flex-col p-5">
+    <article className="card flex flex-col p-5 transition-colors duration-150 hover:border-ink-900/60 focus-within:border-ink-900/60">
       <div className="flex flex-wrap gap-1.5">
         {recipe.tags.map((tag) => (
           <span key={tag} className="rounded-sm border border-line-strong px-2 py-0.5 text-xs font-medium text-brand-800">

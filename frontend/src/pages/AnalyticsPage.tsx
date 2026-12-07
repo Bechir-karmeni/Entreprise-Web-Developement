@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { PageSkeleton } from "../components/PageSkeleton";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
 import { foodApi } from "../api/foodApi";
@@ -69,7 +70,7 @@ export default function AnalyticsPage() {
       subtitle={t.analytics.subtitle}
       topStat={topStat}
     >
-      {state.status === "loading" && <p className="text-sm text-ink-600">{t.common.loading}</p>}
+      {state.status === "loading" && <PageSkeleton />}
 
       {state.status === "error" && (
         <p role="alert" className="alert-error">
@@ -119,16 +120,16 @@ function ReadyView({ targets, day }: { targets: TargetsResponse; day: DayLog | n
             <div className="mt-6 flex flex-col items-center gap-6 sm:flex-row">
               <Donut
                 segments={[
-                  { label: t.analytics.protein, value: proteinKcal, color: "#b4522d" },
-                  { label: t.analytics.carbs, value: carbsKcal, color: "#b8861b" },
-                  { label: t.analytics.fat, value: fatKcal, color: "#3a352e" },
+                  { label: t.analytics.protein, value: proteinKcal, color: "#c4472f" },
+                  { label: t.analytics.carbs, value: carbsKcal, color: "#c28a22" },
+                  { label: t.analytics.fat, value: fatKcal, color: "#6f7a2c" },
                 ]}
                 total={macroKcal}
               />
               <ul className="space-y-2 text-sm">
-                <MacroLegend color="bg-brand-500" label={t.analytics.protein} grams={totals.proteinGrams} percent={percentOf(proteinKcal, macroKcal)} />
-                <MacroLegend color="bg-accent-500" label={t.analytics.carbs} grams={totals.carbsGrams} percent={percentOf(carbsKcal, macroKcal)} />
-                <MacroLegend color="bg-ink-700" label={t.analytics.fat} grams={totals.fatGrams} percent={percentOf(fatKcal, macroKcal)} />
+                <MacroLegend color="bg-protein" label={t.analytics.protein} grams={totals.proteinGrams} percent={percentOf(proteinKcal, macroKcal)} />
+                <MacroLegend color="bg-carbs" label={t.analytics.carbs} grams={totals.carbsGrams} percent={percentOf(carbsKcal, macroKcal)} />
+                <MacroLegend color="bg-fat" label={t.analytics.fat} grams={totals.fatGrams} percent={percentOf(fatKcal, macroKcal)} />
               </ul>
             </div>
           )}
@@ -250,10 +251,15 @@ function TrendCard({ state, targetCalories }: { state: HistoryState; targetCalor
         {days.map((day) => (
           <div
             key={day.date}
-            title={`${day.date}: ${day.kcal} kcal`}
-            className={`flex-1 rounded-t ${day.kcal === 0 ? "bg-ink-100" : day.kcal > targetCalories ? "bg-brand-500" : "bg-ink-800"}`}
+            tabIndex={0}
+            aria-label={`${day.date}: ${day.kcal} kcal`}
+            className={`group relative flex-1 origin-bottom animate-rise rounded-t outline-none transition-[filter] hover:brightness-125 focus-visible:ring-2 focus-visible:ring-ink-900 ${day.kcal === 0 ? "bg-ink-100" : day.kcal > targetCalories ? "bg-brand-500" : "bg-ink-800"}`}
             style={{ height: `${Math.max(day.kcal === 0 ? 2 : 3, (day.kcal / scale) * 100)}%` }}
-          />
+          >
+            <span className="tip">
+              {day.date.slice(5)} · {day.kcal.toLocaleString()} kcal
+            </span>
+          </div>
         ))}
       </div>
       <div className="mt-2 flex justify-between text-xs text-ink-500">
@@ -454,7 +460,7 @@ function MealBars({ entries }: { entries: FoodLogEntry[] }) {
         <div key={meal.mealType} className="flex h-full w-full max-w-24 flex-col items-center justify-end gap-2">
           <span className="text-xs font-semibold text-ink-600">{meal.kcal > 0 ? meal.kcal.toLocaleString() : ""}</span>
           <div
-            className={`w-full rounded-t-lg ${meal.kcal > 0 ? "bg-brand-500" : "bg-ink-100"}`}
+            className={`w-full origin-bottom animate-rise rounded-t ${meal.kcal > 0 ? "bg-brand-500" : "bg-ink-100"}`}
             style={{ height: `${Math.max(2, (meal.kcal / max) * 100)}%` }}
           />
           <span className="text-xs text-ink-500">{t.food.meals[meal.mealType]}</span>

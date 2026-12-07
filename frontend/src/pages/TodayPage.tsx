@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
+import { PageSkeleton } from "../components/PageSkeleton";
 import { Link } from "react-router-dom";
 import { CalorieFigure } from "../components/CalorieFigure";
+import { MacroPlate } from "../components/MacroPlate";
+import { AnimatedNumber } from "../components/AnimatedNumber";
+import { useToast } from "../components/Toaster";
+import { useLogMeal } from "../components/logMealContext";
+import { PlusIcon } from "../components/icons";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
 import { foodApi } from "../api/foodApi";
@@ -43,6 +49,7 @@ function dayOfYear(date: Date): number {
 
 export default function TodayPage() {
   const { t } = useI18n();
+  const toast = useToast();
   const todayIso = localDateIso(new Date());
   const [date, setDate] = useState(todayIso);
   const [data, setData] = useState<TodayData | null>(null);
@@ -69,12 +76,41 @@ export default function TodayPage() {
     };
   }, [date, reloadKey, t.common.genericError]);
 
+  /** Adds an entry again (same food, meal, day and amount). Quick entries are copied with their values. */
+  async function reAdd(entry: FoodLogEntry) {
+    if (entry.foodId) {
+      await foodApi.addEntry({ foodId: entry.foodId, mealType: entry.mealType, date: entry.date, amount: entry.amount });
+    } else {
+      await foodApi.addQuickEntry({
+        mealType: entry.mealType,
+        date: entry.date,
+        name: entry.foodName,
+        calories: entry.calories,
+        proteinGrams: entry.proteinGrams,
+        carbsGrams: entry.carbsGrams,
+        fatGrams: entry.fatGrams,
+        fiberGrams: entry.fiberGrams,
+      });
+    }
+  }
+
   async function remove(id: string) {
+    const removed = data?.meals.flatMap((meal) => meal.entries).find((entry) => entry.id === id);
     setBusyId(id);
     setError(null);
     try {
       await foodApi.deleteEntry(id);
       notifyFoodLogChanged();
+      if (removed) {
+        toast({
+          message: t.toast.removed.replace("{name}", removed.foodName),
+          actionLabel: t.toast.undo,
+          onAction: async () => {
+            await reAdd(removed);
+            notifyFoodLogChanged();
+          },
+        });
+      }
     } catch (failure) {
       setError(errorText(failure, t.common.genericError));
     } finally {
@@ -102,21 +138,9 @@ export default function TodayPage() {
     setBusyId(entry.id);
     setError(null);
     try {
-      if (entry.foodId) {
-        await foodApi.addEntry({ foodId: entry.foodId, mealType: entry.mealType, date: entry.date, amount: entry.amount });
-      } else {
-        await foodApi.addQuickEntry({
-          mealType: entry.mealType,
-          date: entry.date,
-          name: entry.foodName,
-          calories: entry.calories,
-          proteinGrams: entry.proteinGrams,
-          carbsGrams: entry.carbsGrams,
-          fatGrams: entry.fatGrams,
-          fiberGrams: entry.fiberGrams,
-        });
-      }
+      await reAdd(entry);
       notifyFoodLogChanged();
+      toast({ message: t.toast.duplicated.replace("{name}", entry.foodName) });
     } catch (failure) {
       setError(errorText(failure, t.common.genericError));
     } finally {
@@ -154,10 +178,10 @@ export default function TodayPage() {
       : t.today.statusOver.replace("{percent}", String(percent)).replace("{kcal}", String(-remaining));
 
   const macros = [
-    { key: "protein", label: t.today.protein, value: protein, goal: targets?.proteinGrams ?? 0, tone: "bg-brand-500" },
-    { key: "carbs", label: t.today.carbs, value: carbs, goal: targets?.carbsGrams ?? 0, tone: "bg-accent-500" },
-    { key: "fat", label: t.today.fat, value: fat, goal: targets?.fatGrams ?? 0, tone: "bg-ink-700" },
-    { key: "fiber", label: t.today.fiber, value: fiber, goal: targets?.fiberGrams ?? 0, tone: "bg-ink-400" },
+    { key: "protein", label: t.today.protein, value: protein, goal: targets?.proteinGrams ?? 0, tone: "bg-protein" },
+    { key: "carbs", label: t.today.carbs, value: carbs, goal: targets?.carbsGrams ?? 0, tone: "bg-carbs" },
+    { key: "fat", label: t.today.fat, value: fat, goal: targets?.fatGrams ?? 0, tone: "bg-fat" },
+    { key: "fiber", label: t.today.fiber, value: fiber, goal: targets?.fiberGrams ?? 0, tone: "bg-fiber" },
   ];
 
   return (
@@ -217,7 +241,7 @@ export default function TodayPage() {
         </p>
       )}
 
-      {!data && !error && <p className="mt-4 text-sm text-ink-600">{t.common.loading}</p>}
+      {!data && !error && <PageSkeleton />}
 
       {data && (
         <>
@@ -235,6 +259,7 @@ export default function TodayPage() {
                 </span>
               </div>
               <CalorieFigure consumed={consumed} target={target} caption={t.today.ofTarget.replace("{target}", String(target))} />
+              <MacroPlate protein={protein} carbs={carbs} fat={fat} />
               <ul className="mt-5 space-y-3 text-sm">
                 <li className="flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2">
@@ -275,12 +300,12 @@ export default function TodayPage() {
                         </span>
                       </div>
                       <p className="mt-2 num text-2xl font-normal">
-                        {macro.value}
+                        <AnimatedNumber value={macro.value} decimals={1} />
                         <span className="text-sm font-normal text-ink-500"> / {macro.goal} g</span>
                       </p>
-                      <div className="mt-3 h-2 rounded-full bg-ink-100" aria-hidden="true">
+                      <div className="mt-3 h-2 bg-ink-100" aria-hidden="true">
                         <div
-                          className={`h-2 rounded-full ${macro.tone}`}
+                          className={`h-2 origin-left animate-grow ${macro.tone}`}
                           style={{ width: `${Math.min(100, percentOf(macro.value, macro.goal))}%` }}
                         />
                       </div>
@@ -373,6 +398,7 @@ function MealCard({
   onAmount: (id: string, amount: number) => Promise<boolean>;
 }) {
   const { t } = useI18n();
+  const openLog = useLogMeal();
   const kcal = items.reduce((sum, entry) => sum + entry.calories, 0);
   const proteinSum = Math.round(items.reduce((sum, entry) => sum + entry.proteinGrams, 0) * 10) / 10;
   const carbsSum = Math.round(items.reduce((sum, entry) => sum + entry.carbsGrams, 0) * 10) / 10;
@@ -395,9 +421,10 @@ function MealCard({
             )}
           </p>
         </div>
-        <Link to="/food-tracking" className="text-sm font-medium text-brand-700 hover:underline">
+        <button type="button" onClick={() => openLog(meal)} className="btn-secondary btn-sm">
+          <PlusIcon className="h-4 w-4" />
           {t.today.addFood}
-        </Link>
+        </button>
       </div>
 
       {logged ? (

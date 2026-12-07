@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { SearchIcon } from "../components/icons";
 import { AppShell } from "../components/AppShell";
 import { QuickAddFoodDialog } from "../components/QuickAddFoodDialog";
 import { MealPhotoScan } from "../components/MealPhotoScan";
@@ -341,10 +342,8 @@ export default function FoodTrackingPage() {
 
         {mode === "SEARCH" ? (
           <>
-            <div className="mt-4 flex items-center gap-3 rounded-xl border border-ink-300 px-4 py-2.5 focus-within:border-brand-600 bg-white text-ink-900">
-              <span aria-hidden="true" className="text-ink-500">
-                &#x2315;
-              </span>
+            <div className="mt-4 flex min-h-12 items-center gap-3 rounded border border-ink-900/25 bg-white px-4 text-ink-900 transition-colors focus-within:border-ink-900 focus-within:ring-1 focus-within:ring-ink-900">
+              <SearchIcon className="h-4 w-4 shrink-0 text-ink-500" />
               <input
                 type="search"
                 value={query}
@@ -353,9 +352,7 @@ export default function FoodTrackingPage() {
                 aria-label={t.food.searchPlaceholder}
                 className="min-w-0 flex-1 bg-transparent text-sm text-ink-900 focus:outline-none"
               />
-              <kbd className="hidden rounded border border-ink-300 px-1.5 text-xs text-ink-500 sm:inline">
-                {t.food.escHint}
-              </kbd>
+              <kbd className="kbd hidden text-ink-600 sm:inline">/</kbd>
             </div>
 
             <div className="mt-3 flex flex-wrap gap-2">

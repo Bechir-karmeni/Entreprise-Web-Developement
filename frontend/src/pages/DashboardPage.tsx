@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
+import { PageSkeleton } from "../components/PageSkeleton";
 import { Link } from "react-router-dom";
 import { MacroCopilotCard } from "../components/MacroCopilotCard";
 import { CalorieFigure } from "../components/CalorieFigure";
+import { useLogMeal } from "../components/logMealContext";
+import { PlusIcon } from "../components/icons";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
 import { foodApi } from "../api/foodApi";
@@ -94,7 +97,7 @@ export default function DashboardPage() {
         </Link>
       }
     >
-      {state.status === "loading" && <p className="text-sm text-ink-600">{t.common.loading}</p>}
+      {state.status === "loading" && <PageSkeleton />}
 
       {state.status === "error" && (
         <p role="alert" className="alert-error">
@@ -239,9 +242,9 @@ function ReadyView({ targets, day, today }: { targets: TargetsResponse; day: Day
 
         <div className="space-y-4 lg:col-span-2">
           <div className="grid items-start gap-4 sm:grid-cols-3">
-            <MacroCard label={t.dashboard.protein} consumed={totals.proteinGrams} target={targets.proteinGrams} color="bg-brand-500" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
-            <MacroCard label={t.dashboard.carbs} consumed={totals.carbsGrams} target={targets.carbsGrams} color="bg-accent-500" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
-            <MacroCard label={t.dashboard.fat} consumed={totals.fatGrams} target={targets.fatGrams} color="bg-ink-700" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
+            <MacroCard label={t.dashboard.protein} consumed={totals.proteinGrams} target={targets.proteinGrams} color="bg-protein" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
+            <MacroCard label={t.dashboard.carbs} consumed={totals.carbsGrams} target={targets.carbsGrams} color="bg-carbs" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
+            <MacroCard label={t.dashboard.fat} consumed={totals.fatGrams} target={targets.fatGrams} color="bg-fat" leftText={t.dashboard.leftForGoal} reachedText={t.dashboard.goalReached} />
 
             <section className="card p-5 sm:col-span-2">
               <div className="flex items-start justify-between gap-3">
@@ -344,7 +347,7 @@ function MealChart({ entries, targets }: { entries: FoodLogEntry[]; targets: Tar
         </div>
         <ul className="flex flex-wrap gap-4 text-xs text-ink-500">
           <li className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-brand-700" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-brand-500" aria-hidden="true" />
             {t.dashboard.legendLogged}
           </li>
           <li className="flex items-center gap-1.5">
@@ -357,9 +360,16 @@ function MealChart({ entries, targets }: { entries: FoodLogEntry[]; targets: Tar
         {perMeal.map((meal) => (
           <div key={meal.mealType} className="flex h-full w-full max-w-24 flex-col items-center gap-2">
             <span className="h-4 text-xs font-semibold text-ink-600">{meal.kcal > 0 ? meal.kcal.toLocaleString() : ""}</span>
-            <div className="relative flex w-full flex-1 items-end">
+            <div
+              tabIndex={0}
+              aria-label={`${t.food.meals[meal.mealType]}: ${meal.kcal.toLocaleString()} / ${meal.target.toLocaleString()} kcal`}
+              className="group relative flex w-full flex-1 cursor-default items-end rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ink-900"
+            >
+              <span className="tip">
+                {meal.kcal.toLocaleString()} / {meal.target.toLocaleString()} kcal
+              </span>
               <div
-                className={`w-full rounded-t-lg ${meal.kcal > 0 ? "bg-brand-500" : "bg-ink-100"}`}
+                className={`w-full origin-bottom animate-rise rounded-t transition-colors ${meal.kcal > 0 ? "bg-brand-500 group-hover:bg-brand-600" : "bg-ink-100 group-hover:bg-ink-200"}`}
                 style={{ height: `${Math.max(2, (meal.kcal / scale) * 100)}%` }}
               />
               <div
@@ -402,6 +412,7 @@ function MealsSchedule({ entries }: { entries: FoodLogEntry[] }) {
 function MealCard({ mealType, entries }: { mealType: MealType; entries: FoodLogEntry[] }) {
   const { t } = useI18n();
   const kcal = entries.reduce((sum, entry) => sum + entry.calories, 0);
+  const openLog = useLogMeal();
   const protein = Math.round(entries.reduce((sum, entry) => sum + entry.proteinGrams, 0) * 10) / 10;
   const carbs = Math.round(entries.reduce((sum, entry) => sum + entry.carbsGrams, 0) * 10) / 10;
   const fat = Math.round(entries.reduce((sum, entry) => sum + entry.fatGrams, 0) * 10) / 10;
@@ -426,19 +437,20 @@ function MealCard({ mealType, entries }: { mealType: MealType; entries: FoodLogE
         <>
           <p className="mt-2 text-sm font-medium">{shownNames.join(", ")}</p>
           {extra > 0 && <p className="text-xs text-ink-500">{t.dashboard.moreItems.replace("{count}", String(extra))}</p>}
-          <div className="mt-3 flex flex-wrap gap-2 rounded-lg bg-ink-50 p-3 text-xs font-semibold">
-            <span>{kcal} kcal</span>
-            <span className="text-brand-700">P {protein} g</span>
-            <span className="text-accent-700">C {carbs} g</span>
-            <span className="text-ink-800">F {fat} g</span>
-          </div>
+          <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-line pt-3 text-sm">
+            <span className="num text-lg">{kcal} kcal</span>
+            <span className="font-mono text-xs text-protein">P {protein} g</span>
+            <span className="font-mono text-xs text-carbs">C {carbs} g</span>
+            <span className="font-mono text-xs text-fat">F {fat} g</span>
+          </p>
         </>
       ) : (
         <div className="mt-3 flex flex-col items-start gap-3">
           <p className="text-sm text-ink-500">{t.food.emptyMeal}</p>
-          <Link to="/food-tracking" className="rounded-lg border border-brand-700 px-3 py-1.5 text-xs font-semibold text-brand-800 hover:bg-ink-100">
+          <button type="button" onClick={() => openLog(mealType)} className="btn-secondary btn-sm">
+            <PlusIcon className="h-4 w-4" />
             {t.common.logMeal}
-          </Link>
+          </button>
         </div>
       )}
     </article>

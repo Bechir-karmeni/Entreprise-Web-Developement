@@ -82,6 +82,12 @@ export default {
           800: "#27231e",
           900: "#1b1915",
         },
+        // Food colours, one per nutrient, used the same way on every page.
+        protein: { DEFAULT: "#c4472f", soft: "#f3ddd5" }, // tomato
+        carbs: { DEFAULT: "#c28a22", soft: "#f2e5c6" }, // wheat
+        fat: { DEFAULT: "#6f7a2c", soft: "#e4e6cc" }, // olive
+        fiber: { DEFAULT: "#3e7a4c", soft: "#d6e6d6" }, // leaf
+        water: { DEFAULT: "#3a7898", soft: "#d5e5ee" }, // water
         accent: {
           50: "#f7f0dc",
           100: "#efe2b8",
@@ -92,6 +98,23 @@ export default {
       },
       maxWidth: {
         page: "1280px",
+      },
+      // Motion: short, purposeful, and switched off under prefers-reduced-motion (see index.css).
+      keyframes: {
+        "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
+        grow: { from: { transform: "scaleX(0)" }, to: { transform: "scaleX(1)" } },
+        rise: { from: { transform: "scaleY(0)" }, to: { transform: "scaleY(1)" } },
+        "toast-in": { from: { opacity: "0", transform: "translateY(8px)" }, to: { opacity: "1", transform: "translateY(0)" } },
+        pop: { "0%": { transform: "scale(1)" }, "40%": { transform: "scale(1.06)" }, "100%": { transform: "scale(1)" } },
+        shimmer: { from: { backgroundPosition: "-200% 0" }, to: { backgroundPosition: "200% 0" } },
+      },
+      animation: {
+        "fade-in": "fade-in 240ms ease-out both",
+        grow: "grow 700ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        rise: "rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        "toast-in": "toast-in 200ms ease-out both",
+        pop: "pop 320ms ease-out",
+        shimmer: "shimmer 1.6s linear infinite",
       },
     },
   },

@@ -2,12 +2,16 @@ import { useEffect, useState } from "react";
 import { waterApi } from "../api/waterApi";
 import { ApiError } from "../api/http";
 import { useI18n } from "../i18n/useI18n";
-import { MAX_DAILY_ML, WATER_PRESETS_ML, canAddWater, formatLiters, waterPercent } from "../lib/water";
+import { MAX_DAILY_ML, WATER_PRESETS_ML, canAddWater, waterPercent } from "../lib/water";
 import type { WaterDay } from "../types/water";
+import { WaterGlass } from "./WaterGlass";
+import { AnimatedNumber } from "./AnimatedNumber";
+import { useToast } from "./Toaster";
 
 /** Logs water for one day (ISO date) and compares it with the daily goal in litres. */
 export function WaterCard({ date, goalLiters }: { date: string; goalLiters: number }) {
   const { t } = useI18n();
+  const toast = useToast();
   const [day, setDay] = useState<WaterDay | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -37,7 +41,19 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
     setBusy(true);
     setError(null);
     try {
-      setDay(await waterApi.add({ date, amountMl }));
+      const updated = await waterApi.add({ date, amountMl });
+      setDay(updated);
+      const added = updated.entries[updated.entries.length - 1];
+      toast({
+        message: t.toast.water.replace("{amount}", amountMl.toLocaleString()),
+        actionLabel: added ? t.toast.undo : undefined,
+        onAction: added
+          ? async () => {
+              await waterApi.remove(added.id);
+              setDay(await waterApi.get(date));
+            }
+          : undefined,
+      });
     } catch (failure) {
       setError(failure instanceof ApiError ? failure.message : t.common.genericError);
     } finally {
@@ -63,26 +79,29 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
 
   return (
     <section className="card p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="eyebrow">{t.water.title}</h3>
-          <p className="mt-1 num text-2xl font-normal">
-            {formatLiters(total)} <span className="text-sm font-normal text-ink-500">L / {goalLiters.toFixed(1)} L</span>
+      <div className="flex items-start gap-4">
+        <WaterGlass
+          percent={percent}
+          onAdd={() => add(WATER_PRESETS_ML[0])}
+          disabled={!day || busy || !canAddWater(total, WATER_PRESETS_ML[0])}
+          label={t.shell.tapToAdd.replace("{amount}", String(WATER_PRESETS_ML[0]))}
+        />
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <h3 className="eyebrow">{t.water.title}</h3>
+            <button type="button" onClick={undoLast} disabled={!lastEntry || busy} className="btn-ghost btn-sm -mr-2 -mt-2">
+              {t.water.undo}
+            </button>
+          </div>
+          <p className="num text-3xl font-normal">
+            <AnimatedNumber value={total / 1000} decimals={1} />{" "}
+            <span className="font-sans text-sm text-ink-500">L / {goalLiters.toFixed(1)} L</span>
           </p>
           <p className="text-xs text-ink-500">{percent >= 100 ? t.water.goalReached : t.water.ofGoal.replace("{percent}", String(percent))}</p>
+          <div className="meter mt-3" aria-hidden="true">
+            <div className="meter-fill bg-water" style={{ width: `${percent}%` }} />
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={undoLast}
-          disabled={!lastEntry || busy}
-          className="btn-secondary btn-sm"
-        >
-          {t.water.undo}
-        </button>
-      </div>
-
-      <div className="mt-3 h-2 rounded-full bg-ink-100" aria-hidden="true">
-        <div className="h-2 rounded-full bg-ink-700" style={{ width: `${percent}%` }} />
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -92,7 +111,7 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
             type="button"
             onClick={() => add(amountMl)}
             disabled={!day || busy || !canAddWater(total, amountMl)}
-            className="rounded-lg border border-ink-300 bg-ink-100 px-3 py-1.5 text-xs font-semibold text-ink-800 hover:bg-ink-100 disabled:border-ink-200 disabled:bg-white disabled:text-ink-400"
+            className="btn-secondary btn-sm"
           >
             {t.water.add.replace("{amount}", amountMl.toLocaleString())}
           </button>

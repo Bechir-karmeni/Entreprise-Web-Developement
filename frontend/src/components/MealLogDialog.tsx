@@ -7,6 +7,7 @@ import { useI18n } from "../i18n/useI18n";
 import { MEAL_ORDER, defaultMealFor, localDateIso, parseAmount } from "../lib/foodLog";
 import { notifyFoodLogChanged } from "../lib/foodEvents";
 import { QuickEntryPanel } from "./QuickEntryPanel";
+import { useToast } from "./Toaster";
 import type { DayLog, FoodItem, MealType } from "../types/food";
 import type { TargetsResponse } from "../types/nutrition";
 
@@ -31,9 +32,10 @@ function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
-export function MealLogDialog({ onClose }: { onClose: () => void }) {
+export function MealLogDialog({ onClose, initialMeal }: { onClose: () => void; initialMeal?: MealType }) {
   const { t } = useI18n();
-  const [meal, setMeal] = useState<MealType>(() => defaultMealFor(new Date().getHours()));
+  const toast = useToast();
+  const [meal, setMeal] = useState<MealType>(() => initialMeal ?? defaultMealFor(new Date().getHours()));
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<FoodItem[] | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
@@ -118,11 +120,21 @@ export function MealLogDialog({ onClose }: { onClose: () => void }) {
     setSaveError(null);
     const date = localDateIso(new Date());
     try {
+      const added: string[] = [];
       for (const item of selected) {
-        await foodApi.addEntry({ foodId: item.food.id, mealType: meal, date, amount: item.amount });
+        const entry = await foodApi.addEntry({ foodId: item.food.id, mealType: meal, date, amount: item.amount });
+        added.push(entry.id);
       }
       notifyFoodLogChanged();
       onClose();
+      toast({
+        message: (added.length === 1 ? t.toast.loggedOne : t.toast.loggedMany).replace("{count}", String(added.length)).replace("{meal}", t.today.meals[meal]),
+        actionLabel: t.toast.undo,
+        onAction: async () => {
+          await Promise.allSettled(added.map((id) => foodApi.deleteEntry(id)));
+          notifyFoodLogChanged();
+        },
+      });
     } catch (failure) {
       // Entries saved before the failure are kept, so the pages must still reload.
       notifyFoodLogChanged();

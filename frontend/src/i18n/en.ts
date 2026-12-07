@@ -1,5 +1,6 @@
 export const en = {
   common: {
+    dismiss: "Dismiss",
     logout: "Log out",
     comingSoon: "Soon",
     loading: "Loading...",
@@ -13,7 +14,17 @@ export const en = {
     settings: "Settings",
     cancel: "Cancel",
   },
+  toast: {
+    loggedOne: "Added 1 food to {meal}",
+    loggedMany: "Added {count} foods to {meal}",
+    removed: "Removed {name}",
+    water: "Added {amount} ml of water",
+    undo: "Undo",
+    duplicated: "Added {name} again",
+  },
   shell: {
+    logShortcut: "Log a meal (shortcut: N)",
+    tapToAdd: "Tap the glass to add {amount} ml",
     mainNav: "Main navigation",
     quickNav: "Quick navigation",
     openMenu: "Open menu",
@@ -604,6 +615,8 @@ export const en = {
     micronutrientsText: "Micronutrient overview for this recipe. Coming soon.",
   },
   today: {
+    energySplit: "Where the calories came from",
+    energySplitEmpty: "Nothing logged yet",
     title: "Today",
     routineLine: "Daily nutrition routine · {date}",
     weekLine: "Week {week} · Day {day}",

@@ -438,3 +438,31 @@ Was: das erste Redesign sah noch wie ein typisches KI-Dashboard aus (sanftes Gr�
 - Texte: Überschriften wie "Heute im Fokus", "Mahlzeiten-Pipeline" oder "Ernährungs-Copilot" wurden zu einfachen Namen ("Heute", "Mahlzeiten", "Vorschläge für die Makros"), auf Englisch und Deutsch. "Zertifizierte Lebensmitteldatenbank" wurde entfernt, weil es nicht stimmte.
 - Neues Logo: ein schwarzes Quadrat mit einem Serifen-N zwischen zwei Linien und einem Paprika-Punkt, dazu der Schriftzug "Nutriday".
 Verifikation: npx tsc -b bestanden, npx vitest run 101 von 101, npm run build bestanden, Browserlauf über 11 Seiten bei 375, 768 und 1280 px ohne horizontales Überlaufen und ohne Seitenfehler.
+
+## Step 27: Interaction design pass
+What: the label design was calm but static. This step makes the app respond to the user, using the food theme of the project.
+- Food colours: every nutrient has one colour on every page: protein tomato, carbohydrates wheat, fat olive, fiber leaf, water blue.
+- Feedback: a short message (toast) after logging food, adding water, removing or duplicating an entry. Logging, water and removal offer "Undo" (the entries are deleted or added again through the existing API).
+- Direct manipulation: a water glass that fills with the day's water; tapping it adds 250 ml. "Add food" on each meal card (Today and Dashboard) opens the log dialog with that meal already chosen.
+- Data on demand: the new "Where the calories came from" bar (protein, carbohydrates, fat by kcal) and the chart bars on the Dashboard and Analytics pages show exact values on hover, keyboard focus or tap.
+- Motion with a purpose: figures count up to their value, bars grow from zero, pages fade in. Everything is switched off when the system asks for reduced motion.
+- Speed: keyboard shortcuts N (log a meal) and / (jump to the food search). Loading states are grey shapes in the page layout instead of "Loading...".
+- Hover and press states on cards and buttons.
+Problems and fixes:
+- The hidden hover labels near the screen edge still counted toward the page width and caused sideways scrolling on phones. They are now removed from the layout until shown.
+- A Tailwind class (border-current/30) is not valid in Tailwind 3.4 and broke the CSS build. Replaced.
+Verification: npx tsc -b passed, npx vitest run 101 of 101, npm run build passed; browser test of each interaction (water glass and undo, energy bar label, meal-specific dialog, log toast and undo, N and / shortcuts, chart label); 11 pages at 375, 768 and 1280 px without horizontal overflow or page errors; localStorage and sessionStorage stay empty.
+
+## Schritt 27: Interaktionsdesign
+Was: das Etikett-Design war ruhig, aber statisch. Dieser Schritt lässt die App auf den Nutzer reagieren und nutzt dabei das Thema Essen.
+- Lebensmittelfarben: jeder Nährstoff hat auf jeder Seite eine Farbe: Eiweiß Tomate, Kohlenhydrate Weizen, Fett Olive, Ballaststoffe Blatt, Wasser Blau.
+- Rückmeldung: eine kurze Meldung (Toast) nach dem Erfassen, nach Wasser, nach dem Entfernen oder Duplizieren eines Eintrags. Erfassen, Wasser und Entfernen bieten "Rückgängig" an (über die vorhandene API).
+- Direkte Bedienung: ein Wasserglas, das sich mit dem Wasser des Tages füllt; ein Tippen fügt 250 ml hinzu. "Lebensmittel hinzufügen" auf jeder Mahlzeitenkarte (Heute und Dashboard) öffnet den Dialog mit dieser Mahlzeit.
+- Daten auf Abruf: der neue Balken "Woher die Kalorien kommen" (Eiweiß, Kohlenhydrate, Fett nach kcal) und die Diagrammbalken auf Dashboard und Auswertung zeigen genaue Werte bei Hover, Tastaturfokus oder Tippen.
+- Bewegung mit Zweck: Zahlen zählen hoch, Balken wachsen, Seiten blenden ein. Alles ist aus, wenn das System reduzierte Bewegung verlangt.
+- Tempo: Tastenkürzel N (Mahlzeit erfassen) und / (zur Lebensmittelsuche). Ladezustände sind graue Platzhalter im Seitenlayout statt "Wird geladen...".
+- Hover- und Klickzustände auf Karten und Buttons.
+Probleme und Lösungen:
+- Die versteckten Hover-Beschriftungen am Bildschirmrand zählten zur Seitenbreite und verursachten auf dem Handy seitliches Scrollen. Sie sind jetzt bis zum Anzeigen aus dem Layout entfernt.
+- Eine Tailwind-Klasse (border-current/30) ist in Tailwind 3.4 ungültig und brach den CSS-Build. Ersetzt.
+Verifikation: npx tsc -b bestanden, npx vitest run 101 von 101, npm run build bestanden; Browsertest jeder Interaktion; 11 Seiten bei 375, 768 und 1280 px ohne horizontales Überlaufen und ohne Seitenfehler; localStorage und sessionStorage bleiben leer.

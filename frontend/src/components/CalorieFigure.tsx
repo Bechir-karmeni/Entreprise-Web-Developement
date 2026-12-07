@@ -1,3 +1,5 @@
+import { AnimatedNumber } from "./AnimatedNumber";
+
 /**
  * Calories eaten against the day's target, set like the energy line of a printed nutrition label:
  * a large serif figure over a heavy ruled scale with quarter ticks. Replaces the donut chart.
@@ -8,7 +10,7 @@ export function CalorieFigure({ consumed, target, caption }: { consumed: number;
   return (
     <div className="mt-5">
       <p className="flex items-baseline gap-2">
-        <span className="num text-[3.5rem] leading-none text-ink-900">{consumed.toLocaleString()}</span>
+        <AnimatedNumber value={consumed} className="num text-[3.5rem] leading-none text-ink-900" />
         <span className="text-sm text-ink-600">{caption}</span>
       </p>
       <div
@@ -19,7 +21,7 @@ export function CalorieFigure({ consumed, target, caption }: { consumed: number;
         aria-valuenow={consumed}
         aria-label={caption}
       >
-        <div className={`h-full ${over ? "bg-red-700" : "bg-brand-500"}`} style={{ width: `${percent}%` }} />
+        <div className={`h-full origin-left animate-grow transition-[width] duration-500 ${over ? "bg-red-700" : "bg-brand-500"}`} style={{ width: `${percent}%` }} />
         {[25, 50, 75].map((tick) => (
           <span key={tick} className="absolute -bottom-2 top-0 w-px bg-ink-900/50" style={{ left: `${tick}%` }} aria-hidden="true" />
         ))}

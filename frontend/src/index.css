@@ -93,7 +93,7 @@
 
   /* Buttons: 44px tall on touch screens, verb-first labels. Primary is printing ink, not a colour. */
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded px-4 text-sm font-medium transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
   }
 
   .btn-primary {
@@ -174,7 +174,26 @@
   }
 
   .meter-fill {
-    @apply h-full transition-[width] duration-300;
+    @apply h-full origin-left animate-grow transition-[width] duration-500;
+  }
+
+  /* A card the whole of which is clickable: the border darkens on hover and focus. */
+  .card-interactive {
+    @apply card cursor-pointer transition-colors duration-150 hover:border-ink-900/60 focus-within:border-ink-900/60;
+  }
+
+  /* Hover and focus label for chart bars and figures. */
+  .tip {
+    @apply pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 hidden -translate-x-1/2 animate-fade-in whitespace-nowrap rounded bg-ink-900 px-2 py-1 font-mono text-xs text-white group-hover:block group-focus-visible:block;
+  }
+
+  /* Placeholder shaped like the content while it loads. */
+  .skeleton {
+    @apply animate-shimmer rounded bg-[linear-gradient(90deg,theme(colors.ink.100)_0%,theme(colors.ink.50)_50%,theme(colors.ink.100)_100%)] bg-[length:200%_100%];
+  }
+
+  .kbd {
+    @apply rounded-sm border border-ink-400 px-1 font-mono text-[0.75rem] leading-4 opacity-80;
   }
 
   /* A list inside a card: hairlines between rows */

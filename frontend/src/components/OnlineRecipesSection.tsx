@@ -368,7 +368,7 @@ function RecipeTile({
   const { t } = useI18n();
   const o = t.onlineRecipes;
   return (
-    <article className="card flex flex-col overflow-hidden">
+    <article className="card flex flex-col overflow-hidden transition-colors duration-150 hover:border-ink-900/60 focus-within:border-ink-900/60">
       {recipe.thumbnail && (
         <img src={recipe.thumbnail} alt="" loading="lazy" className="h-40 w-full object-cover" />
       )}

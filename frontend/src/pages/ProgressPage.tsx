@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { PageSkeleton } from "../components/PageSkeleton";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
 import { foodApi } from "../api/foodApi";
@@ -111,7 +112,7 @@ export default function ProgressPage() {
         </div>
       }
     >
-      {state.status === "loading" && <p className="text-sm text-ink-600">{t.common.loading}</p>}
+      {state.status === "loading" && <PageSkeleton />}
 
       {state.status === "error" && (
         <p role="alert" className="alert-error">
