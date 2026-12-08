@@ -62,6 +62,17 @@ The frontend runs on http://localhost:5173 and proxies `/api` to the backend on 
 
 Everything in Docker instead: `docker compose up -d --build` starts PostgreSQL and the backend; then run the frontend as in step 4.
 
+## Hosting (Render)
+
+The root `Dockerfile` builds the website and bundles it into the Spring Boot server, so the whole app runs as one service on one address (login cookies stay same-site). `render.yaml` describes the database and the service.
+
+1. On render.com, sign in with GitHub and allow access to this repository.
+2. New → Blueprint → choose this repository (branch `main`) → Apply.
+3. Fill in the secrets it asks for: `GEMINI_API_KEY`, `MAIL_MODE` (`smtp` or `log`), `MAIL_USERNAME`, `MAIL_FROM`, `MAIL_PASSWORD`, optional `FOOD_API_KEY`.
+4. When the deploy is green, open the `https://nutriday-....onrender.com` address shown on the service.
+
+Free-plan limits: the service sleeps after 15 minutes without visitors (the first visit then takes about a minute), and the free database is deleted after 30 days unless upgraded.
+
 ## Project structure
 
     backend/    Spring Boot application (Maven)

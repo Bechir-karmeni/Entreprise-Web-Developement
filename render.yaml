@@ -1,0 +1,47 @@
+# Render Blueprint: creates the database and the web service from this repository.
+# Render dashboard -> New -> Blueprint -> pick this repository. Secrets marked "sync: false"
+# are asked for in the dashboard; they are never stored in the repository.
+databases:
+  - name: nutriday-db
+    plan: free
+    databaseName: daily_tracker
+    user: daily_tracker
+
+services:
+  - type: web
+    name: nutriday
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/auth/providers
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: nutriday-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: nutriday-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: nutriday-db, property: database }
+      - key: DATABASE_USERNAME
+        fromDatabase: { name: nutriday-db, property: user }
+      - key: DATABASE_PASSWORD
+        fromDatabase: { name: nutriday-db, property: password }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REFRESH_TOKEN_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FOOD_API_KEY
+        sync: false
+      - key: MAIL_MODE
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false

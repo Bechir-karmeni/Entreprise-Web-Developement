@@ -44,7 +44,10 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
-                        .anyRequest().authenticated())
+                        .requestMatchers("/api/**").authenticated()
+                        // Everything else is the website itself (index.html, scripts, fonts), served by this
+                        // server when the frontend is bundled in for hosting. It contains no user data.
+                        .anyRequest().permitAll())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, authException) ->
                         writeError(response, HttpStatus.UNAUTHORIZED, "Authentication required.", objectMapper)))
                 .addFilterBefore(new CsrfHeaderFilter(objectMapper), UsernamePasswordAuthenticationFilter.class)
