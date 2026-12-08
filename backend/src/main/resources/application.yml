@@ -54,5 +54,5 @@ app:
     gemini:
       # The key is read from the environment only. Without it, the AI features report that they are not set up.
       api-key: ${GEMINI_API_KEY:}
-      model: ${GEMINI_MODEL:gemini-2.5-flash}
+      model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
       base-url: https://generativelanguage.googleapis.com
