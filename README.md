@@ -68,7 +68,7 @@ The root `Dockerfile` builds the website and bundles it into the Spring Boot ser
 
 1. On render.com, sign in with GitHub and allow access to this repository.
 2. New → Blueprint → choose this repository (branch `main`) → Apply.
-3. Fill in the secrets it asks for: `GEMINI_API_KEY`, `MAIL_MODE` (`smtp` or `log`), `MAIL_USERNAME`, `MAIL_FROM`, `MAIL_PASSWORD`, optional `FOOD_API_KEY`.
+3. Fill in the secrets it asks for: `GEMINI_API_KEY`, `MAIL_MODE` (`brevo` on Render, because the free plan blocks SMTP), `MAIL_FROM` (a sender address verified in Brevo), `BREVO_API_KEY`, optional `FOOD_API_KEY`. `MAIL_USERNAME` and `MAIL_PASSWORD` can stay empty with Brevo.
 4. When the deploy is green, open the `https://nutriday-....onrender.com` address shown on the service.
 
 Free-plan limits: the service sleeps after 15 minutes without visitors (the first visit then takes about a minute), and the free database is deleted after 30 days unless upgraded.

@@ -6,7 +6,7 @@ import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.mail.MailException;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -14,12 +14,26 @@ import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.HtmlUtils;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.IOException;
+import java.net.URI;
 import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
 import java.nio.charset.StandardCharsets;
 
-/** Sends the emails by SMTP (Gmail with an app password, see .env.example). HTML emails with the NutriDay logo. */
+/**
+ * Sends the HTML emails with the NutriDay logo. Two ways to deliver them:
+ * "smtp" uses Gmail with an app password (see .env.example); "brevo" uses Brevo's HTTPS API, for hosting
+ * plans that block outgoing SMTP. In Brevo mode the logos are loaded from the hosted site instead of being attached.
+ */
 @Service
-@ConditionalOnProperty(name = "app.mail.mode", havingValue = "smtp", matchIfMissing = true)
+@ConditionalOnExpression("'${app.mail.mode:smtp}' == 'smtp' or '${app.mail.mode:smtp}' == 'brevo'")
 public class SmtpEmailSender implements EmailSender {
 
     private static final Logger log = LoggerFactory.getLogger(SmtpEmailSender.class);
@@ -39,13 +53,24 @@ public class SmtpEmailSender implements EmailSender {
     private final JavaMailSender mailSender;
     private final String from;
     private final String frontendUrl;
+    private final boolean brevo;
+    private final String brevoKey;
+    private final String brevoUrl;
+    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
+    private final ObjectMapper json = new ObjectMapper();
 
     public SmtpEmailSender(JavaMailSender mailSender,
                            @Value("${app.mail.from}") String from,
-                           @Value("${app.frontend-url}") String frontendUrl) {
+                           @Value("${app.frontend-url}") String frontendUrl,
+                           @Value("${app.mail.mode:smtp}") String mode,
+                           @Value("${app.mail.brevo-api-key:}") String brevoKey,
+                           @Value("${app.mail.brevo-url:https://api.brevo.com}") String brevoUrl) {
         this.mailSender = mailSender;
         this.from = from;
         this.frontendUrl = frontendUrl;
+        this.brevo = "brevo".equals(mode);
+        this.brevoKey = brevoKey == null ? "" : brevoKey.trim();
+        this.brevoUrl = brevoUrl;
     }
 
     @Override
@@ -208,6 +233,10 @@ public class SmtpEmailSender implements EmailSender {
     }
 
     private void send(String to, String subject, String text, String html) {
+        if (brevo) {
+            sendWithBrevo(to, subject, text, html);
+            return;
+        }
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
@@ -224,6 +253,47 @@ public class SmtpEmailSender implements EmailSender {
             log.error("Could not send the email '{}'", subject, ex);
             throw new ExternalServiceUnavailableException(
                     "We could not send the email. Please try again in a few minutes.");
+        }
+    }
+
+    /** Brevo transactional email API (HTTPS, so it is not affected by blocked SMTP ports). */
+    private void sendWithBrevo(String to, String subject, String text, String html) {
+        if (brevoKey.isEmpty()) {
+            log.error("MAIL_MODE is brevo but BREVO_API_KEY is empty");
+            throw new ExternalServiceUnavailableException("We could not send the email. Please try again in a few minutes.");
+        }
+        String hostedHtml = html
+                .replace("cid:" + LOGO_CID, frontendUrl + "/mail/logo.png")
+                .replace("cid:" + BHT_CID, frontendUrl + "/mail/bht-logo.png");
+        Map<String, Object> body = Map.of(
+                "sender", Map.of("email", from, "name", "NutriDay"),
+                "to", List.of(Map.of("email", to)),
+                "subject", subject,
+                "htmlContent", hostedHtml,
+                "textContent", text);
+        try {
+            HttpRequest request = HttpRequest.newBuilder(URI.create(brevoUrl + "/v3/smtp/email"))
+                    .timeout(Duration.ofSeconds(15))
+                    .header("api-key", brevoKey)
+                    .header("Content-Type", "application/json")
+                    .header("Accept", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body)))
+                    .build();
+            HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() / 100 != 2) {
+                // Brevo's error text explains the cause (for example an unverified sender); it never contains the key.
+                String detail = response.body() == null ? "" : response.body();
+                log.error("Brevo refused the email '{}' with status {}: {}", subject, response.statusCode(),
+                        detail.length() > 300 ? detail.substring(0, 300) : detail);
+                throw new ExternalServiceUnavailableException("We could not send the email. Please try again in a few minutes.");
+            }
+            log.info("Email '{}' sent to {} through Brevo", subject, to);
+        } catch (IOException ex) {
+            log.error("Could not reach Brevo for the email '{}': {}", subject, ex.getMessage());
+            throw new ExternalServiceUnavailableException("We could not send the email. Please try again in a few minutes.");
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            throw new ExternalServiceUnavailableException("We could not send the email. Please try again in a few minutes.");
         }
     }
 

@@ -26,6 +26,10 @@ spring:
     properties:
       mail.smtp.auth: true
       mail.smtp.starttls.enable: true
+      # Without limits a blocked SMTP port (common on hosting plans) makes sign-up wait forever.
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
 
 server:
   port: ${PORT:8080}
@@ -47,9 +51,12 @@ app:
     # Must be listed as an authorized redirect URI in Google Cloud Console.
     redirect-uri: ${GOOGLE_REDIRECT_URI:${app.frontend-url}/api/auth/google/callback}
   mail:
-    # smtp = send real emails; log = write the code to the backend console (development only)
+    # smtp = send real emails through Gmail; brevo = send through the Brevo web API (works on hosting plans
+    # that block SMTP, such as Render's free plan); log = write the code to the backend console (development only)
     mode: ${MAIL_MODE:smtp}
     from: ${MAIL_FROM:${MAIL_USERNAME:}}
+    brevo-api-key: ${BREVO_API_KEY:}
+    brevo-url: ${BREVO_URL:https://api.brevo.com}
   ai:
     gemini:
       # The key is read from the environment only. Without it, the AI features report that they are not set up.
