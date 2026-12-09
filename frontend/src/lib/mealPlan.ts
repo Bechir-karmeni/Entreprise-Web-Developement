@@ -77,23 +77,43 @@ export function fillPlan(
   recipes: Recipe[],
   daily: DailyTargets,
   meals: PlanMeal[] = PLAN_MEALS,
+  budget?: PlanBudget,
 ): PlannedSlot[] {
   if (recipes.length === 0) return [];
   const filled = new Set(entries.map((entry) => slotKey(entry.date, entry.mealType)));
   const used = new Set(entries.map((entry) => entry.recipeId));
+  const byId = new Map(recipes.map((recipe) => [recipe.id, recipe]));
   const planned: PlannedSlot[] = [];
 
   for (const date of days) {
-    for (const meal of meals) {
-      if (filled.has(slotKey(date, meal))) continue;
+    // Money already planned for this day (slots the user filled count too, when the recipe can be priced).
+    let spent = entries
+      .filter((entry) => entry.date === date)
+      .reduce((sum, entry) => sum + (budget && byId.has(entry.recipeId) ? budget.costOf(byId.get(entry.recipeId)!) ?? 0 : 0), 0);
+    const open = meals.filter((meal) => !filled.has(slotKey(date, meal)));
+    open.forEach((meal, index) => {
       const target = mealTargets(daily, meal);
-      const ranked = [...recipes].sort((a, b) => mealMismatch(a, target) - mealMismatch(b, target));
+      let ranked = [...recipes].sort((a, b) => mealMismatch(a, target) - mealMismatch(b, target));
+      if (budget) {
+        // Share what is left of the day's budget between the meals still to choose; prefer recipes within that share.
+        const allowance = (budget.dailyCents - spent) / (open.length - index);
+        const cost = (recipe: Recipe) => budget.costOf(recipe) ?? Number.POSITIVE_INFINITY;
+        const affordable = ranked.filter((recipe) => cost(recipe) <= allowance);
+        ranked = affordable.length > 0 ? affordable : [...ranked].sort((a, b) => cost(a) - cost(b));
+      }
       const choice = ranked.find((recipe) => !used.has(recipe.id)) ?? ranked[0];
       used.add(choice.id);
+      spent += budget?.costOf(choice) ?? 0;
       planned.push({ date, mealType: meal, recipeId: choice.id });
-    }
+    });
   }
   return planned;
+}
+
+/** A food budget per day and a way to price one serving of a recipe (null when it cannot be priced). */
+export interface PlanBudget {
+  dailyCents: number;
+  costOf: (recipe: Recipe) => number | null;
 }
 
 export interface DayTotals {

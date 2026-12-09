@@ -29,7 +29,10 @@ public class RecipeService {
     private final RecipeRepository recipes;
     private final FoodRepository foods;
 
-    public RecipeService(RecipeRepository recipes, FoodRepository foods) {
+    private final HouseholdLookup households;
+
+    public RecipeService(RecipeRepository recipes, FoodRepository foods, HouseholdLookup households) {
+        this.households = households;
         this.recipes = recipes;
         this.foods = foods;
     }
@@ -42,17 +45,18 @@ public class RecipeService {
                 .map(RecipeService::toResponse).toList();
     }
 
-    /** Starter recipes plus the user's own recipes. Other users' recipes are never included. */
+    /** Starter recipes plus the recipes of the user and their household. Other users' recipes are never included. */
     @Transactional(readOnly = true)
     public List<RecipeResponse> listFor(UUID userId) {
+        Set<UUID> people = households.members(userId);
         return recipes.findAllByOrderByNameAsc().stream()
-                .filter(recipe -> recipe.getOwnerUserId() == null || recipe.getOwnerUserId().equals(userId))
-                .map(RecipeService::toResponse).toList();
+                .filter(recipe -> recipe.getOwnerUserId() == null || people.contains(recipe.getOwnerUserId()))
+                .map(recipe -> toResponse(recipe, userId)).toList();
     }
 
     @Transactional(readOnly = true)
     public RecipeResponse get(UUID userId, UUID id) {
-        return toResponse(visible(userId, id));
+        return toResponse(visible(userId, id), userId);
     }
 
     @Transactional
@@ -60,7 +64,7 @@ public class RecipeService {
         Recipe recipe = new Recipe(userId, request.name().trim(), description(request), request.servings(), request.prepMinutes(),
                 tags(request), steps(request));
         setIngredients(userId, recipe, request);
-        return toResponse(recipes.save(recipe));
+        return toResponse(recipes.save(recipe), userId);
     }
 
     @Transactional
@@ -68,7 +72,7 @@ public class RecipeService {
         Recipe recipe = owned(userId, id);
         recipe.update(request.name().trim(), description(request), request.servings(), request.prepMinutes(), tags(request), steps(request));
         setIngredients(userId, recipe, request);
-        return toResponse(recipes.save(recipe));
+        return toResponse(recipes.save(recipe), userId);
     }
 
     @Transactional
@@ -76,10 +80,10 @@ public class RecipeService {
         recipes.delete(owned(userId, id));
     }
 
-    /** A starter recipe or one of the user's own. Someone else's recipe looks like it does not exist. */
+    /** A starter recipe or one from the user's household. Anyone else's recipe looks like it does not exist. */
     Recipe visible(UUID userId, UUID id) {
         Recipe recipe = recipes.findById(id).orElseThrow(() -> new ResourceNotFoundException("Recipe not found."));
-        if (recipe.getOwnerUserId() != null && !recipe.getOwnerUserId().equals(userId)) {
+        if (recipe.getOwnerUserId() != null && !households.members(userId).contains(recipe.getOwnerUserId())) {
             throw new ResourceNotFoundException("Recipe not found.");
         }
         return recipe;
@@ -89,6 +93,9 @@ public class RecipeService {
         Recipe recipe = visible(userId, id);
         if (recipe.getOwnerUserId() == null) {
             throw new InvalidRequestException("Starter recipes cannot be changed. Create your own recipe instead.");
+        }
+        if (!recipe.getOwnerUserId().equals(userId)) {
+            throw new InvalidRequestException("Only the person who wrote this recipe can change it.");
         }
         return recipe;
     }
@@ -120,6 +127,15 @@ public class RecipeService {
             throw new InvalidRequestException("The steps are too long.");
         }
         return joined;
+    }
+
+    /** As seen by one user: "own" only for recipes that user wrote (household recipes can be used, not edited). */
+    static RecipeResponse toResponse(Recipe recipe, UUID userId) {
+        RecipeResponse response = toResponse(recipe);
+        boolean own = recipe.getOwnerUserId() != null && recipe.getOwnerUserId().equals(userId);
+        return new RecipeResponse(response.id(), response.name(), response.description(), response.servings(), response.prepMinutes(),
+                response.tags(), response.perServing(), response.steps(), response.ingredients(), response.allergens(),
+                response.allergensKnown(), own);
     }
 
     static RecipeResponse toResponse(Recipe recipe) {

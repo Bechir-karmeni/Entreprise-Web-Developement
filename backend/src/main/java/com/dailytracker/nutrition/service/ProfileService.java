@@ -71,6 +71,12 @@ public class ProfileService {
         return TargetsResponse.from(targets);
     }
 
+    /** Lets callers skip a missing profile without an exception, which would mark a shared transaction for rollback. */
+    @Transactional(readOnly = true)
+    public boolean hasProfile(UUID userId) {
+        return profiles.existsById(userId);
+    }
+
     private UserProfile findProfile(UUID userId) {
         return profiles.findById(userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Create your profile first."));

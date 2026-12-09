@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { HouseholdChip } from "../components/HouseholdChip";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
 import { shoppingApi } from "../api/shoppingApi";
@@ -270,6 +271,7 @@ export default function ShoppingListPage() {
         </>
       }
     >
+      <HouseholdChip />
       {loadError && (
         <p role="alert" className="alert-error">
           {loadError}

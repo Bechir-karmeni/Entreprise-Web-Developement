@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { AllergyWarning } from "../components/AllergyWarning";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { MealPrepCard } from "../components/MealPrepCard";
+import { costPerServing } from "../lib/recipeCost";
+import { formatEuro } from "../lib/money";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
 import { recipeApi } from "../api/recipeApi";
@@ -17,7 +19,7 @@ interface Notice {
 }
 
 export default function RecipeDetailPage() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const { id = "" } = useParams<{ id: string }>();
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -208,6 +210,11 @@ export default function RecipeDetailPage() {
                   </div>
                 ))}
               </dl>
+              {costPerServing(recipe) !== null && (
+                <p className="mt-3 border-t border-line pt-3 text-sm text-ink-600" title={t.budget.estimateHint}>
+                  {t.budget.perServing.replace("{amount}", formatEuro(costPerServing(recipe)!, language === "de" ? "de-DE" : "en-GB"))}
+                </p>
+              )}
             </section>
 
             <section className="card p-5">

@@ -24,7 +24,10 @@ public class MealPlanService {
     private final MealPlanRepository plans;
     private final RecipeRepository recipes;
 
-    public MealPlanService(MealPlanRepository plans, RecipeRepository recipes) {
+    private final HouseholdLookup households;
+
+    public MealPlanService(MealPlanRepository plans, RecipeRepository recipes, HouseholdLookup households) {
+        this.households = households;
         this.plans = plans;
         this.recipes = recipes;
     }
@@ -37,7 +40,7 @@ public class MealPlanService {
         if (ChronoUnit.DAYS.between(from, to) >= MAX_RANGE_DAYS) {
             throw new InvalidRequestException("A plan can show up to 31 days at a time.");
         }
-        return plans.findByUserIdAndPlanDateBetweenOrderByPlanDateAsc(userId, from, to).stream()
+        return plans.findByUserIdAndPlanDateBetweenOrderByPlanDateAsc(households.dataOwner(userId), from, to).stream()
                 .map(MealPlanEntryResponse::from)
                 .toList();
     }
@@ -45,26 +48,27 @@ public class MealPlanService {
     /** Fills a slot, or replaces the recipe already in it. */
     @Transactional
     public MealPlanEntryResponse set(UUID userId, MealPlanSetRequest request) {
-        // Starter recipes and the user's own; another user's private recipe counts as not found.
+        // Starter recipes and those of the user's household; another user's private recipe counts as not found.
         boolean visible = recipes.findById(request.recipeId())
-                .map(recipe -> recipe.getOwnerUserId() == null || recipe.getOwnerUserId().equals(userId))
+                .map(recipe -> recipe.getOwnerUserId() == null || households.members(userId).contains(recipe.getOwnerUserId()))
                 .orElse(false);
         if (!visible) {
             throw new ResourceNotFoundException("Recipe not found.");
         }
-        MealPlanEntry entry = plans.findByUserIdAndPlanDateAndMealType(userId, request.date(), request.mealType())
+        UUID owner = households.dataOwner(userId);
+        MealPlanEntry entry = plans.findByUserIdAndPlanDateAndMealType(owner, request.date(), request.mealType())
                 .map(existing -> {
                     existing.changeRecipe(request.recipeId());
                     return existing;
                 })
-                .orElseGet(() -> new MealPlanEntry(userId, request.date(), request.mealType(), request.recipeId()));
+                .orElseGet(() -> new MealPlanEntry(owner, request.date(), request.mealType(), request.recipeId()));
         plans.save(entry);
         return MealPlanEntryResponse.from(entry);
     }
 
     @Transactional
     public void clear(UUID userId, UUID entryId) {
-        MealPlanEntry entry = plans.findByIdAndUserId(entryId, userId)
+        MealPlanEntry entry = plans.findByIdAndUserId(entryId, households.dataOwner(userId))
                 .orElseThrow(() -> new ResourceNotFoundException("Planned meal not found."));
         plans.delete(entry);
     }

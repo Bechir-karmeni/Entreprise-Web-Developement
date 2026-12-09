@@ -33,7 +33,7 @@ class FridgeServiceTest {
     private final UUID userId = UUID.randomUUID();
     private final FridgeItemRepository items = mock(FridgeItemRepository.class);
     private final FridgeOutcomeRepository outcomes = mock(FridgeOutcomeRepository.class);
-    private final FridgeService service = new FridgeService(items, outcomes, CLOCK);
+    private final FridgeService service = new FridgeService(items, outcomes, CLOCK, HouseholdLookup.SOLO);
 
     private FridgeItem item(String name, LocalDate expires) {
         return new FridgeItem(userId, name, expires, TODAY.minusDays(2));

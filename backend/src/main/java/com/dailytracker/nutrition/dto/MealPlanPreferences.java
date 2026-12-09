@@ -18,8 +18,15 @@ public record MealPlanPreferences(
         boolean gluten,
         boolean fish,
         @Size(max = 500) String excludedFoods,
-        @Min(3) @Max(4) int mealsPerDay
+        @Min(3) @Max(4) int mealsPerDay,
+        /** Food budget per day in cents, or null for no budget. */
+        @Min(value = 100, message = "The budget must be at least 1 euro a day.") @Max(10000) Integer dailyBudgetCents
 ) {
+    public MealPlanPreferences(boolean vegetarian, String dairy, boolean eggs, boolean nuts, boolean gluten, boolean fish,
+                               String excludedFoods, int mealsPerDay) {
+        this(vegetarian, dairy, eggs, nuts, gluten, fish, excludedFoods, mealsPerDay, null);
+    }
+
     public static MealPlanPreferences defaults() {
         return new MealPlanPreferences(false, "ALL", true, true, true, true, "", 3);
     }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { HouseholdChip } from "../components/HouseholdChip";
 import { Link } from "react-router-dom";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
@@ -240,6 +241,7 @@ export default function MealPlannerPage() {
         </>
       }
     >
+      <HouseholdChip />
       {notice && (
         <p
           role={notice.tone === "error" ? "alert" : "status"}

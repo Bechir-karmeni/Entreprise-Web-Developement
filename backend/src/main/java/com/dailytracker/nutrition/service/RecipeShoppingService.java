@@ -30,7 +30,10 @@ public class RecipeShoppingService {
     private final RecipeRepository recipes;
     private final ShoppingListService shopping;
 
-    public RecipeShoppingService(RecipeRepository recipes, ShoppingListService shopping) {
+    private final HouseholdLookup households;
+
+    public RecipeShoppingService(RecipeRepository recipes, ShoppingListService shopping, HouseholdLookup households) {
+        this.households = households;
         this.recipes = recipes;
         this.shopping = shopping;
     }
@@ -42,7 +45,7 @@ public class RecipeShoppingService {
             throw new InvalidRequestException("Choose between 1 and 8 portions.");
         }
         Recipe recipe = recipes.findById(recipeId)
-                .filter(found -> found.getOwnerUserId() == null || found.getOwnerUserId().equals(userId))
+                .filter(found -> found.getOwnerUserId() == null || households.members(userId).contains(found.getOwnerUserId()))
                 .orElseThrow(() -> new ResourceNotFoundException("Recipe not found."));
         Set<UUID> wanted = foodIds == null || foodIds.isEmpty() ? null : Set.copyOf(foodIds);
 

@@ -35,8 +35,10 @@ public class FridgeService {
     private final FridgeItemRepository items;
     private final FridgeOutcomeRepository outcomes;
     private final Clock clock;
+    private final HouseholdLookup households;
 
-    public FridgeService(FridgeItemRepository items, FridgeOutcomeRepository outcomes, Clock clock) {
+    public FridgeService(FridgeItemRepository items, FridgeOutcomeRepository outcomes, Clock clock, HouseholdLookup households) {
+        this.households = households;
         this.items = items;
         this.outcomes = outcomes;
         this.clock = clock;
@@ -45,7 +47,7 @@ public class FridgeService {
     @Transactional(readOnly = true)
     public List<FridgeItemResponse> list(UUID userId) {
         LocalDate today = LocalDate.now(clock);
-        return items.findByUserIdOrderByNameAsc(userId).stream()
+        return items.findByUserIdOrderByNameAsc(households.dataOwner(userId)).stream()
                 .map(item -> toResponse(item, today))
                 .sorted(BY_URGENCY)
                 .toList();
@@ -77,14 +79,14 @@ public class FridgeService {
         }
         LocalDate today = LocalDate.now(clock);
         checkDate(expiresOn, today);
-        FridgeItem item = items.findByUserIdAndName(userId, normalized)
+        FridgeItem item = items.findByUserIdAndName(households.dataOwner(userId), normalized)
                 .map(existing -> {
                     if (expiresOn != null) {
                         existing.setExpiresOn(expiresOn);
                     }
                     return existing;
                 })
-                .orElseGet(() -> items.save(new FridgeItem(userId, normalized, expiresOn, today)));
+                .orElseGet(() -> items.save(new FridgeItem(households.dataOwner(userId), normalized, expiresOn, today)));
         return toResponse(item, today);
     }
 
@@ -129,7 +131,7 @@ public class FridgeService {
     }
 
     private FridgeItem find(UUID userId, UUID id) {
-        return items.findByIdAndUserId(id, userId)
+        return items.findByIdAndUserId(id, households.dataOwner(userId))
                 .orElseThrow(() -> new ResourceNotFoundException("Fridge item not found."));
     }
 

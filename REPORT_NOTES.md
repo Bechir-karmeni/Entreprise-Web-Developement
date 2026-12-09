@@ -547,3 +547,19 @@ Was:
 - Hunger-Tagebuch: Sättigung und Energie (1–5) pro Mahlzeit; die Karte "Was dich satt macht" zeigt nach vier Bewertungen, welche Lebensmittel satt machen und welche nicht.
 - Meal Prep: 2–6 Portionen auf mehrere Tage planen, Zutaten auf die Einkaufsliste, Reste mit Verbrauchsdatum in den Kühlschrank; ab 5 Portionen Hinweis zum Einfrieren.
 Verifikation: mvn test 181 Tests, 0 Fehler; npx vitest run 118 von 118; npm run build bestanden; Browserlauf bei 1280 und 375 px ohne Fehler.
+
+## Step 33: Feature batch 3 (friends leaderboard, budget meal plan, household)
+What:
+- Friends (menu: Insights): add a friend by email, accept or decline requests, and a weekly leaderboard (XP from Monday to today, then streak, then level). Friends only see first name, level, streak and weekly XP, never food or weight. Sending a request gives the same answer whether or not the address has an account, so the feature cannot be used to find out who uses the app (tested); requests are rate-limited.
+- Budget meal plan: "Food budget per day" on the Generate Plan page. The planner shares what is left of the day's budget between the meals still to choose and prefers recipes within that share, falling back to the cheapest ones (tested). Costs are rough estimates from average German supermarket prices per kind of food; recipe cards and pages show "≈ € per serving".
+- Household (Settings): create a household or join with an 8-character invite code (no look-alike characters, a short wait between attempts against guessing). Members share one fridge, shopping list and meal plan and can cook each other's recipes; food logs, weight and goals stay private. A chip on the shared pages says so. Leaving gives a member their own data back; the creator can remove members, make a new code, or end the household.
+- Fix: the achievements page and leaderboard no longer fail for users without a profile (a caught "no profile" error had marked the database transaction for rollback).
+Backend: migration V26 (friendships, households, household_members, meal_plan_preferences.daily_budget_cents); /api/friends, /api/household.
+Verification: mvn test 187 tests, 0 failures (6 new); npx vitest run 123 of 123; npm run build passed; browser run with two accounts (request, accept, leaderboard, create and join household, shared fridge, leave) at 1280 and 375 px without page errors or horizontal overflow.
+
+## Schritt 33: Funktionspaket 3 (Freunde-Rangliste, Budget-Essensplan, Haushalt)
+Was:
+- Freunde: Anfrage per E-Mail, wöchentliche XP-Rangliste. Freunde sehen nur Vorname, Level, Serie und Wochen-XP. Die App verrät nicht, ob eine E-Mail-Adresse ein Konto hat.
+- Budget: Essensbudget pro Tag im Planer; günstigere Rezepte werden bevorzugt; geschätzte Kosten pro Portion und pro Tag.
+- Haushalt: gründen oder mit Code beitreten; Kühlschrank, Einkaufsliste und Essensplan werden geteilt, Tagebuch, Gewicht und Ziele bleiben privat.
+Verifikation: mvn test 187 Tests, 0 Fehler; npx vitest run 123 von 123; npm run build bestanden; Browserlauf mit zwei Konten bei 1280 und 375 px ohne Fehler.

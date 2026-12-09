@@ -29,14 +29,17 @@ public class ShoppingPriceService {
     private final ShoppingItemRepository items;
     private final OpenPricesClient openPrices;
 
-    public ShoppingPriceService(ShoppingItemRepository items, OpenPricesClient openPrices) {
+    private final HouseholdLookup households;
+
+    public ShoppingPriceService(ShoppingItemRepository items, OpenPricesClient openPrices, HouseholdLookup households) {
+        this.households = households;
         this.items = items;
         this.openPrices = openPrices;
     }
 
     @Transactional(readOnly = true)
     public List<PriceOffer> offers(UUID userId, UUID id) {
-        ShoppingItem item = items.findByIdAndUserId(id, userId)
+        ShoppingItem item = items.findByIdAndUserId(id, households.dataOwner(userId))
                 .orElseThrow(() -> new ResourceNotFoundException("Shopping item not found."));
         if (item.getBarcode() != null) {
             return openPrices.offersFor(item.getBarcode());

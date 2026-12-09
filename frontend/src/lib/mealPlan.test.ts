@@ -74,6 +74,28 @@ describe("fillPlan", () => {
     expect(planned).toEqual([{ date: WEEK[0], mealType: "DINNER", recipeId: "protein-match" }]);
   });
 
+  it("keeps each day within the budget when cheaper recipes fit the meals", () => {
+    const cost: Record<string, number> = { pricey: 600, cheap1: 150, cheap2: 180, cheap3: 200 };
+    const recipes = [
+      recipeWith("pricey", { calories: 600, proteinGrams: 45, carbsGrams: 60, fatGrams: 21, fiberGrams: 5 }),
+      recipe("cheap1", 500), recipe("cheap2", 550), recipe("cheap3", 450),
+    ];
+    const budget = { dailyCents: 600, costOf: (r: Recipe) => cost[r.id] };
+    const planned = fillPlan([WEEK[0]], [], recipes, DAILY, ["BREAKFAST", "LUNCH", "DINNER"], budget);
+    const total = planned.reduce((sum, slot) => sum + cost[slot.recipeId], 0);
+    expect(planned).toHaveLength(3);
+    expect(total).toBeLessThanOrEqual(600);
+    expect(planned.map((slot) => slot.recipeId)).not.toContain("pricey");
+    // Without a budget, the best macro match wins dinner.
+    expect(fillPlan([WEEK[0]], [], recipes, DAILY, ["DINNER"])[0].recipeId).toBe("pricey");
+  });
+
+  it("falls back to the cheapest recipes when nothing fits the budget", () => {
+    const cost: Record<string, number> = { a: 900, b: 400 };
+    const budget = { dailyCents: 100, costOf: (r: Recipe) => cost[r.id] };
+    expect(fillPlan([WEEK[0]], [], [recipe("a", 600), recipe("b", 300)], DAILY, ["DINNER"], budget)[0].recipeId).toBe("b");
+  });
+
   it("returns nothing when there are no recipes", () => {
     expect(fillPlan(WEEK, [], [], DAILY)).toEqual([]);
   });

@@ -132,6 +132,28 @@ public class GamificationService {
                 challenges, badgeList, newlyEarned);
     }
 
+    /** What friends may see: level, streak and XP this week. Read-only (does not award badges). */
+    record PublicStats(GamificationResponse.Level level, int streak, int weekXp) {
+    }
+
+    @Transactional(readOnly = true)
+    public PublicStats publicStats(UUID userId) {
+        LocalDate today = LocalDate.now(clock);
+        List<Day> days = days(userId, today.minusDays(HISTORY_DAYS - 1L), today, goals(userId));
+        LocalDate weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        int xp = days.stream().mapToInt(GamificationService::dayXp).sum()
+                + completedChallengeWeeks(days, today) * XP_CHALLENGE + badges.findByUserId(userId).size() * XP_BADGE;
+        return new PublicStats(level(xp), currentStreak(days, today), weekXp(days, weekStart, today));
+    }
+
+    /** Day XP from Monday to today plus 50 for each challenge completed this week. */
+    static int weekXp(List<Day> days, LocalDate weekStart, LocalDate today) {
+        List<Day> week = days.stream().filter(day -> !day.date().isBefore(weekStart)).toList();
+        int challengeXp = (int) challenges(week, weekStart, today).stream()
+                .filter(challenge -> "COMPLETED".equals(challenge.status())).count() * XP_CHALLENGE;
+        return week.stream().mapToInt(GamificationService::dayXp).sum() + challengeXp;
+    }
+
     /** The day facts for a date range, with the user's current targets. Used by the weekly report. */
     List<Day> daysFor(UUID userId, LocalDate from, LocalDate to) {
         return days(userId, from, to, goals(userId));
@@ -150,6 +172,9 @@ public class GamificationService {
     }
 
     Goals goals(UUID userId) {
+        if (!profiles.hasProfile(userId)) {
+            return new Goals(0, 0, 0, 0);
+        }
         try {
             return Goals.of(profiles.getTargets(userId));
         } catch (ResourceNotFoundException noProfile) {

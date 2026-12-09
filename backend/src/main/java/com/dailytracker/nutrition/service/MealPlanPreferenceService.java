@@ -29,6 +29,7 @@ public class MealPlanPreferenceService {
         MealPlanPreference entity = repository.findById(userId).orElseGet(() -> new MealPlanPreference(userId));
         entity.update(values.vegetarian(), values.dairy(), values.eggs(), values.nuts(), values.gluten(), values.fish(),
                 values.excludedFoods() == null ? "" : values.excludedFoods().trim(), values.mealsPerDay());
+        entity.setDailyBudgetCents(values.dailyBudgetCents());
         repository.save(entity);
         return toDto(entity);
     }
@@ -42,6 +43,7 @@ public class MealPlanPreferenceService {
                 entity.isGluten(),
                 entity.isFish(),
                 entity.getExcludedFoods(),
-                entity.getMealsPerDay());
+                entity.getMealsPerDay(),
+                entity.getDailyBudgetCents());
     }
 }

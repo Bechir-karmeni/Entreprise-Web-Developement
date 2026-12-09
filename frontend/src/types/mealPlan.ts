@@ -20,6 +20,8 @@ export interface MealPlanPreferences {
   fish: boolean;
   excludedFoods: string;
   mealsPerDay: number;
+  /** Food budget per day in cents, or null for no budget. */
+  dailyBudgetCents?: number | null;
 }
 
 export interface MealPlanSetInput {

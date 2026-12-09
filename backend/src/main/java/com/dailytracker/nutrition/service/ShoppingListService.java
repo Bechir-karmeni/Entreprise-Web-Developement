@@ -19,21 +19,23 @@ public class ShoppingListService {
 
     private final ShoppingItemRepository items;
     private final OpenPricesClient openPrices;
+    private final HouseholdLookup households;
 
-    public ShoppingListService(ShoppingItemRepository items, OpenPricesClient openPrices) {
+    public ShoppingListService(ShoppingItemRepository items, OpenPricesClient openPrices, HouseholdLookup households) {
+        this.households = households;
         this.items = items;
         this.openPrices = openPrices;
     }
 
     @Transactional(readOnly = true)
     public List<ShoppingItemResponse> list(UUID userId) {
-        return items.findByUserIdOrderByCreatedAtAsc(userId).stream().map(ShoppingItemResponse::from).toList();
+        return items.findByUserIdOrderByCreatedAtAsc(households.dataOwner(userId)).stream().map(ShoppingItemResponse::from).toList();
     }
 
     @Transactional
     public ShoppingItemResponse add(UUID userId, ShoppingItemRequest request) {
         String quantity = request.quantity() == null ? "" : request.quantity().trim();
-        ShoppingItem item = new ShoppingItem(userId, request.name().trim(), quantity, request.category());
+        ShoppingItem item = new ShoppingItem(households.dataOwner(userId), request.name().trim(), quantity, request.category());
         String barcode = request.barcode() == null ? "" : request.barcode().trim();
         item.setBarcode(barcode.isEmpty() ? null : barcode);
         applyCheapestPrice(item);
@@ -69,7 +71,7 @@ public class ShoppingListService {
     }
 
     private ShoppingItem find(UUID userId, UUID id) {
-        return items.findByIdAndUserId(id, userId)
+        return items.findByIdAndUserId(id, households.dataOwner(userId))
                 .orElseThrow(() -> new ResourceNotFoundException("Shopping item not found."));
     }
 

@@ -35,7 +35,7 @@ class ShoppingListServiceTest {
     void addTrimsTheNameAndStartsUnchecked() {
         when(items.save(any(ShoppingItem.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        ShoppingItemResponse saved = new ShoppingListService(items, openPrices)
+        ShoppingItemResponse saved = new ShoppingListService(items, openPrices, HouseholdLookup.SOLO)
                 .add(USER, new ShoppingItemRequest("  Greek yogurt ", " 500 g ", ShoppingCategory.DAIRY));
 
         assertEquals("Greek yogurt", saved.name());
@@ -49,7 +49,7 @@ class ShoppingListServiceTest {
         when(items.findByIdAndUserId(item.getId(), USER)).thenReturn(Optional.of(item));
         when(items.save(any(ShoppingItem.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        ShoppingItemResponse updated = new ShoppingListService(items, openPrices).setChecked(USER, item.getId(), true);
+        ShoppingItemResponse updated = new ShoppingListService(items, openPrices, HouseholdLookup.SOLO).setChecked(USER, item.getId(), true);
 
         assertEquals(true, updated.checked());
     }
@@ -59,6 +59,6 @@ class ShoppingListServiceTest {
         UUID id = UUID.randomUUID();
         when(items.findByIdAndUserId(id, USER)).thenReturn(Optional.empty());
 
-        assertThrows(ResourceNotFoundException.class, () -> new ShoppingListService(items, openPrices).setChecked(USER, id, true));
+        assertThrows(ResourceNotFoundException.class, () -> new ShoppingListService(items, openPrices, HouseholdLookup.SOLO).setChecked(USER, id, true));
     }
 }

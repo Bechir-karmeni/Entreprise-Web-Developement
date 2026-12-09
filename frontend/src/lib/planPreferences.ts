@@ -11,6 +11,7 @@ export const DEFAULT_PREFERENCES: MealPlanPreferences = {
   fish: true,
   excludedFoods: "",
   mealsPerDay: 3,
+  dailyBudgetCents: null,
 };
 
 /** Ingredient names that contain milk. Used to check the lactose-free answer. */

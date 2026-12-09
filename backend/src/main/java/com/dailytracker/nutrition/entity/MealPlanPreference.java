@@ -43,6 +43,9 @@ public class MealPlanPreference {
     @Column(name = "meals_per_day", nullable = false)
     private int mealsPerDay;
 
+    @Column(name = "daily_budget_cents")
+    private Integer dailyBudgetCents;
+
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
@@ -76,6 +79,12 @@ public class MealPlanPreference {
         this.mealsPerDay = mealsPerDay;
         this.updatedAt = Instant.now();
     }
+
+    public void setDailyBudgetCents(Integer dailyBudgetCents) {
+        this.dailyBudgetCents = dailyBudgetCents;
+    }
+
+    public Integer getDailyBudgetCents() { return dailyBudgetCents; }
 
     public UUID getUserId() { return userId; }
     public boolean isVegetarian() { return vegetarian; }

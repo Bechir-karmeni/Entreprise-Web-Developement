@@ -132,6 +132,7 @@ class GamificationServiceTest {
         FridgeOutcomeRepository outcomes = mock(FridgeOutcomeRepository.class);
         UserBadgeRepository badges = mock(UserBadgeRepository.class);
         ProfileService profiles = mock(ProfileService.class);
+        when(profiles.hasProfile(userId)).thenReturn(true);
         when(profiles.getTargets(userId)).thenReturn(new TargetsResponse(2000, 120, 250, 60, 30, 2.5, 1600, 2000, false, "estimate"));
         when(foodLog.findByUserIdAndLogDateBetweenOrderByLogDateAsc(any(), any(), any()))
                 .thenReturn(List.of(entry(MealType.BREAKFAST, 400, 20, "g", 100, null)));

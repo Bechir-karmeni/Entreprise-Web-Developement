@@ -25,7 +25,7 @@ class RecipeServiceOwnTest {
 
     private final RecipeRepository recipes = mock(RecipeRepository.class);
     private final FoodRepository foods = mock(FoodRepository.class);
-    private final RecipeService service = new RecipeService(recipes, foods);
+    private final RecipeService service = new RecipeService(recipes, foods, HouseholdLookup.SOLO);
     private final UUID me = UUID.randomUUID();
 
     private final Food oats = new Food("Oats", FoodCategory.GRAIN, 100, "g", 380, 13, 60, 7, 10);

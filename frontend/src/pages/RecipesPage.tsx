@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { AllergyWarning } from "../components/AllergyWarning";
+import { costPerServing } from "../lib/recipeCost";
+import { formatEuro } from "../lib/money";
 import { PageSkeleton } from "../components/PageSkeleton";
 import { Link } from "react-router-dom";
 import { AppShell } from "../components/AppShell";
@@ -186,7 +188,8 @@ export default function RecipesPage() {
 }
 
 function RecipeCard({ recipe, busy, onTrack }: { recipe: Recipe; busy: boolean; onTrack: () => void }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const cost = costPerServing(recipe);
   const tagLabels = t.recipes.tags as Record<string, string>;
   return (
     <article className="card flex flex-col p-5 transition-colors duration-150 hover:border-ink-900/60 focus-within:border-ink-900/60">
@@ -201,6 +204,11 @@ function RecipeCard({ recipe, busy, onTrack }: { recipe: Recipe; busy: boolean; 
       <h3 className="font-serif mt-3 font-normal text-lg">{recipe.name}</h3>
       <AllergyWarning allergens={recipe.allergens} known={recipe.allergensKnown} className="mt-1 self-start" />
       <p className="mt-1 text-sm text-ink-500">{recipe.description}</p>
+      {cost !== null && (
+        <p className="mt-1 text-xs text-ink-600" title={t.budget.estimateHint}>
+          {t.budget.perServing.replace("{amount}", formatEuro(cost, language === "de" ? "de-DE" : "en-GB"))}
+        </p>
+      )}
 
       <dl className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-ink-50 p-3 text-center text-sm">
         <div>

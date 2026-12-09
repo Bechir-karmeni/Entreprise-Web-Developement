@@ -18,7 +18,7 @@ class MealPlanServiceTest {
 
     private final MealPlanRepository plans = mock(MealPlanRepository.class);
     private final RecipeRepository recipes = mock(RecipeRepository.class);
-    private final MealPlanService service = new MealPlanService(plans, recipes);
+    private final MealPlanService service = new MealPlanService(plans, recipes, HouseholdLookup.SOLO);
     private final UUID userId = UUID.randomUUID();
 
     @Test

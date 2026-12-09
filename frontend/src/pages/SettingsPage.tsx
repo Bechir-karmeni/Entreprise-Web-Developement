@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AppShell } from "../components/AppShell";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { HouseholdSection } from "../components/HouseholdSection";
 import { useToast } from "../components/Toaster";
 import { ApiError } from "../api/http";
 import { preferencesApi } from "../api/preferencesApi";
@@ -10,7 +11,7 @@ import { useI18n } from "../i18n/useI18n";
 import { setMyAllergens, useMyAllergens } from "../lib/allergyStore";
 import { ALLERGEN_OPTIONS } from "../lib/foodLog";
 
-/** Settings (Form pattern): language, allergies for warnings, and the weekly email report. */
+/** Settings (Form pattern): language, allergies for warnings, the weekly email report and the household. */
 export default function SettingsPage() {
   const { t } = useI18n();
   const s = t.settings;
@@ -165,6 +166,8 @@ export default function SettingsPage() {
           <span className="text-xs text-ink-500">{s.schedule}</span>
         </div>
       </section>
+
+      <HouseholdSection />
     </AppShell>
   );
 }

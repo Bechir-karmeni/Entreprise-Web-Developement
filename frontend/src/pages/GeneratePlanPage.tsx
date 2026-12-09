@@ -6,6 +6,8 @@ import { mealPlanApi } from "../api/mealPlanApi";
 import { nutritionApi } from "../api/nutritionApi";
 import { recipeApi } from "../api/recipeApi";
 import { fillPlan } from "../lib/mealPlan";
+import { costPerServing } from "../lib/recipeCost";
+import { formatEuro, parseEuroToCents } from "../lib/money";
 import { DEFAULT_PREFERENCES, filterRecipes, mealsFor, nextDays } from "../lib/planPreferences";
 import { useI18n } from "../i18n/useI18n";
 import type { DairyChoice, MealPlanPreferences } from "../types/mealPlan";
@@ -22,8 +24,13 @@ function errorText(error: unknown, fallback: string): string {
 }
 
 export default function GeneratePlanPage() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const g = t.generatePlan;
+  const b = t.budget;
+  const locale = language === "de" ? "de-DE" : "en-GB";
+  const [budgetText, setBudgetText] = useState("");
+  const [budgetError, setBudgetError] = useState<string | null>(null);
+  const [costSummary, setCostSummary] = useState<string | null>(null);
   const [prefs, setPrefs] = useState<MealPlanPreferences>(DEFAULT_PREFERENCES);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<"save" | "generate" | null>(null);
@@ -35,7 +42,10 @@ export default function GeneratePlanPage() {
     mealPlanApi
       .preferences()
       .then((saved) => {
-        if (!cancelled) setPrefs(saved);
+        if (!cancelled) {
+          setPrefs(saved);
+          setBudgetText(saved.dailyBudgetCents ? String(saved.dailyBudgetCents / 100).replace(".", language === "de" ? "," : ".") : "");
+        }
       })
       .catch(() => {
         // Keep the defaults when the answers cannot be loaded.
@@ -52,8 +62,21 @@ export default function GeneratePlanPage() {
     setPrefs((current) => ({ ...current, [key]: value }));
   }
 
+  /** Reads the budget field: null for empty, undefined (and an error message) when it is not a valid amount. */
+  function budgetCents(): number | null | undefined {
+    const cents = parseEuroToCents(budgetText);
+    if (cents === undefined || (cents !== null && (cents < 100 || cents > 10000))) {
+      setBudgetError(b.invalid);
+      return undefined;
+    }
+    setBudgetError(null);
+    return cents;
+  }
+
   async function saveAnswers(): Promise<MealPlanPreferences> {
-    const saved = await mealPlanApi.savePreferences(prefs);
+    const cents = budgetCents();
+    if (cents === undefined) throw new Error(b.invalid);
+    const saved = await mealPlanApi.savePreferences({ ...prefs, dailyBudgetCents: cents });
     setPrefs(saved);
     return saved;
   }
@@ -65,6 +88,7 @@ export default function GeneratePlanPage() {
       await saveAnswers();
       setNotice({ tone: "ok", text: g.saved });
     } catch (error) {
+      if (error instanceof Error && error.message === b.invalid) return;
       setNotice({ tone: "error", text: errorText(error, g.saveFailed) });
     } finally {
       setBusy(null);
@@ -75,6 +99,7 @@ export default function GeneratePlanPage() {
     setBusy("generate");
     setNotice(null);
     setPlanned(false);
+    setCostSummary(null);
     try {
       const answers = await saveAnswers();
       const days = nextDays(new Date(), PLAN_DAYS);
@@ -88,15 +113,25 @@ export default function GeneratePlanPage() {
         setNotice({ tone: "error", text: g.noRecipes });
         return;
       }
-      const slots = fillPlan(days, entries, allowed, targets, mealsFor(answers.mealsPerDay));
+      const budget = answers.dailyBudgetCents ? { dailyCents: answers.dailyBudgetCents, costOf: costPerServing } : undefined;
+      const slots = fillPlan(days, entries, allowed, targets, mealsFor(answers.mealsPerDay), budget);
       if (slots.length === 0) {
         setNotice({ tone: "ok", text: g.nothingToAdd });
         return;
       }
       await Promise.all(slots.map((slot) => mealPlanApi.set({ ...slot })));
       setNotice({ tone: "ok", text: g.done.replace("{count}", String(slots.length)) });
+      const byId = new Map(allowed.map((recipe) => [recipe.id, recipe]));
+      const priced = slots.map((slot) => costPerServing(byId.get(slot.recipeId)!)).filter((cost): cost is number => cost !== null);
+      if (priced.length > 0) {
+        const daysPlanned = new Set(slots.map((slot) => slot.date)).size;
+        const perDay = Math.round(priced.reduce((sum, cost) => sum + cost, 0) / daysPlanned);
+        const over = answers.dailyBudgetCents ? perDay > answers.dailyBudgetCents : false;
+        setCostSummary((over ? b.over : b.estimate).replace("{amount}", formatEuro(perDay, locale)));
+      }
       setPlanned(true);
     } catch (error) {
+      if (error instanceof Error && error.message === b.invalid) return;
       setNotice({ tone: "error", text: errorText(error, g.generateFailed) });
     } finally {
       setBusy(null);
@@ -146,6 +181,30 @@ export default function GeneratePlanPage() {
               </select>
             </Field>
 
+            <div>
+              <label htmlFor="plan-budget" className="text-sm font-medium">{b.label}</label>
+              <div className="mt-1 flex items-center gap-2">
+                <input
+                  id="plan-budget"
+                  inputMode="decimal"
+                  value={budgetText}
+                  placeholder={b.placeholder}
+                  onChange={(event) => {
+                    setBudgetText(event.target.value);
+                    if (budgetError) setBudgetError(null);
+                  }}
+                  onBlur={() => budgetCents()}
+                  aria-invalid={budgetError !== null}
+                  aria-describedby="plan-budget-hint"
+                  className="w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900"
+                />
+                <span className="text-sm text-ink-600">{b.perDay}</span>
+              </div>
+              <span id="plan-budget-hint" className={`mt-1 block text-xs ${budgetError ? "text-red-700" : "text-ink-500"}`}>
+                {budgetError ?? b.hint}
+              </span>
+            </div>
+
             <Field label={g.excluded} hint={g.excludedHint}>
               <input
                 type="text"
@@ -163,6 +222,7 @@ export default function GeneratePlanPage() {
               className={`mt-5 rounded-lg px-3 py-2 text-sm ${notice.tone === "ok" ? "bg-ink-100 text-brand-800" : "bg-ink-100 text-brand-700"}`}
             >
               {notice.text}
+              {costSummary && <> {costSummary}</>}
               {planned && (
                 <>
                   {" "}

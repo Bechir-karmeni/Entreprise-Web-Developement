@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { HouseholdChip } from "../components/HouseholdChip";
 import { Link } from "react-router-dom";
 import { AppShell } from "../components/AppShell";
 import { AnimatedNumber } from "../components/AnimatedNumber";
@@ -107,6 +108,7 @@ export default function FridgePage() {
 
   return (
     <AppShell title={f.title} subtitle={f.subtitle}>
+      <HouseholdChip />
       {error && (
         <p role="alert" className="alert-error">
           {error}

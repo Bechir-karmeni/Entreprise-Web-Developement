@@ -40,9 +40,11 @@ public class SmartShoppingService {
     private final ShoppingItemRepository shoppingItems;
     private final ShoppingListService shopping;
     private final FridgeService fridge;
+    private final HouseholdLookup households;
 
     public SmartShoppingService(MealPlanRepository plans, RecipeRepository recipes, ShoppingItemRepository shoppingItems,
-                                ShoppingListService shopping, FridgeService fridge) {
+                                ShoppingListService shopping, FridgeService fridge, HouseholdLookup households) {
+        this.households = households;
         this.plans = plans;
         this.recipes = recipes;
         this.shoppingItems = shoppingItems;
@@ -59,7 +61,7 @@ public class SmartShoppingService {
         if (to.isBefore(from) || to.isAfter(from.plusDays(MAX_DAYS - 1L))) {
             throw new InvalidRequestException("Choose a range of at most 14 days.");
         }
-        List<MealPlanEntry> entries = plans.findByUserIdAndPlanDateBetweenOrderByPlanDateAsc(userId, from, to);
+        List<MealPlanEntry> entries = plans.findByUserIdAndPlanDateBetweenOrderByPlanDateAsc(households.dataOwner(userId), from, to);
         if (entries.isEmpty()) {
             throw new InvalidRequestException("Plan some meals first.");
         }
@@ -68,7 +70,7 @@ public class SmartShoppingService {
         Map<UUID, Need> needs = needs(entries.stream().map(entry -> byId.get(entry.getRecipeId())).filter(Objects::nonNull).toList());
 
         List<String> fridgeNames = fridge.names(userId);
-        List<String> listed = shoppingItems.findByUserIdOrderByCreatedAtAsc(userId).stream()
+        List<String> listed = shoppingItems.findByUserIdOrderByCreatedAtAsc(households.dataOwner(userId)).stream()
                 .filter(item -> !item.isChecked())
                 .map(item -> item.getName().toLowerCase(Locale.ROOT))
                 .toList();
