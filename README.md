@@ -83,7 +83,7 @@ Free-plan limits: the service sleeps after 15 minutes without visitors (the firs
 
 ## Status
 
-Implemented: email sign-up with a confirmation code, login, password reset and Google sign-in; nutrition targets from the profile; food database (seed foods, custom foods, Open Food Facts and USDA lookups, barcode); food, water and weight logging; recipes and online recipes (TheMealDB); a 7-day meal plan generator; shopping list with prices and budget; fridge items; progress, analytics and summary pages; AI coach and analysis (Google Gemini); English and German. Each step is logged in `REPORT_NOTES.md`.
+Implemented: email sign-up with a confirmation code, login, password reset and Google sign-in; nutrition targets from the profile; food database (seed foods, custom foods, Open Food Facts and USDA lookups, barcode); food, water and weight logging; recipes and online recipes (TheMealDB); a 7-day meal plan generator; shopping list with prices and budget; fridge with expiry dates, a 30-day waste score and recipes that use soon-to-expire items first; progress, analytics and summary pages; AI coach and analysis (Google Gemini); English and German. Each step is logged in `REPORT_NOTES.md`.
 
 Optional settings:
 

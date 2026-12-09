@@ -109,6 +109,9 @@ class AssistantServiceTest {
         MealPlanPreferenceService preferences = mock(MealPlanPreferenceService.class);
         GeminiClient client = mock(GeminiClient.class);
         AnalysisCooldown cooldown = mock(AnalysisCooldown.class);
+        FridgeService fridge = mock(FridgeService.class);
+        when(fridge.useSoon(userId)).thenReturn(List.of(new com.dailytracker.nutrition.dto.FridgeItemResponse(
+                UUID.randomUUID(), "spinach", day.plusDays(1), day.minusDays(3), 1, "SOON")));
 
         TargetsResponse targets = new TargetsResponse(2151, 128, 275, 60, 30, 2.8, 1793, 2151, false, "estimate");
         List<TodayResponse.MealSummary> meals = List.of(
@@ -128,7 +131,7 @@ class AssistantServiceTest {
                 .thenReturn(List.of(new DailyTotalResponse(day.minusDays(1), new NutrientTotals(1900, 90, 220, 70, 20))));
         when(client.chat(anyString(), anyList())).thenReturn("Try the Tofu stir-fry tonight.");
 
-        AssistantService service = new AssistantService(profiles, today, foodLog, recipes, preferences, client, cooldown, clock);
+        AssistantService service = new AssistantService(profiles, today, foodLog, recipes, preferences, fridge, client, cooldown, clock);
         var answer = service.chat(userId, new AssistantChatRequest(List.of(
                 new AssistantChatRequest.Message("user", "Hi"),
                 new AssistantChatRequest.Message("assistant", "Hello!"),
@@ -147,6 +150,7 @@ class AssistantServiceTest {
                 .contains("FOOD PREFERENCES: no fish")
                 .contains("- Tofu stir-fry: 608 kcal")
                 .doesNotContain("Salmon with potatoes")
+                .contains("- spinach: expires in 1 day(s)")
                 .contains("Answer in English.");
         assertThat(turns.getValue()).extracting(GeminiClient.Turn::role).containsExactly("user", "model", "user");
         assertThat(answer.sources()).extracting(AssistantChatResponse.Source::name).containsExactly("Tofu stir-fry");

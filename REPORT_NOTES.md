@@ -482,3 +482,22 @@ Was:
 - Assistent: ein Chat-Fenster öffnet sich über einen Button auf jeder Seite und über eine Karte im Dashboard. Das Gespräch bleibt nur im Arbeitsspeicher und endet beim Abmelden.
 - Backend: POST /api/assistant/chat und GET /api/assistant/status. Vor jeder Antwort holt das Backend die nötigen Fakten (Retrieval-Augmented Generation): Profil und Ziele, das heutige Tagebuch, die letzten 7 Tage, die Vorlieben und die vier passendsten Rezepte der App. Rezepte, die nicht zu den Vorlieben passen, werden vorher entfernt. Genannte Rezepte kommen als Links zurück.
 Verifikation: mvn test 146 Tests, 0 Fehler; npx vitest run 103 von 103; npm run build bestanden; Browserlauf bei 1280 und 375 px ohne Fehler.
+
+## Step 29: Anti-food-waste fridge
+What:
+- New page "Fridge" (menu: Plan). Items have an optional "use by" date. Typing a common food fills in a typical shelf life (for example chicken 2 days, milk 5, yogurt 7; English and German names); the date on the package always wins. Quick buttons: today, in 3 days, in 1 week.
+- The list is grouped by urgency (expired, use today, use soon = 1-2 days, fresh, no date) with a coloured edge per group. Each item can be marked "Used" or "Thrown away", or removed without counting (for typos). The date can be changed in place.
+- Waste score for the last 30 days: share of finished food that was eaten, with used and thrown-away counts.
+- "Recipes that use your fridge": recipes that use soon-to-expire items come first; each card names those items.
+- The dashboard shows a "Use these soon" card when something expires within two days. The assistant now knows these items and suggests using them first.
+- The pantry photo scanner moved to the fridge page and fills in suggested dates for what it finds.
+Backend: migration V22 (expires_on, added_on, table fridge_outcomes); PATCH /api/fridge/{id}; POST /api/fridge/{id}/outcome (USED or WASTED); GET /api/fridge/stats; urgency ranking in the fridge recommendations.
+Verification: mvn test 155 tests, 0 failures (7 new); npx vitest run 107 of 107 (4 new); npm run build passed; migration applied on the local database; browser run of the whole flow at 1280 and 375 px without errors or horizontal overflow.
+
+## Schritt 29: Kühlschrank gegen Lebensmittelverschwendung
+Was:
+- Neue Seite "Kühlschrank" (Menü: Planen). Lebensmittel haben ein optionales "Verbrauchen bis"-Datum. Für bekannte Lebensmittel wird eine typische Haltbarkeit vorgeschlagen (z. B. Hähnchen 2 Tage, Milch 5, Joghurt 7; deutsche und englische Namen); das Datum auf der Packung gilt immer.
+- Die Liste ist nach Dringlichkeit gruppiert (abgelaufen, heute, bald = 1-2 Tage, frisch, ohne Datum). Jedes Lebensmittel kann als "Verbraucht" oder "Weggeworfen" markiert werden.
+- Verschwendungswert der letzten 30 Tage: Anteil der verbrauchten Lebensmittel, die gegessen wurden.
+- Rezepte mit bald ablaufenden Lebensmitteln stehen oben. Das Dashboard zeigt eine Karte "Bald verbrauchen", und der Assistent kennt diese Lebensmittel.
+Verifikation: mvn test 155 Tests, 0 Fehler; npx vitest run 107 von 107; npm run build bestanden; Browserlauf bei 1280 und 375 px ohne Fehler.

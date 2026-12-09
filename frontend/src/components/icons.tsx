@@ -266,3 +266,20 @@ export function SendIcon({ className }: IconProps) {
     </Svg>
   );
 }
+
+export function FridgeIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <rect x="6" y="3" width="12" height="18" rx="2" />
+      <path d="M6 10h12M9 6.5v1.5M9 13v2.5" />
+    </Svg>
+  );
+}
+
+export function TrashIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6" />
+    </Svg>
+  );
+}

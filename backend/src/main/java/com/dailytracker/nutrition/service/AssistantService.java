@@ -5,6 +5,7 @@ import com.dailytracker.nutrition.ai.GeminiClient;
 import com.dailytracker.nutrition.dto.AssistantChatRequest;
 import com.dailytracker.nutrition.dto.AssistantChatResponse;
 import com.dailytracker.nutrition.dto.DailyTotalResponse;
+import com.dailytracker.nutrition.dto.FridgeItemResponse;
 import com.dailytracker.nutrition.dto.MealPlanPreferences;
 import com.dailytracker.nutrition.dto.NutrientTotals;
 import com.dailytracker.nutrition.dto.ProfileResponse;
@@ -50,6 +51,7 @@ public class AssistantService {
             The CONTEXT below is retrieved from the user's own data and the app's recipe list for this question. Rules:
             - Use only the numbers and recipes in the CONTEXT. Do not invent the user's intake, targets or recipes. If the data does not answer the question, say so and suggest what to log.
             - When you suggest a meal, prefer recipes from the RECIPES list and write their names exactly as listed. Never suggest a recipe or food that conflicts with the FOOD PREFERENCES.
+            - Help avoid food waste: when items in FRIDGE, USE FIRST fit the question, suggest using them. Tell the user to check expired items before eating them.
             - Keep answers short: at most about 120 words, plain sentences, and "- " lists when listing. No tables, no headings, no markdown bold.
             - You are not a doctor. Do not diagnose, do not recommend medication or supplements. Values are estimates.
             - If the user mentions very low intake, skipping meals to lose weight fast, binge eating, pregnancy, an eating disorder or a medical condition, do not give a diet plan: recommend a doctor or a registered dietitian, kindly.
@@ -62,17 +64,20 @@ public class AssistantService {
     private final FoodLogService foodLog;
     private final RecipeService recipes;
     private final MealPlanPreferenceService preferences;
+    private final FridgeService fridge;
     private final GeminiClient client;
     private final AnalysisCooldown cooldown;
     private final Clock clock;
 
     public AssistantService(ProfileService profiles, TodayService today, FoodLogService foodLog, RecipeService recipes,
-                            MealPlanPreferenceService preferences, GeminiClient client, AnalysisCooldown cooldown, Clock clock) {
+                            MealPlanPreferenceService preferences, FridgeService fridge, GeminiClient client,
+                            AnalysisCooldown cooldown, Clock clock) {
         this.profiles = profiles;
         this.today = today;
         this.foodLog = foodLog;
         this.recipes = recipes;
         this.preferences = preferences;
+        this.fridge = fridge;
         this.client = client;
         this.cooldown = cooldown;
         this.clock = clock;
@@ -154,6 +159,18 @@ public class AssistantService {
         }
 
         text.append("\nFOOD PREFERENCES: ").append(describe(prefs)).append('\n');
+
+        List<FridgeItemResponse> soon = fridge.useSoon(userId);
+        text.append("\nFRIDGE, USE FIRST (to avoid food waste):\n");
+        if (soon.isEmpty()) {
+            text.append("- nothing expires in the next two days\n");
+        }
+        for (FridgeItemResponse item : soon) {
+            text.append("- ").append(item.name()).append(": ")
+                    .append(item.daysLeft() < 0 ? "expired " + (-item.daysLeft()) + " day(s) ago, check before eating"
+                            : item.daysLeft() == 0 ? "expires today" : "expires in " + item.daysLeft() + " day(s)")
+                    .append('\n');
+        }
 
         text.append("\nRECIPES (from the app, per serving, best matches for this question):\n");
         if (found.isEmpty()) {

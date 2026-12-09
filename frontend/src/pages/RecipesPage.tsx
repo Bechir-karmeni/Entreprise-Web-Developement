@@ -7,8 +7,7 @@ import { profileApi } from "../api/profileApi";
 import { recipeApi } from "../api/recipeApi";
 import OnlineRecipesSection from "../components/OnlineRecipesSection";
 import PromptRecommendations from "../components/PromptRecommendations";
-import FridgeCard from "../components/FridgeCard";
-import PantryScanner from "../components/PantryScanner";
+import { FridgeIcon } from "../components/icons";
 import { fitsGoal, type Goal } from "../lib/recipeFit";
 import { logRecipePortions } from "../lib/recipeTracking";
 import { useI18n } from "../i18n/useI18n";
@@ -91,8 +90,6 @@ export default function RecipesPage() {
 
   return (
     <AppShell title={t.recipes.title} subtitle={t.recipes.subtitle}>
-      <PantryScanner />
-
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t.recipes.filterLabel}>
         {filters.map((option) => {
           const active = filter === option.key;
@@ -154,9 +151,14 @@ export default function RecipesPage() {
             <CollectionsCard recipes={list} goal={goal} onSelect={setFilter} />
             <PromptRecommendations />
           </div>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <FridgeCard />
-          </div>
+          <Link to="/fridge" className="card-interactive mt-6 flex items-center gap-4 p-5">
+            <FridgeIcon className="h-8 w-8 shrink-0 text-ink-700" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-serif text-lg">{t.fridgePage.recipesLinkTitle}</span>
+              <span className="block text-sm text-ink-600">{t.fridgePage.recipesLinkText}</span>
+            </span>
+            <span className="link text-sm">{t.fridgePage.open}</span>
+          </Link>
         </>
       )}
       <div className="mt-8">

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ChangeEvent } from "react";
 import { ApiError } from "../api/http";
 import { fridgeApi } from "../api/recommendationApi";
+import { addDays, suggestShelfDays } from "../lib/shelfLife";
 import { useI18n } from "../i18n/useI18n";
 
 const MAX_SIDE = 1024;
@@ -45,7 +46,8 @@ function toBase64(blob: Blob): Promise<string> {
   });
 }
 
-export default function PantryScanner() {
+/** onAdded runs after detected items were added, so a page can reload its fridge list. */
+export default function PantryScanner({ onAdded }: { onAdded?: () => void } = {}) {
   const { t, language } = useI18n();
   const p = t.pantry;
   const [preview, setPreview] = useState<string | null>(null);
@@ -99,9 +101,11 @@ export default function PantryScanner() {
     let added = 0;
     try {
       for (const name of names) {
-        await fridgeApi.add(name);
+        const days = suggestShelfDays(name);
+        await fridgeApi.add(name, days === null ? undefined : addDays(days));
         added++;
       }
+      onAdded?.();
       setNotice({ tone: "ok", text: p.added.replace("{count}", String(added)) });
       setDetected([]);
       setPreview(null);
@@ -119,7 +123,7 @@ export default function PantryScanner() {
   const checkedCount = detected.filter((item) => item.checked && item.name.trim()).length;
 
   return (
-    <section className="card mb-4 p-5">
+    <section className="card p-5">
       <h2 className="font-serif font-normal text-lg">{p.title}</h2>
       <p className="mt-1 text-sm text-ink-500">{p.text}</p>
 

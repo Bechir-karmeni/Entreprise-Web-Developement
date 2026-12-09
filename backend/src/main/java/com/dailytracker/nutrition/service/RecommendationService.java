@@ -75,13 +75,23 @@ public class RecommendationService {
         if (items.isEmpty()) {
             throw new InvalidRequestException("Add items to your fridge first.");
         }
-        List<OwnFridgeMatch> own = recipes.list().stream()
-                .map(recipe -> new OwnFridgeMatch(recipe, countMatches(recipe, items), recipe.ingredients().size()))
+        List<String> urgent = fridge.useSoon(userId).stream().map(item -> item.name()).toList();
+        return new FridgeRecommendation(items, rankForFridge(recipes.list(), items, urgent), matchFridgeOnline(items));
+    }
+
+    /**
+     * Anti-waste ranking: recipes that use more soon-to-expire items come first, then recipes that use more
+     * fridge items overall.
+     */
+    static List<OwnFridgeMatch> rankForFridge(List<RecipeResponse> all, List<String> items, List<String> urgent) {
+        return all.stream()
+                .map(recipe -> new OwnFridgeMatch(recipe, countMatches(recipe, items), recipe.ingredients().size(),
+                        urgent.stream().filter(item -> uses(recipe, item)).toList()))
                 .filter(match -> match.matchedIngredients() > 0)
-                .sorted(Comparator.comparingInt(OwnFridgeMatch::matchedIngredients).reversed())
+                .sorted(Comparator.comparingInt((OwnFridgeMatch match) -> match.useSoon().size()).reversed()
+                        .thenComparing(Comparator.comparingInt(OwnFridgeMatch::matchedIngredients).reversed()))
                 .limit(MAX_RESULTS)
                 .toList();
-        return new FridgeRecommendation(items, own, matchFridgeOnline(items));
     }
 
     /** The filter tags and search keywords of a prompt. Tags are the six filters the app knows. */
@@ -193,13 +203,16 @@ public class RecommendationService {
     static int countMatches(RecipeResponse recipe, List<String> items) {
         int matched = 0;
         for (String item : items) {
-            boolean found = recipe.ingredients().stream()
-                    .anyMatch(ingredient -> ingredient.foodName().toLowerCase(Locale.ROOT).contains(item));
-            if (found) {
+            if (uses(recipe, item)) {
                 matched++;
             }
         }
         return matched;
+    }
+
+    static boolean uses(RecipeResponse recipe, String item) {
+        return recipe.ingredients().stream()
+                .anyMatch(ingredient -> ingredient.foodName().toLowerCase(Locale.ROOT).contains(item));
     }
 
     static boolean isVegetarian(OnlineRecipe recipe) {
