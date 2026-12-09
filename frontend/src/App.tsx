@@ -13,6 +13,7 @@ import RecipeDetailPage from "./pages/RecipeDetailPage";
 import RecipesPage from "./pages/RecipesPage";
 import ShoppingListPage from "./pages/ShoppingListPage";
 import FridgePage from "./pages/FridgePage";
+import AchievementsPage from "./pages/AchievementsPage";
 import SignUpPage from "./pages/SignUpPage";
 import TodayPage from "./pages/TodayPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
@@ -34,6 +35,7 @@ export default function App() {
       <Route path="/analytics" element={<ProtectedRoute><AnalyticsPage /></ProtectedRoute>} />
       <Route path="/shopping-list" element={<ProtectedRoute><ShoppingListPage /></ProtectedRoute>} />
       <Route path="/fridge" element={<ProtectedRoute><FridgePage /></ProtectedRoute>} />
+      <Route path="/achievements" element={<ProtectedRoute><AchievementsPage /></ProtectedRoute>} />
       <Route path="/today" element={<ProtectedRoute><TodayPage /></ProtectedRoute>} />
       <Route path="/meal-planner" element={<ProtectedRoute><MealPlannerPage /></ProtectedRoute>} />
       <Route path="/generate-plan" element={<ProtectedRoute><GeneratePlanPage /></ProtectedRoute>} />

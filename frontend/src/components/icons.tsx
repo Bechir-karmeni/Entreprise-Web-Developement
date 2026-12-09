@@ -283,3 +283,30 @@ export function TrashIcon({ className }: IconProps) {
     </Svg>
   );
 }
+
+export function MedalIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M8 3h8l-2 6h-4L8 3Z" />
+      <circle cx="12" cy="15" r="5.5" />
+      <path d="m12 12.3 0.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3.9-1.8Z" />
+    </Svg>
+  );
+}
+
+export function LeafIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14" />
+      <path d="M5 19c3-4 6-7 10-9" />
+    </Svg>
+  );
+}
+
+export function FlameIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.6 2.8-5.6 3.9-8.8 2.1 1.4 3 3.3 3 5 1-0.6 1.7-1.7 1.9-3 2.4 2 4.2 4.4 4.2 7 0 3.5-2.6 6-6.5 6Z" />
+    </Svg>
+  );
+}

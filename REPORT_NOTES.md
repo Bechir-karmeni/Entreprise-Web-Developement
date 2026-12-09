@@ -501,3 +501,20 @@ Was:
 - Verschwendungswert der letzten 30 Tage: Anteil der verbrauchten Lebensmittel, die gegessen wurden.
 - Rezepte mit bald ablaufenden Lebensmitteln stehen oben. Das Dashboard zeigt eine Karte "Bald verbrauchen", und der Assistent kennt diese Lebensmittel.
 Verifikation: mvn test 155 Tests, 0 Fehler; npx vitest run 107 von 107; npm run build bestanden; Browserlauf bei 1280 und 375 px ohne Fehler.
+
+## Step 30: Gamification (XP, levels, weekly challenges, badges)
+What:
+- New page "Achievements" (menu: Insights) and a level card on the dashboard.
+- XP for healthy habits, calculated from data the app already has: logging food (+10), all three main meals (+10), water goal (+10), protein target (+10), calories within ±10 % of the target (+15), 5 portions of vegetables and fruit (+10, one portion = 80 g of foods in the VEGETABLE or FRUIT category), a fridge item used (+5), a weekly challenge (+50), a badge (+25). Eating far less than the target never earns XP.
+- Eight levels with food names (Seedling, Sprout, Sapling, Home cook, Line cook, Chef, Head chef, Master chef), shown as a path.
+- Five weekly challenges (Monday to Sunday): 5 a day, hydration week, protein week, log every meal, zero waste week (3 fridge items used and nothing thrown away). A challenge shows "missed" only when it can no longer be completed.
+- Twelve badges drawn as stamps (first bite, 7- and 30-day streaks, early bird, well watered, protein pro, bullseye, garden plate, fiber fan, zero waste, fridge hero, challenger), with progress for the ones still to earn. A message celebrates a new badge once.
+Backend: GET /api/gamification; migration V23 (user_badges, so an earned date never changes); XP, levels and challenges are calculated, not stored.
+Verification: mvn test 165 tests, 0 failures (10 new); npx vitest run 107 of 107; npm run build passed; browser run in English and German at 1280 and 375 px without errors.
+
+## Schritt 30: Gamification (XP, Level, Wochen-Challenges, Abzeichen)
+Was:
+- Neue Seite "Erfolge" und eine Level-Karte im Dashboard.
+- XP für gesunde Gewohnheiten aus vorhandenen Daten (Erfassen, Wasser, Eiweiß, Kalorien im Zielbereich ±10 %, 5 Portionen Obst und Gemüse, verbrauchte Kühlschrank-Lebensmittel, Challenges, Abzeichen). Weniger zu essen als das Ziel bringt nie XP.
+- Acht Level mit Küchen-Namen, fünf Wochen-Challenges (5 am Tag, Trinkwoche, Eiweißwoche, jede Mahlzeit erfassen, Woche ohne Verschwendung) und zwölf Abzeichen als Stempel. Neue Abzeichen werden einmal gefeiert.
+Verifikation: mvn test 165 Tests, 0 Fehler; npx vitest run 107 von 107; npm run build bestanden; Browserlauf auf Englisch und Deutsch bei 1280 und 375 px ohne Fehler.

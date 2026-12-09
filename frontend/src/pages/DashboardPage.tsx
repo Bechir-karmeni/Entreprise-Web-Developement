@@ -15,7 +15,7 @@ import { profileApi } from "../api/profileApi";
 import { ProfileForm } from "../components/ProfileForm";
 import { WaterCard } from "../components/WaterCard";
 import { UseSoonCard } from "../components/UseSoonCard";
-import ProgressSummaryCard from "../components/ProgressSummaryCard";
+import { LevelCard } from "../components/LevelCard";
 import { useAuth } from "../auth/useAuth";
 import { useFoodLogChanged } from "../lib/foodEvents";
 import { useI18n } from "../i18n/useI18n";
@@ -220,7 +220,7 @@ function ReadyView({
         <div className="space-y-4 lg:col-span-4">
           <UseSoonCard />
           <WaterCard date={localDateIso(today)} goalLiters={targets.waterLiters} />
-          <ProgressSummaryCard />
+          <LevelCard />
         </div>
       </div>
 

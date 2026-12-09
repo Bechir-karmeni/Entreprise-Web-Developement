@@ -48,4 +48,5 @@ public class FridgeOutcome {
 
     public UUID getId() { return id; }
     public Kind getOutcome() { return outcome; }
+    public LocalDate getRecordedOn() { return recordedOn; }
 }
