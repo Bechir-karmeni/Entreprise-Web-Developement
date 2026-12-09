@@ -9,7 +9,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
 
-/** Per-user settings: interface language and the day the lunch tip was closed. */
+/** Per-user settings: language, the day the lunch tip was closed, allergies and the weekly report. */
 @Entity
 @Table(name = "user_preferences")
 public class UserPreference {
@@ -23,6 +23,13 @@ public class UserPreference {
 
     @Column(name = "lunch_tip_dismissed_on")
     private LocalDate lunchTipDismissedOn;
+
+    /** Comma-separated allergen names (see Allergen), empty when none. */
+    @Column(nullable = false, length = 200)
+    private String allergens = "";
+
+    @Column(name = "weekly_report", nullable = false)
+    private boolean weeklyReport;
 
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
@@ -40,6 +47,18 @@ public class UserPreference {
     public UUID getUserId() { return userId; }
     public String getLanguage() { return language; }
     public LocalDate getLunchTipDismissedOn() { return lunchTipDismissedOn; }
+    public String getAllergens() { return allergens; }
+    public boolean isWeeklyReport() { return weeklyReport; }
+
+    public void setAllergens(String allergens) {
+        this.allergens = allergens;
+        this.updatedAt = Instant.now();
+    }
+
+    public void setWeeklyReport(boolean weeklyReport) {
+        this.weeklyReport = weeklyReport;
+        this.updatedAt = Instant.now();
+    }
 
     public void setLanguage(String language) {
         this.language = language;

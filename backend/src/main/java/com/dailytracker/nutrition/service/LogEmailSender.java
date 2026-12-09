@@ -34,4 +34,10 @@ public class LogEmailSender implements EmailSender {
     public void sendWelcome(String to, String firstName) {
         log.info("DEVELOPMENT ONLY - welcome email not sent to {}", to);
     }
+
+    @Override
+    public void sendWeeklyReport(String to, String firstName, String language, com.dailytracker.nutrition.dto.WeeklyReport report) {
+        log.info("DEVELOPMENT ONLY - weekly report not sent to {}: {} days logged, {} XP, tip: {}",
+                to, report.daysLogged(), report.xpEarned(), report.tip());
+    }
 }

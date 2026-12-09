@@ -37,7 +37,7 @@ class GamificationServiceTest {
     private static GamificationService.Day day(LocalDate date, boolean logged, boolean water, boolean protein, boolean fiveADay,
                                                int fridgeUsed, int fridgeWasted) {
         return new GamificationService.Day(date, logged, logged, logged, water, protein, false, false, fiveADay,
-                fiveADay ? 5 : 0, fridgeUsed, fridgeWasted);
+                fiveADay ? 5 : 0, fridgeUsed, fridgeWasted, logged ? 1800 : 0);
     }
 
     private static FoodLogEntry entry(MealType meal, int kcal, double protein, String unit, double amount, UUID foodId) {
@@ -46,7 +46,7 @@ class GamificationServiceTest {
 
     @Test
     void dayXpAddsEveryRuleThatWasMet() {
-        GamificationService.Day perfect = new GamificationService.Day(TODAY, true, true, true, true, true, true, true, true, 6, 2, 0);
+        GamificationService.Day perfect = new GamificationService.Day(TODAY, true, true, true, true, true, true, true, true, 6, 2, 0, 2000);
         assertThat(GamificationService.dayXp(perfect)).isEqualTo(10 + 10 + 10 + 10 + 15 + 10 + 2 * 5);
         assertThat(GamificationService.dayXp(day(TODAY, false, false, false, false, 0, 0))).isZero();
     }

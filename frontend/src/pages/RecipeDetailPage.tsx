@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AllergyWarning } from "../components/AllergyWarning";
 import { Link, useParams } from "react-router-dom";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
@@ -123,6 +124,7 @@ export default function RecipeDetailPage() {
 
       {!recipe && !loadError && <p className="mt-4 text-sm text-ink-600">{t.common.loading}</p>}
 
+      {recipe && <AllergyWarning allergens={recipe.allergens} known={recipe.allergensKnown} className="mb-2" />}
       {recipe && (
         <div className="mt-4 grid gap-4 lg:grid-cols-3">
           <div className="space-y-4 lg:col-span-2">

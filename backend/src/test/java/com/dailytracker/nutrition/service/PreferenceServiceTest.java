@@ -40,7 +40,7 @@ class PreferenceServiceTest {
         when(repository.findById(USER)).thenReturn(Optional.of(saved));
         when(repository.save(any(UserPreference.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        PreferencesResponse response = new PreferenceService(repository).update(USER, new PreferencesRequest("de", null));
+        PreferencesResponse response = new PreferenceService(repository).update(USER, new PreferencesRequest("de", null, null, null));
 
         assertEquals("de", response.language());
         assertEquals(LocalDate.of(2026, 12, 1), response.lunchTipDismissedOn());

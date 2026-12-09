@@ -6,6 +6,10 @@ export interface Preferences {
   language: Language;
   /** Day (YYYY-MM-DD) on which the lunch tip was closed, or null. */
   lunchTipDismissedOn: string | null;
+  /** Allergen names (for example MILK) the user wants warnings for. */
+  allergens: string[];
+  /** Weekly email report every Monday (opt-in). */
+  weeklyReport: boolean;
 }
 
 export const preferencesApi = {

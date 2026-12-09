@@ -19,6 +19,7 @@ import {
   FridgeIcon,
   GridIcon,
   LogoutIcon,
+  SettingsIcon,
   MedalIcon,
   MenuIcon,
   PlusIcon,
@@ -137,7 +138,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
           <NavGroups t={t} isActive={isActive} variant="sidebar" />
         </nav>
         <div className="border-t border-ink-900/15 p-3 xl:p-4">
-          <UserBlock name={user?.firstName ?? ""} email={user?.email ?? ""} onLogout={handleLogout} logoutLabel={t.common.logout} compact />
+          <UserBlock name={user?.firstName ?? ""} email={user?.email ?? ""} onLogout={handleLogout} logoutLabel={t.common.logout} settingsLabel={t.settings.title} compact />
         </div>
       </aside>
 
@@ -199,7 +200,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
           <NavGroups t={t} isActive={isActive} variant="drawer" onNavigate={() => setMenuOpen(false)} />
           <div className="mt-6 space-y-4 border-t border-line pt-6">
             <LanguageSwitcher />
-            <UserBlock name={user?.firstName ?? ""} email={user?.email ?? ""} onLogout={handleLogout} logoutLabel={t.common.logout} />
+            <UserBlock name={user?.firstName ?? ""} email={user?.email ?? ""} onLogout={handleLogout} logoutLabel={t.common.logout} settingsLabel={t.settings.title} />
           </div>
         </MenuDrawer>
       )}
@@ -276,7 +277,7 @@ function TabLink({ item, label, active }: { item: NavItem; label: string; active
   );
 }
 
-function UserBlock({ name, email, onLogout, logoutLabel, compact = false }: { name: string; email: string; onLogout: () => void; logoutLabel: string; compact?: boolean }) {
+function UserBlock({ name, email, onLogout, logoutLabel, settingsLabel, compact = false }: { name: string; email: string; onLogout: () => void; logoutLabel: string; settingsLabel: string; compact?: boolean }) {
   const initial = name.charAt(0).toUpperCase() || "?";
   return (
     <div className={`flex items-center gap-3 ${compact ? "justify-center xl:justify-start" : ""}`}>
@@ -287,6 +288,9 @@ function UserBlock({ name, email, onLogout, logoutLabel, compact = false }: { na
         <p className="truncate text-sm font-medium">{name}</p>
         <p className="truncate text-xs text-ink-500">{email}</p>
       </div>
+      <Link to="/settings" className={`icon-btn ${compact ? "max-xl:hidden" : ""}`} aria-label={settingsLabel} title={settingsLabel}>
+        <SettingsIcon />
+      </Link>
       <button type="button" onClick={onLogout} className={`icon-btn ${compact ? "max-xl:hidden" : ""}`} aria-label={logoutLabel} title={logoutLabel}>
         <LogoutIcon />
       </button>

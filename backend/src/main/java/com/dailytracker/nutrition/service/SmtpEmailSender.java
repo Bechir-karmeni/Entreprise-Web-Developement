@@ -1,5 +1,6 @@
 package com.dailytracker.nutrition.service;
 
+import com.dailytracker.nutrition.dto.WeeklyReport;
 import com.dailytracker.nutrition.exception.ExternalServiceUnavailableException;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
@@ -134,6 +135,52 @@ public class SmtpEmailSender implements EmailSender {
         }
     }
 
+    @Override
+    public void sendWeeklyReport(String to, String firstName, String language, WeeklyReport report) {
+        boolean de = "de".equals(language);
+        String range = report.from() + " – " + report.to();
+        List<String[]> rows = List.of(
+                new String[] {de ? "Tage mit Einträgen" : "Days logged", report.daysLogged() + " / 7"},
+                new String[] {de ? "Ø Kalorien (erfasste Tage)" : "Average calories (logged days)",
+                        report.averageCalories() + " / " + report.calorieTarget() + " kcal"},
+                new String[] {de ? "Tage im Kalorienziel (±10 %)" : "Days within ±10 % of target", String.valueOf(report.daysOnTarget())},
+                new String[] {de ? "Tage mit Eiweißziel" : "Days with protein target", String.valueOf(report.proteinDays())},
+                new String[] {de ? "Tage mit Wasserziel" : "Days with water goal", String.valueOf(report.waterDays())},
+                new String[] {de ? "Tage mit 5 am Tag" : "Days with 5 a day", String.valueOf(report.fiveADayDays())},
+                new String[] {de ? "Kühlschrank: verbraucht / weggeworfen" : "Fridge: used / thrown away",
+                        report.fridgeUsed() + " / " + report.fridgeWasted()},
+                new String[] {de ? "Verdiente XP" : "XP earned", "+" + report.xpEarned()});
+        StringBuilder text = new StringBuilder((de ? "Hallo " : "Hi ") + firstName + ",\n\n")
+                .append(de ? "deine Woche " : "your week ").append(range).append(":\n\n");
+        StringBuilder table = new StringBuilder("<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-top:2px solid #1b1915;margin:0 0 16px;\">");
+        for (String[] row : rows) {
+            text.append("- ").append(row[0]).append(": ").append(row[1]).append('\n');
+            table.append("<tr><td style=\"padding:9px 0;border-bottom:1px solid #e5e1d8;font-size:14px;color:#4b5563;\">").append(esc(row[0]))
+                 .append("</td><td align=\"right\" style=\"padding:9px 0;border-bottom:1px solid #e5e1d8;font-size:15px;font-weight:bold;color:#111827;\">")
+                 .append(esc(row[1])).append("</td></tr>");
+        }
+        table.append("</table>");
+        if (!report.badgesEarned().isEmpty()) {
+            String badges = String.join(", ", report.badgesEarned());
+            text.append(de ? "\nNeue Abzeichen: " : "\nNew badges: ").append(badges).append('\n');
+            table.append("<p style=\"font-size:14px;color:#111827;margin:0 0 12px;\"><strong>")
+                 .append(de ? "Neue Abzeichen: " : "New badges: ").append("</strong>").append(esc(badges)).append("</p>");
+        }
+        text.append(de ? "\nTipp für diese Woche: " : "\nTip for this week: ").append(report.tip())
+            .append("\n\n").append(de ? "NutriDay öffnen: " : "Open NutriDay: ").append(frontendUrl)
+            .append(de ? "\n\nDu kannst den Wochenbericht in den Einstellungen abbestellen.\n\nNutriDay"
+                    : "\n\nYou can turn the weekly report off in Settings.\n\nNutriDay");
+        table.append("<div style=\"background:#f7ede6;border-left:4px solid #b4522d;padding:12px 14px;font-size:14px;line-height:1.5;color:#1f2937;\">")
+             .append("<strong>").append(de ? "Tipp für diese Woche: " : "Tip for this week: ").append("</strong>")
+             .append(esc(report.tip())).append("</div>");
+        String html = html(firstName, de ? "Deine Woche mit NutriDay" : "Your week with NutriDay",
+                (de ? "So lief deine Woche " : "Here is how your week went, ") + range + ".", null, null,
+                de ? "NutriDay öffnen" : "Open NutriDay", frontendUrl + "/achievements",
+                de ? "Du kannst den Wochenbericht in den Einstellungen abbestellen." : "You can turn the weekly report off in Settings.",
+                table.toString());
+        send(to, de ? "Dein NutriDay-Wochenbericht" : "Your NutriDay weekly report", text.toString(), html);
+    }
+
     private String welcomeHtml(String firstName) {
         return "<!doctype html><html><body style=\"margin:0;padding:0;background:#f3f6f4;font-family:Arial,Helvetica,sans-serif;color:#1f2937;\">"
                 + "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"background:#f3f6f4;padding:24px 12px;\"><tr><td align=\"center\">"
@@ -189,12 +236,12 @@ public class SmtpEmailSender implements EmailSender {
                 + (code != null ? "Code: " + code + "\n" + codeNote + "\n\n" : "")
                 + (link != null ? buttonText + ": " + link + "\n\n" : "")
                 + footerNote + "\n\nNutriDay";
-        String html = html(firstName, heading, intro, code, codeNote, buttonText, link, footerNote);
+        String html = html(firstName, heading, intro, code, codeNote, buttonText, link, footerNote, null);
         send(to, subject, text, html);
     }
 
     private String html(String firstName, String heading, String intro, String code, String codeNote,
-                        String buttonText, String link, String footerNote) {
+                        String buttonText, String link, String footerNote, String extraHtml) {
         StringBuilder b = new StringBuilder();
         b.append("<!doctype html><html><body style=\"margin:0;padding:0;background:#f3f6f4;font-family:Arial,Helvetica,sans-serif;color:#1f2937;\">")
          .append("<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"background:#f3f6f4;padding:24px 12px;\"><tr><td align=\"center\">")
@@ -208,6 +255,9 @@ public class SmtpEmailSender implements EmailSender {
          .append("<p style=\"font-size:15px;line-height:1.5;color:#4b5563;margin:0 0 6px;text-align:left;\">Hi ").append(esc(firstName)).append(",</p>")
          .append("<p style=\"font-size:15px;line-height:1.5;color:#4b5563;margin:0 0 20px;text-align:left;\">").append(esc(intro)).append("</p>")
          .append("</td></tr>");
+        if (extraHtml != null) {
+            b.append("<tr><td style=\"padding:0 40px;\">").append(extraHtml).append("</td></tr>");
+        }
         if (code != null) {
             b.append("<tr><td style=\"padding:0 40px;\">")
              .append("<div style=\"background:#d1f4ea;border-radius:10px;padding:20px 8px;text-align:center;font-size:36px;font-weight:bold;letter-spacing:8px;color:#0f172a;\">")
@@ -217,7 +267,7 @@ public class SmtpEmailSender implements EmailSender {
         }
         if (buttonText != null && link != null) {
             b.append("<tr><td align=\"center\" style=\"padding:24px 40px 8px;\">")
-             .append("<p style=\"font-size:14px;color:#374151;margin:0 0 14px;\">Or click the button below to continue.</p>")
+             .append(code != null ? "<p style=\"font-size:14px;color:#374151;margin:0 0 14px;\">Or click the button below to continue.</p>" : "")
              .append("<a href=\"").append(esc(link)).append("\" style=\"display:inline-block;background:#00613f;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 28px;border-radius:8px;\">")
              .append(esc(buttonText)).append("</a>")
              .append("</td></tr>");

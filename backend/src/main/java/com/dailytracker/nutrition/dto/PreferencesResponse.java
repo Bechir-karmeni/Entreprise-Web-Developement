@@ -1,6 +1,9 @@
 package com.dailytracker.nutrition.dto;
 
-import java.time.LocalDate;
+import com.dailytracker.nutrition.food.Allergen;
 
-public record PreferencesResponse(String language, LocalDate lunchTipDismissedOn) {
+import java.time.LocalDate;
+import java.util.List;
+
+public record PreferencesResponse(String language, LocalDate lunchTipDismissedOn, List<Allergen> allergens, boolean weeklyReport) {
 }

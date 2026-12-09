@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { AllergyWarning } from "./AllergyWarning";
 import { useEffect, useState } from "react";
 import { ApiError } from "../api/http";
 import { foodApi } from "../api/foodApi";
@@ -304,6 +305,7 @@ export function MealLogDialog({ onClose, initialMeal }: { onClose: () => void; i
                     >
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-semibold">{food.name}</p>
+                        <AllergyWarning allergens={food.allergens} known={food.allergensKnown} className="mt-1" />
                         <p className="text-xs text-ink-500">
                           {t.mealLog.standardPortion.replace("{amount}", String(food.servingSize)).replace("{unit}", food.servingUnit)}
                         </p>

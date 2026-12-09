@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { AllergyWarning } from "../components/AllergyWarning";
 import { SearchIcon } from "../components/icons";
 import { AppShell } from "../components/AppShell";
 import { QuickAddFoodDialog } from "../components/QuickAddFoodDialog";
@@ -733,6 +734,7 @@ function FoodRow({
             <span className="font-mono text-xs text-ink-700">C {food.carbsGrams} g</span>
             <span className="font-mono text-xs text-ink-700">F {food.fatGrams} g</span>
           </div>
+          <AllergyWarning allergens={food.allergens} known={food.allergensKnown} className="mt-2" />
           {!food.allergensKnown && <p className="mt-1 text-xs text-accent-700">{t.food.allergensUnknown}</p>}
           {food.allergensKnown && food.allergens.length > 0 && (
             <p className="mt-1 text-xs text-red-700">

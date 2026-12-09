@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AllergyWarning } from "../components/AllergyWarning";
 import { PageSkeleton } from "../components/PageSkeleton";
 import { Link } from "react-router-dom";
 import { AppShell } from "../components/AppShell";
@@ -181,6 +182,7 @@ function RecipeCard({ recipe, busy, onTrack }: { recipe: Recipe; busy: boolean; 
         ))}
       </div>
       <h3 className="font-serif mt-3 font-normal text-lg">{recipe.name}</h3>
+      <AllergyWarning allergens={recipe.allergens} known={recipe.allergensKnown} className="mt-1 self-start" />
       <p className="mt-1 text-sm text-ink-500">{recipe.description}</p>
 
       <dl className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-ink-50 p-3 text-center text-sm">

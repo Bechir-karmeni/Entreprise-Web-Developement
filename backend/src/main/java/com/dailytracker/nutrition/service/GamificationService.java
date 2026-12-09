@@ -86,7 +86,7 @@ public class GamificationService {
 
     /** What happened on one day, reduced to the facts the rules need. */
     record Day(LocalDate date, boolean logged, boolean allMeals, boolean breakfast, boolean water, boolean protein,
-               boolean onTarget, boolean fiber, boolean fiveADay, double portions, int fridgeUsed, int fridgeWasted) {
+               boolean onTarget, boolean fiber, boolean fiveADay, double portions, int fridgeUsed, int fridgeWasted, int calories) {
     }
 
     /** Targets the rules compare against. Zero means "no target" (profile not set up), so that rule never counts. */
@@ -132,7 +132,24 @@ public class GamificationService {
                 challenges, badgeList, newlyEarned);
     }
 
-    private Goals goals(UUID userId) {
+    /** The day facts for a date range, with the user's current targets. Used by the weekly report. */
+    List<Day> daysFor(UUID userId, LocalDate from, LocalDate to) {
+        return days(userId, from, to, goals(userId));
+    }
+
+    /** Keys of the badges first earned between the two dates (inclusive). */
+    List<String> badgesEarnedBetween(UUID userId, LocalDate from, LocalDate to) {
+        return badges.findByUserId(userId).stream()
+                .filter(badge -> !badge.getEarnedOn().isBefore(from) && !badge.getEarnedOn().isAfter(to))
+                .map(UserBadge::getBadgeKey)
+                .toList();
+    }
+
+    int calorieTarget(UUID userId) {
+        return goals(userId).calories();
+    }
+
+    Goals goals(UUID userId) {
         try {
             return Goals.of(profiles.getTargets(userId));
         } catch (ResourceNotFoundException noProfile) {
@@ -175,7 +192,7 @@ public class GamificationService {
                 goals.protein() > 0 && protein >= goals.protein(),
                 logged && goals.calories() > 0 && Math.abs(calories - goals.calories()) <= goals.calories() * 0.1,
                 goals.fiber() > 0 && fiber >= goals.fiber(),
-                portions >= 5, portions, fridgeUsed, fridgeWasted);
+                portions >= 5, portions, fridgeUsed, fridgeWasted, calories);
     }
 
     /** Vegetables and fruit only: 80 g is one portion; other units count one portion per entry. */
