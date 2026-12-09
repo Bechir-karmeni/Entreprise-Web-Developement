@@ -518,3 +518,14 @@ Was:
 - XP für gesunde Gewohnheiten aus vorhandenen Daten (Erfassen, Wasser, Eiweiß, Kalorien im Zielbereich ±10 %, 5 Portionen Obst und Gemüse, verbrauchte Kühlschrank-Lebensmittel, Challenges, Abzeichen). Weniger zu essen als das Ziel bringt nie XP.
 - Acht Level mit Küchen-Namen, fünf Wochen-Challenges (5 am Tag, Trinkwoche, Eiweißwoche, jede Mahlzeit erfassen, Woche ohne Verschwendung) und zwölf Abzeichen als Stempel. Neue Abzeichen werden einmal gefeiert.
 Verifikation: mvn test 165 Tests, 0 Fehler; npx vitest run 107 von 107; npm run build bestanden; Browserlauf auf Englisch und Deutsch bei 1280 und 375 px ohne Fehler.
+
+## Step 31: Feature batch 1 (settings, allergies, weekly report, seasonal calendar, eating out, smart shopping)
+What:
+- Settings page (gear next to logout): language, allergies, weekly report switch with a preview of the last 7 days and "send me the report now".
+- Allergy warnings: a red "Contains your allergy" note on foods in search and in the log window, on recipe cards and recipe pages (wheat and gluten count together). Foods without allergen data get a softer "check the label" note.
+- Weekly email report (opt-in): every Monday 8:00 Berlin time, in the user's language: days logged, average calories, days on target, protein, water, 5 a day, fridge used / thrown away, XP and new badges, plus one tip for the weakest area. Tips never suggest eating less (tested).
+- In season: regional fruit and vegetables in Germany for each month, "new" for produce that starts that month, "add to list", and the app's recipes that use them.
+- Eating out: a third tab in the log window with 29 common dishes (pizza, döner, sushi, currywurst, drinks...) in small / regular / large; values are labelled as estimates. A test checks that each dish's macros add up to its calories within 20 %.
+- Smart shopping list: "Add to shopping list" in the meal plan now runs on the server: one serving per planned meal, added up per food, skipping what is in the fridge and what is already on the list.
+Backend: migration V24 (allergens, weekly_report), scheduling, GET /api/reports/weekly, POST /api/reports/weekly/send, POST /api/shopping-items/from-plan.
+Verification: mvn test 170 tests, 0 failures; npx vitest run 115 of 115; npm run build passed; weekly email checked through a local fake Brevo server; browser runs at 1280 and 375 px without errors.

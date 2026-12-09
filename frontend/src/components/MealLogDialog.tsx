@@ -8,6 +8,7 @@ import { useI18n } from "../i18n/useI18n";
 import { MEAL_ORDER, defaultMealFor, localDateIso, parseAmount } from "../lib/foodLog";
 import { notifyFoodLogChanged } from "../lib/foodEvents";
 import { QuickEntryPanel } from "./QuickEntryPanel";
+import { EatingOutPanel } from "./EatingOutPanel";
 import { useToast } from "./Toaster";
 import type { DayLog, FoodItem, MealType } from "../types/food";
 import type { TargetsResponse } from "../types/nutrition";
@@ -47,7 +48,7 @@ export function MealLogDialog({ onClose, initialMeal }: { onClose: () => void; i
   const [targets, setTargets] = useState<TargetsResponse | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [mode, setMode] = useState<"database" | "quick">("database");
+  const [mode, setMode] = useState<"database" | "quick" | "eatingOut">("database");
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -238,6 +239,16 @@ export function MealLogDialog({ onClose, initialMeal }: { onClose: () => void; i
             >
               {t.mealLog.methodQuick}
             </button>
+            <button
+              type="button"
+              aria-pressed={mode === "eatingOut"}
+              onClick={() => setMode("eatingOut")}
+              className={`rounded-lg px-3 py-2 text-sm font-semibold ${
+                mode === "eatingOut" ? "bg-ink-900 text-white" : "bg-ink-100 text-ink-700 hover:bg-ink-200"
+              }`}
+            >
+              {t.eatingOut.tab}
+            </button>
           </div>
 
           {mode === "database" && (
@@ -279,6 +290,7 @@ export function MealLogDialog({ onClose, initialMeal }: { onClose: () => void; i
         </div>
 
         {mode === "quick" && <QuickEntryPanel meal={meal} onClose={onClose} />}
+        {mode === "eatingOut" && <EatingOutPanel meal={meal} onClose={onClose} />}
 
         {mode === "database" && (
         <>

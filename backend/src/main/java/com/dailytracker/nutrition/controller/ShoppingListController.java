@@ -1,5 +1,10 @@
 package com.dailytracker.nutrition.controller;
 
+import com.dailytracker.nutrition.dto.SmartShoppingResponse;
+import com.dailytracker.nutrition.service.SmartShoppingService;
+import org.springframework.web.bind.annotation.RequestParam;
+import java.time.LocalDate;
+
 import com.dailytracker.nutrition.dto.ShoppingItemCategoryRequest;
 import com.dailytracker.nutrition.dto.ShoppingItemPatch;
 import com.dailytracker.nutrition.dto.ShoppingItemPriceRequest;
@@ -30,15 +35,25 @@ public class ShoppingListController {
 
     private final ShoppingListService shoppingListService;
     private final ShoppingPriceService shoppingPriceService;
+    private final SmartShoppingService smart;
 
-    public ShoppingListController(ShoppingListService shoppingListService, ShoppingPriceService shoppingPriceService) {
+    public ShoppingListController(ShoppingListService shoppingListService, ShoppingPriceService shoppingPriceService,
+                                  SmartShoppingService smart) {
         this.shoppingListService = shoppingListService;
         this.shoppingPriceService = shoppingPriceService;
+        this.smart = smart;
     }
 
     @GetMapping("/{id}/prices")
     public List<PriceOffer> prices(@AuthenticationPrincipal UUID userId, @PathVariable UUID id) {
         return shoppingPriceService.offers(userId, id);
+    }
+
+    /** Adds the ingredients of the meals planned between two dates, minus fridge items and items already listed. */
+    @PostMapping("/from-plan")
+    public SmartShoppingResponse fromPlan(@AuthenticationPrincipal UUID userId,
+                                          @RequestParam LocalDate from, @RequestParam LocalDate to) {
+        return smart.fromPlan(userId, from, to);
     }
 
     @GetMapping

@@ -18,6 +18,7 @@ import {
   CloseIcon,
   FridgeIcon,
   GridIcon,
+  LeafIcon,
   LogoutIcon,
   SettingsIcon,
   MedalIcon,
@@ -29,7 +30,7 @@ import {
 import { useAuth } from "../auth/useAuth";
 import { useI18n } from "../i18n/useI18n";
 
-type NavKey = "dashboard" | "today" | "mealPlanner" | "foodTracking" | "recipes" | "fridge" | "shoppingList" | "progress" | "analytics" | "achievements";
+type NavKey = "dashboard" | "today" | "mealPlanner" | "foodTracking" | "recipes" | "fridge" | "seasonal" | "shoppingList" | "progress" | "analytics" | "achievements";
 type GroupKey = "daily" | "plan" | "insights";
 
 interface NavItem {
@@ -53,6 +54,7 @@ const NAV_GROUPS: { key: GroupKey; items: NavItem[] }[] = [
       { key: "mealPlanner", href: "/meal-planner", icon: CalendarIcon },
       { key: "recipes", href: "/recipes", icon: BookIcon },
       { key: "fridge", href: "/fridge", icon: FridgeIcon },
+      { key: "seasonal", href: "/seasonal", icon: LeafIcon },
       { key: "shoppingList", href: "/shopping-list", icon: CartIcon },
     ],
   },

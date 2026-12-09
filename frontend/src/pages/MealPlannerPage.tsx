@@ -137,20 +137,18 @@ export default function MealPlannerPage() {
   }
 
   async function addPlanToShopping() {
-    const needs = shoppingFromPlan(entries ?? [], recipesById);
-    if (needs.length === 0) {
+    if ((entries ?? []).length === 0) {
       setNotice({ tone: "error", text: t.mealPlanner.shoppingNothing });
       return;
     }
     setBusy(true);
     setNotice(null);
     try {
-      await Promise.all(
-        needs.map((need) =>
-          shoppingApi.add({ name: need.name.slice(0, 100), quantity: `${need.grams} g`, category: "OTHER" }),
-        ),
-      );
-      setNotice({ tone: "ok", text: t.mealPlanner.shoppingAdded.replace("{count}", String(needs.length)) });
+      const result = await shoppingApi.fromPlan(days[0], days[days.length - 1]);
+      const parts = [t.mealPlanner.shoppingAdded.replace("{count}", String(result.added.length))];
+      if (result.inFridge.length > 0) parts.push(t.mealPlanner.shoppingInFridge.replace("{list}", result.inFridge.join(", ")));
+      if (result.alreadyListed.length > 0) parts.push(t.mealPlanner.shoppingAlreadyListed.replace("{count}", String(result.alreadyListed.length)));
+      setNotice({ tone: "ok", text: parts.join(" ") });
     } catch (error) {
       setNotice({ tone: "error", text: errorText(error, t.common.genericError) });
     } finally {

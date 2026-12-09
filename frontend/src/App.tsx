@@ -15,6 +15,7 @@ import ShoppingListPage from "./pages/ShoppingListPage";
 import FridgePage from "./pages/FridgePage";
 import AchievementsPage from "./pages/AchievementsPage";
 import SettingsPage from "./pages/SettingsPage";
+import SeasonalPage from "./pages/SeasonalPage";
 import SignUpPage from "./pages/SignUpPage";
 import TodayPage from "./pages/TodayPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
@@ -38,6 +39,7 @@ export default function App() {
       <Route path="/fridge" element={<ProtectedRoute><FridgePage /></ProtectedRoute>} />
       <Route path="/achievements" element={<ProtectedRoute><AchievementsPage /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+      <Route path="/seasonal" element={<ProtectedRoute><SeasonalPage /></ProtectedRoute>} />
       <Route path="/today" element={<ProtectedRoute><TodayPage /></ProtectedRoute>} />
       <Route path="/meal-planner" element={<ProtectedRoute><MealPlannerPage /></ProtectedRoute>} />
       <Route path="/generate-plan" element={<ProtectedRoute><GeneratePlanPage /></ProtectedRoute>} />

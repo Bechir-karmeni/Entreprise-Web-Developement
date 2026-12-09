@@ -5,6 +5,12 @@ export const shoppingApi = {
   list: () => authedRequest<ShoppingItem[]>("/shopping-items"),
   prices: (id: string) => authedRequest<PriceOffer[]>(`/shopping-items/${id}/prices`),
   add: (input: ShoppingItemInput) => authedRequest<ShoppingItem>("/shopping-items", { method: "POST", body: input }),
+  /** Ingredients of the meals planned in the range, minus fridge items and items already on the list. */
+  fromPlan: (from: string, to: string) =>
+    authedRequest<{ added: ShoppingItem[]; inFridge: string[]; alreadyListed: string[] }>(
+      `/shopping-items/from-plan?from=${from}&to=${to}`,
+      { method: "POST" },
+    ),
   setChecked: (id: string, checked: boolean) =>
     authedRequest<ShoppingItem>(`/shopping-items/${id}`, { method: "PATCH", body: { checked } }),
   setCategory: (id: string, category: ShoppingCategory) =>
