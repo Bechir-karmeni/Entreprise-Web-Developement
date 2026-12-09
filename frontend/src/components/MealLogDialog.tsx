@@ -9,6 +9,8 @@ import { MEAL_ORDER, defaultMealFor, localDateIso, parseAmount } from "../lib/fo
 import { notifyFoodLogChanged } from "../lib/foodEvents";
 import { QuickEntryPanel } from "./QuickEntryPanel";
 import { EatingOutPanel } from "./EatingOutPanel";
+import { GradeBadge } from "./GradeBadge";
+import { SwapSuggestions } from "./SwapSuggestions";
 import { useToast } from "./Toaster";
 import type { DayLog, FoodItem, MealType } from "../types/food";
 import type { TargetsResponse } from "../types/nutrition";
@@ -99,6 +101,16 @@ export function MealLogDialog({ onClose, initialMeal }: { onClose: () => void; i
       current.some((item) => item.food.id === food.id)
         ? current.filter((item) => item.food.id !== food.id)
         : [...current, { food, amount: food.servingSize }],
+    );
+    setActiveId(food.id);
+  }
+
+  /** Replaces a selected food with a better-graded one, keeping the amount. */
+  function swapFor(old: FoodItem, food: FoodItem) {
+    setSelected((current) =>
+      current.some((item) => item.food.id === food.id)
+        ? current.filter((item) => item.food.id !== old.id)
+        : current.map((item) => (item.food.id === old.id ? { food, amount: item.amount } : item)),
     );
     setActiveId(food.id);
   }
@@ -316,7 +328,10 @@ export function MealLogDialog({ onClose, initialMeal }: { onClose: () => void; i
                       }`}
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-semibold">{food.name}</p>
+                        <p className="flex items-center gap-2 font-semibold">
+                          <GradeBadge grade={food.grade} />
+                          <span className="truncate">{food.name}</span>
+                        </p>
                         <AllergyWarning allergens={food.allergens} known={food.allergensKnown} className="mt-1" />
                         <p className="text-xs text-ink-500">
                           {t.mealLog.standardPortion.replace("{amount}", String(food.servingSize)).replace("{unit}", food.servingUnit)}
@@ -347,7 +362,10 @@ export function MealLogDialog({ onClose, initialMeal }: { onClose: () => void; i
             {active ? (
               <>
                 <p className="eyebrow">{t.mealLog.configure}</p>
-                <h3 className="font-serif mt-1 font-normal text-lg">{active.food.name}</h3>
+                <h3 className="font-serif mt-1 flex items-center gap-2 font-normal text-lg">
+                  <GradeBadge grade={active.food.grade} />
+                  {active.food.name}
+                </h3>
 
                 <label htmlFor="meal-log-amount" className="mt-4 block text-xs font-medium text-ink-600">
                   {t.mealLog.amount}
@@ -409,6 +427,7 @@ export function MealLogDialog({ onClose, initialMeal }: { onClose: () => void; i
                     </div>
                   </dl>
                 </div>
+                <SwapSuggestions food={active.food} onSwap={(swap) => swapFor(active.food, swap)} />
               </>
             ) : (
               <p className="text-sm text-ink-500">{t.mealLog.pickHint}</p>

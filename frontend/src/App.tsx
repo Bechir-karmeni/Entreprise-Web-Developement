@@ -10,6 +10,7 @@ import SummaryPage from "./pages/SummaryPage";
 import ProgressPage from "./pages/ProgressPage";
 import OnlineRecipePage from "./pages/OnlineRecipePage";
 import RecipeDetailPage from "./pages/RecipeDetailPage";
+import RecipeEditorPage from "./pages/RecipeEditorPage";
 import RecipesPage from "./pages/RecipesPage";
 import ShoppingListPage from "./pages/ShoppingListPage";
 import FridgePage from "./pages/FridgePage";
@@ -45,6 +46,8 @@ export default function App() {
       <Route path="/generate-plan" element={<ProtectedRoute><GeneratePlanPage /></ProtectedRoute>} />
       <Route path="/summary" element={<ProtectedRoute><SummaryPage /></ProtectedRoute>} />
       <Route path="/recipes" element={<ProtectedRoute><RecipesPage /></ProtectedRoute>} />
+      <Route path="/recipes/new" element={<ProtectedRoute><RecipeEditorPage /></ProtectedRoute>} />
+      <Route path="/recipes/:id/edit" element={<ProtectedRoute><RecipeEditorPage /></ProtectedRoute>} />
       <Route path="/recipes/online/:id" element={<ProtectedRoute><OnlineRecipePage /></ProtectedRoute>} />
       <Route path="/recipes/:id" element={<ProtectedRoute><RecipeDetailPage /></ProtectedRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />

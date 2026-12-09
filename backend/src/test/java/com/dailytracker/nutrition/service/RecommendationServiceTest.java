@@ -39,7 +39,7 @@ class RecommendationServiceTest {
     private static RecipeResponse recipe(String name, String... foods) {
         return new RecipeResponse(UUID.randomUUID(), name, "", 2, 20, List.of(), new NutrientTotals(500, 30, 50, 15, 5),
                 List.of(), java.util.Arrays.stream(foods).map(food -> new RecipeIngredientResponse(UUID.randomUUID(), food, 100, null)).toList(),
-                List.of(), true);
+                List.of(), true, false);
     }
 
     @Test

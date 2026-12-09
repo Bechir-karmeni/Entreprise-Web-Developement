@@ -1,5 +1,9 @@
 package com.dailytracker.nutrition.controller;
 
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import com.dailytracker.nutrition.dto.RecipeRequest;
 import com.dailytracker.nutrition.dto.RecipeResponse;
 import com.dailytracker.nutrition.dto.RecipeShoppingRequest;
 import com.dailytracker.nutrition.dto.ShoppingItemResponse;
@@ -30,14 +34,33 @@ public class RecipeController {
         this.recipeShoppingService = recipeShoppingService;
     }
 
+    /** Starter recipes and the user's own. */
     @GetMapping
-    public List<RecipeResponse> list() {
-        return recipeService.list();
+    public List<RecipeResponse> list(@AuthenticationPrincipal UUID userId) {
+        return recipeService.listFor(userId);
     }
 
     @GetMapping("/{id}")
-    public RecipeResponse get(@PathVariable UUID id) {
-        return recipeService.get(id);
+    public RecipeResponse get(@AuthenticationPrincipal UUID userId, @PathVariable UUID id) {
+        return recipeService.get(userId, id);
+    }
+
+    /** Creates a recipe for the signed-in user. */
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public RecipeResponse create(@AuthenticationPrincipal UUID userId, @Valid @RequestBody RecipeRequest request) {
+        return recipeService.create(userId, request);
+    }
+
+    @PutMapping("/{id}")
+    public RecipeResponse update(@AuthenticationPrincipal UUID userId, @PathVariable UUID id, @Valid @RequestBody RecipeRequest request) {
+        return recipeService.update(userId, id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@AuthenticationPrincipal UUID userId, @PathVariable UUID id) {
+        recipeService.delete(userId, id);
     }
 
     /** Adds the chosen ingredients (or all of them) to the user's shopping list. */

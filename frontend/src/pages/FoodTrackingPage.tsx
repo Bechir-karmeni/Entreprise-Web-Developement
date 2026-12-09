@@ -13,6 +13,7 @@ import { useFoodLogChanged } from "../lib/foodEvents";
 import { addRecentScan, withBarcode, type RecentScan } from "../lib/recentScans";
 import type { Messages } from "../i18n/en";
 import { MEAL_ORDER, defaultMealFor, formatAllergen, localDateIso, parseAmount } from "../lib/foodLog";
+import { GradeBadge } from "../components/GradeBadge";
 import type { DayLog, FoodItem, FoodSource, MealType } from "../types/food";
 import type { TargetsResponse } from "../types/nutrition";
 
@@ -703,6 +704,7 @@ function FoodRow({
         </span>
         <div className="min-w-0">
           <div className="flex items-center gap-2">
+            <GradeBadge grade={food.grade} />
             <p className="font-semibold">{food.name}</p>
             <button
               type="button"

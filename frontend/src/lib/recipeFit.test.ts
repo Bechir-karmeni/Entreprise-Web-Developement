@@ -15,6 +15,7 @@ function recipe(calories: number, proteinGrams: number, fiberGrams: number): Rec
     ingredients: [],
     allergens: [],
     allergensKnown: true,
+    own: false,
   };
 }
 

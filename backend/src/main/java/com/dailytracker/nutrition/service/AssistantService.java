@@ -101,7 +101,7 @@ public class AssistantService {
 
         LocalDate date = LocalDate.now(clock);
         MealPlanPreferences prefs = preferences.get(userId);
-        List<RecipeResponse> found = retrieveRecipes(recipes.list(), prefs, last.content(), remainingKcal(userId, date));
+        List<RecipeResponse> found = retrieveRecipes(recipes.listFor(userId), prefs, last.content(), remainingKcal(userId, date));
         String context = buildContext(userId, date, prefs, found);
 
         List<GeminiClient.Turn> turns = new ArrayList<>();

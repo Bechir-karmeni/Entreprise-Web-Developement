@@ -14,6 +14,9 @@ import { todayApi } from "../api/todayApi";
 import { notifyFoodLogChanged, useFoodLogChanged } from "../lib/foodEvents";
 import { useI18n } from "../i18n/useI18n";
 import { WaterCard } from "../components/WaterCard";
+import { MealFeelingRating } from "../components/MealFeelingRating";
+import { FeelingInsightsCard } from "../components/FeelingInsightsCard";
+import { feelingApi, type MealFeeling } from "../api/feelingApi";
 import { MEAL_ORDER, localDateIso } from "../lib/foodLog";
 import type { FoodLogEntry, MealType } from "../types/food";
 import type { EatingWindow, MicronutrientDay, TodayData, TodayMeal } from "../types/today";
@@ -58,6 +61,21 @@ export default function TodayPage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [sortMode, setSortMode] = useState<SortMode>("chronological");
   useFoodLogChanged(() => setReloadKey((current) => current + 1));
+  const [feelings, setFeelings] = useState<MealFeeling[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    setFeelings([]);
+    feelingApi
+      .range(date, date)
+      .then((loaded) => {
+        if (active) setFeelings(loaded);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [date]);
 
   useEffect(() => {
     let active = true;
@@ -352,9 +370,14 @@ export default function TodayPage() {
                   onRemove={remove}
                   onDuplicate={duplicate}
                   onAmount={changeAmount}
+                  date={date}
+                  canRate={date <= todayIso}
+                  feeling={feelings.find((feeling) => feeling.mealType === meal) ?? null}
                 />
               ))}
             </div>
+
+            <FeelingInsightsCard />
 
             <Link
               to="/food-tracking"
@@ -388,6 +411,9 @@ function MealCard({
   onRemove,
   onDuplicate,
   onAmount,
+  date,
+  canRate,
+  feeling,
 }: {
   meal: MealType;
   items: FoodLogEntry[];
@@ -396,6 +422,9 @@ function MealCard({
   onRemove: (id: string) => void;
   onDuplicate: (entry: FoodLogEntry) => void;
   onAmount: (id: string, amount: number) => Promise<boolean>;
+  date: string;
+  canRate: boolean;
+  feeling: MealFeeling | null;
 }) {
   const { t } = useI18n();
   const openLog = useLogMeal();
@@ -443,7 +472,7 @@ function MealCard({
       ) : (
         <p className="mt-3 text-sm text-ink-500">{t.today.nothingLogged}</p>
       )}
-
+      {logged && canRate && <MealFeelingRating date={date} meal={meal} initial={feeling} />}
     </article>
   );
 }

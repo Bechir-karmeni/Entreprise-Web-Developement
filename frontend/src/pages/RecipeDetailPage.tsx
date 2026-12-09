@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AllergyWarning } from "../components/AllergyWarning";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { MealPrepCard } from "../components/MealPrepCard";
 import { AppShell } from "../components/AppShell";
 import { ApiError } from "../api/http";
 import { recipeApi } from "../api/recipeApi";
@@ -24,6 +25,8 @@ export default function RecipeDetailPage() {
   const [tracking, setTracking] = useState(false);
   const [shopping, setShopping] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     let active = true;
@@ -70,6 +73,17 @@ export default function RecipeDetailPage() {
     }
   }
 
+  async function remove() {
+    if (!recipe) return;
+    try {
+      await recipeApi.remove(recipe.id);
+      navigate("/recipes");
+    } catch (error) {
+      setConfirmDelete(false);
+      setNotice({ tone: "error", text: error instanceof ApiError ? error.message : t.common.genericError });
+    }
+  }
+
   const tagLabels = t.recipes.tags as Record<string, string>;
   const nutrition: [string, number][] = recipe
     ? [
@@ -88,6 +102,11 @@ export default function RecipeDetailPage() {
         <>
           <SoonButton label={t.recipes.plan} />
           <SoonButton label={t.recipes.favorite} />
+          {recipe?.own && (
+            <Link to={`/recipes/${recipe.id}/edit`} className="btn-secondary">
+              {t.recipeEditor.edit}
+            </Link>
+          )}
           {recipe && (
             <button
               type="button"
@@ -130,6 +149,9 @@ export default function RecipeDetailPage() {
           <div className="space-y-4 lg:col-span-2">
             <section className="rounded-2xl bg-ink-900 p-6 text-white">
               <div className="flex flex-wrap gap-1.5">
+                {recipe.own && (
+                  <span className="rounded-sm bg-white px-2 py-0.5 text-xs font-medium text-ink-900">{t.recipeEditor.yourRecipe}</span>
+                )}
                 {recipe.tags.map((tag) => (
                   <span key={tag} className="rounded-sm border border-white/30 px-2 py-0.5 text-xs font-medium">
                     {tagLabels[tag] ?? tag}
@@ -248,6 +270,31 @@ export default function RecipeDetailPage() {
                 {t.recipeDetail.totalKcal.replace("{kcal}", String(recipe.perServing.calories * portions))}
               </p>
             </section>
+
+            <MealPrepCard recipe={recipe} />
+
+            {recipe.own && (
+              <section className="card p-5">
+                <h2 className="font-serif text-lg font-normal">{t.recipeEditor.deleteTitle}</h2>
+                {confirmDelete ? (
+                  <div className="mt-2 space-y-2">
+                    <p className="text-sm">{t.recipeEditor.deleteConfirm.replace("{name}", recipe.name)}</p>
+                    <div className="flex gap-2">
+                      <button type="button" onClick={remove} className="btn-primary bg-red-700 hover:bg-red-800">
+                        {t.recipeEditor.deleteNamed.replace("{name}", recipe.name)}
+                      </button>
+                      <button type="button" onClick={() => setConfirmDelete(false)} className="btn-secondary">
+                        {t.recipeEditor.keep}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button type="button" onClick={() => setConfirmDelete(true)} className="btn-secondary mt-2">
+                    {t.recipeEditor.delete}
+                  </button>
+                )}
+              </section>
+            )}
 
             <SoonCard title={t.recipeDetail.micronutrientsTitle} text={t.recipeDetail.micronutrientsText} />
           </div>

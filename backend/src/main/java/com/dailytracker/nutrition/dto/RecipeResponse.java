@@ -19,6 +19,8 @@ public record RecipeResponse(
         /** Allergens of any ingredient, sorted. Empty when no ingredient contains one. */
         List<Allergen> allergens,
         /** False when an ingredient has no allergen information, so an empty list is not a statement that the recipe is safe. */
-        boolean allergensKnown
+        boolean allergensKnown,
+        /** True for a recipe the signed-in user created (it can be edited and deleted). */
+        boolean own
 ) {
 }

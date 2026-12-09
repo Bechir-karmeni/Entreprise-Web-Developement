@@ -1,5 +1,7 @@
 package com.dailytracker.nutrition.controller;
 
+import com.dailytracker.nutrition.service.FoodSwapService;
+
 import com.dailytracker.nutrition.dto.CustomFoodRequest;
 import com.dailytracker.nutrition.dto.FoodResponse;
 import com.dailytracker.nutrition.dto.RecentScanResponse;
@@ -34,13 +36,15 @@ public class FoodController {
     private final ExternalFoodService externalFoodService;
     private final FoodFavoriteService favoriteService;
     private final RecentScanService recentScanService;
+    private final FoodSwapService swapService;
 
     public FoodController(FoodService foodService, ExternalFoodService externalFoodService,
-                          FoodFavoriteService favoriteService, RecentScanService recentScanService) {
+                          FoodFavoriteService favoriteService, RecentScanService recentScanService, FoodSwapService swapService) {
         this.foodService = foodService;
         this.externalFoodService = externalFoodService;
         this.favoriteService = favoriteService;
         this.recentScanService = recentScanService;
+        this.swapService = swapService;
     }
 
     /** Looks up a product by its barcode in Open Food Facts, saves it, and returns it. */
@@ -90,6 +94,12 @@ public class FoodController {
     @GetMapping("/online")
     public List<FoodResponse> searchOnline(@RequestParam(defaultValue = "") String query) {
         return externalFoodService.search(query);
+    }
+
+    /** Foods of the same kind with a better food grade. */
+    @GetMapping("/{id}/swaps")
+    public List<FoodResponse> swaps(@AuthenticationPrincipal UUID userId, @PathVariable UUID id) {
+        return swapService.swaps(userId, id);
     }
 
     @GetMapping("/{id}")

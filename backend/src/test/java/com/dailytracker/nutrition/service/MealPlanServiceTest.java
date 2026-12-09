@@ -36,7 +36,16 @@ class MealPlanServiceTest {
     @Test
     void setRejectsUnknownRecipe() {
         UUID recipeId = UUID.randomUUID();
-        when(recipes.existsById(recipeId)).thenReturn(false);
+        assertThrows(ResourceNotFoundException.class,
+                () -> service.set(userId, new MealPlanSetRequest(LocalDate.of(2026, 10, 26), MealType.LUNCH, recipeId)));
+    }
+
+    @Test
+    void setRejectsAnotherUsersPrivateRecipe() {
+        UUID recipeId = UUID.randomUUID();
+        com.dailytracker.nutrition.entity.Recipe someoneElses = org.mockito.Mockito.mock(com.dailytracker.nutrition.entity.Recipe.class);
+        when(someoneElses.getOwnerUserId()).thenReturn(UUID.randomUUID());
+        when(recipes.findById(recipeId)).thenReturn(java.util.Optional.of(someoneElses));
         assertThrows(ResourceNotFoundException.class,
                 () -> service.set(userId, new MealPlanSetRequest(LocalDate.of(2026, 10, 26), MealType.LUNCH, recipeId)));
     }

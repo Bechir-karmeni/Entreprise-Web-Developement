@@ -42,6 +42,7 @@ public class RecipeShoppingService {
             throw new InvalidRequestException("Choose between 1 and 8 portions.");
         }
         Recipe recipe = recipes.findById(recipeId)
+                .filter(found -> found.getOwnerUserId() == null || found.getOwnerUserId().equals(userId))
                 .orElseThrow(() -> new ResourceNotFoundException("Recipe not found."));
         Set<UUID> wanted = foodIds == null || foodIds.isEmpty() ? null : Set.copyOf(foodIds);
 

@@ -32,6 +32,8 @@ export interface FoodItem {
   ingredients: string | null;
   allergens: string[];
   allergensKnown: boolean;
+  /** Simplified A-E grade per 100 g or ml (not the official Nutri-Score). Null for foods counted in pieces. */
+  grade?: string | null;
 }
 
 export interface CustomFoodInput {

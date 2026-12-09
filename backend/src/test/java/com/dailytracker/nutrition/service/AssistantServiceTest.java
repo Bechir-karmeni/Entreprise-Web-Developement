@@ -41,7 +41,7 @@ class AssistantServiceTest {
         List<RecipeIngredientResponse> parts = java.util.Arrays.stream(ingredients)
                 .map(food -> new RecipeIngredientResponse(UUID.randomUUID(), food, 100, null)).toList();
         return new RecipeResponse(UUID.randomUUID(), name, name + " description", 2, 20, tags,
-                new NutrientTotals(kcal, protein, 40, 10, 5), List.of(), parts, allergens, known);
+                new NutrientTotals(kcal, protein, 40, 10, 5), List.of(), parts, allergens, known, false);
     }
 
     private final RecipeResponse oats = recipe("Banana oat bowl", 533, 21, List.of("vegetarian", "quick"),
@@ -121,7 +121,7 @@ class AssistantServiceTest {
                 new WaterDayResponse(day, 1500, List.of()), null, null, new TodayResponse.MicronutrientDay(0, 0, List.of()));
         when(client.isConfigured()).thenReturn(true);
         when(preferences.get(userId)).thenReturn(new MealPlanPreferences(false, "ALL", true, true, true, false, "", 3));
-        when(recipes.list()).thenReturn(List.of(oats, salmon, tofu));
+        when(recipes.listFor(userId)).thenReturn(List.of(oats, salmon, tofu));
         when(today.today(userId, day)).thenReturn(todayResponse);
         when(profiles.getProfile(userId)).thenReturn(new ProfileResponse(com.dailytracker.nutrition.nutrition.Sex.MALE,
                 LocalDate.of(1998, 3, 1), 180, 81.5, com.dailytracker.nutrition.nutrition.ActivityLevel.SEDENTARY,

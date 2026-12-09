@@ -23,7 +23,9 @@ public record FoodResponse(
         String ingredients,
         List<Allergen> allergens,
         /** False when the source has no allergen information: the list is then not a statement that the food is safe. */
-        boolean allergensKnown
+        boolean allergensKnown,
+        /** Simplified food grade A-E (see FoodGrade); null when the serving is not in g or ml. */
+        String grade
 ) {
     /** Must be called inside a transaction, because the allergens are loaded lazily. */
     public static FoodResponse from(Food food) {
@@ -42,6 +44,7 @@ public record FoodResponse(
                 food.getFiber(),
                 food.getIngredients(),
                 food.getAllergens().stream().sorted().toList(),
-                food.isAllergensKnown());
+                food.isAllergensKnown(),
+                com.dailytracker.nutrition.food.FoodGrade.of(food));
     }
 }

@@ -76,7 +76,7 @@ public class RecommendationService {
             throw new InvalidRequestException("Add items to your fridge first.");
         }
         List<String> urgent = fridge.useSoon(userId).stream().map(item -> item.name()).toList();
-        return new FridgeRecommendation(items, rankForFridge(recipes.list(), items, urgent), matchFridgeOnline(items));
+        return new FridgeRecommendation(items, rankForFridge(recipes.listFor(userId), items, urgent), matchFridgeOnline(items));
     }
 
     /**

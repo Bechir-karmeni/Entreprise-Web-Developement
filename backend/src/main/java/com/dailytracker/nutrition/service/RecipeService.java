@@ -1,6 +1,7 @@
 package com.dailytracker.nutrition.service;
 
 import com.dailytracker.nutrition.dto.NutrientTotals;
+import com.dailytracker.nutrition.dto.FoodResponse;
 import com.dailytracker.nutrition.dto.RecipeIngredientResponse;
 import com.dailytracker.nutrition.dto.RecipeResponse;
 import com.dailytracker.nutrition.entity.Food;
@@ -8,7 +9,11 @@ import com.dailytracker.nutrition.entity.Recipe;
 import com.dailytracker.nutrition.entity.RecipeIngredient;
 import com.dailytracker.nutrition.exception.ResourceNotFoundException;
 import com.dailytracker.nutrition.food.Allergen;
+import com.dailytracker.nutrition.dto.RecipeRequest;
+import com.dailytracker.nutrition.exception.InvalidRequestException;
+import com.dailytracker.nutrition.repository.FoodRepository;
 import com.dailytracker.nutrition.repository.RecipeRepository;
+import java.util.ArrayList;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,27 +27,105 @@ import java.util.UUID;
 public class RecipeService {
 
     private final RecipeRepository recipes;
+    private final FoodRepository foods;
 
-    public RecipeService(RecipeRepository recipes) {
+    public RecipeService(RecipeRepository recipes, FoodRepository foods) {
         this.recipes = recipes;
+        this.foods = foods;
     }
 
+    /** The app's starter recipes (no owner). */
     @Transactional(readOnly = true)
     public List<RecipeResponse> list() {
-        return recipes.findAllByOrderByNameAsc().stream().map(RecipeService::toResponse).toList();
+        return recipes.findAllByOrderByNameAsc().stream()
+                .filter(recipe -> recipe.getOwnerUserId() == null)
+                .map(RecipeService::toResponse).toList();
+    }
+
+    /** Starter recipes plus the user's own recipes. Other users' recipes are never included. */
+    @Transactional(readOnly = true)
+    public List<RecipeResponse> listFor(UUID userId) {
+        return recipes.findAllByOrderByNameAsc().stream()
+                .filter(recipe -> recipe.getOwnerUserId() == null || recipe.getOwnerUserId().equals(userId))
+                .map(RecipeService::toResponse).toList();
     }
 
     @Transactional(readOnly = true)
-    public RecipeResponse get(UUID id) {
-        return recipes.findById(id)
-                .map(RecipeService::toResponse)
-                .orElseThrow(() -> new ResourceNotFoundException("Recipe not found."));
+    public RecipeResponse get(UUID userId, UUID id) {
+        return toResponse(visible(userId, id));
+    }
+
+    @Transactional
+    public RecipeResponse create(UUID userId, RecipeRequest request) {
+        Recipe recipe = new Recipe(userId, request.name().trim(), description(request), request.servings(), request.prepMinutes(),
+                tags(request), steps(request));
+        setIngredients(userId, recipe, request);
+        return toResponse(recipes.save(recipe));
+    }
+
+    @Transactional
+    public RecipeResponse update(UUID userId, UUID id, RecipeRequest request) {
+        Recipe recipe = owned(userId, id);
+        recipe.update(request.name().trim(), description(request), request.servings(), request.prepMinutes(), tags(request), steps(request));
+        setIngredients(userId, recipe, request);
+        return toResponse(recipes.save(recipe));
+    }
+
+    @Transactional
+    public void delete(UUID userId, UUID id) {
+        recipes.delete(owned(userId, id));
+    }
+
+    /** A starter recipe or one of the user's own. Someone else's recipe looks like it does not exist. */
+    Recipe visible(UUID userId, UUID id) {
+        Recipe recipe = recipes.findById(id).orElseThrow(() -> new ResourceNotFoundException("Recipe not found."));
+        if (recipe.getOwnerUserId() != null && !recipe.getOwnerUserId().equals(userId)) {
+            throw new ResourceNotFoundException("Recipe not found.");
+        }
+        return recipe;
+    }
+
+    private Recipe owned(UUID userId, UUID id) {
+        Recipe recipe = visible(userId, id);
+        if (recipe.getOwnerUserId() == null) {
+            throw new InvalidRequestException("Starter recipes cannot be changed. Create your own recipe instead.");
+        }
+        return recipe;
+    }
+
+    private void setIngredients(UUID userId, Recipe recipe, RecipeRequest request) {
+        List<Food> foodList = new ArrayList<>();
+        List<Double> grams = new ArrayList<>();
+        for (RecipeRequest.Ingredient ingredient : request.ingredients()) {
+            Food food = foods.findById(ingredient.foodId())
+                    .filter(found -> found.getOwnerUserId() == null || found.getOwnerUserId().equals(userId))
+                    .orElseThrow(() -> new InvalidRequestException("An ingredient was not found. Choose it again."));
+            foodList.add(food);
+            grams.add(ingredient.grams());
+        }
+        recipe.replaceIngredients(foodList, grams);
+    }
+
+    private static String description(RecipeRequest request) {
+        return request.description() == null ? "" : request.description().trim();
+    }
+
+    private static String tags(RecipeRequest request) {
+        return request.tags() == null ? "" : String.join(",", request.tags().stream().distinct().toList());
+    }
+
+    private static String steps(RecipeRequest request) {
+        String joined = request.steps() == null ? "" : String.join("\n", request.steps().stream().map(String::trim).filter(step -> !step.isEmpty()).toList());
+        if (joined.length() > 3000) {
+            throw new InvalidRequestException("The steps are too long.");
+        }
+        return joined;
     }
 
     static RecipeResponse toResponse(Recipe recipe) {
         List<RecipeIngredientResponse> ingredients = recipe.getIngredients().stream()
                 .map(item -> new RecipeIngredientResponse(item.getFood().getId(), item.getFood().getName(), item.getGrams(),
-                        RecipeShoppingService.barcodeOf(item.getFood())))
+                        RecipeShoppingService.barcodeOf(item.getFood()), FoodResponse.from(item.getFood())))
                 .toList();
         Set<Allergen> allergens = EnumSet.noneOf(Allergen.class);
         boolean allergensKnown = true;
@@ -61,7 +144,8 @@ public class RecipeService {
                 Arrays.stream(recipe.getSteps().split("\n")).map(String::trim).filter(step -> !step.isEmpty()).toList(),
                 ingredients,
                 allergens.stream().sorted().toList(),
-                allergensKnown);
+                allergensKnown,
+                recipe.getOwnerUserId() != null);
     }
 
     /** Nutrition of one serving: each food is scaled from its serving size to the grams used in the recipe. */

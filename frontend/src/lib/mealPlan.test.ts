@@ -16,6 +16,7 @@ function recipe(id: string, calories: number, servings = 1, ingredients: Recipe[
     ingredients,
     allergens: [],
     allergensKnown: true,
+    own: false,
   };
 }
 

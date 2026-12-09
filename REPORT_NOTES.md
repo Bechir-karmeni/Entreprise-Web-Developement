@@ -529,3 +529,21 @@ What:
 - Smart shopping list: "Add to shopping list" in the meal plan now runs on the server: one serving per planned meal, added up per food, skipping what is in the fridge and what is already on the list.
 Backend: migration V24 (allergens, weekly_report), scheduling, GET /api/reports/weekly, POST /api/reports/weekly/send, POST /api/shopping-items/from-plan.
 Verification: mvn test 170 tests, 0 failures; npx vitest run 115 of 115; npm run build passed; weekly email checked through a local fake Brevo server; browser runs at 1280 and 375 px without errors.
+
+## Step 32: Feature batch 2 (own recipes, food grade and swaps, hunger journal, meal prep)
+What:
+- Own recipes: "New recipe" on the recipes page opens a form with a food search for ingredients and a nutrition label that updates while typing (kcal, protein, carbs, fat, fibre per serving, share of energy per macro, allergy warning). Own recipes get a "Your recipe" chip, a "My recipes" filter, edit, and delete with a named confirmation. They are private: other users cannot see, plan or shop from them (tested), and starter recipes cannot be changed.
+- Food grade A–E per 100 g or ml, shown on foods in search, the log window and the recipe editor. It is a simplified score (energy and fat count against, protein, fibre and plant foods count for) and the tooltip says it is not the official Nutri-Score. Foods counted in pieces get no grade.
+- Healthier swaps: when a selected food is graded B–E, the log window shows up to three foods of the same kind with a better grade, closest in calories first; "Swap" replaces it and keeps the amount.
+- Hunger journal: under each logged meal on the Today page, two 1–5 ratings (how full, how much energy). After four rated meals, the card "What keeps you full" lists foods eaten in at least two rated meals that kept the user full (average ≥ 3.5) or left them hungry (≤ 2.5), from the last 30 days.
+- Meal prep: on a recipe page, cook 2–6 portions at once: one portion is planned per day from a chosen day and meal, the ingredients can go on the shopping list, and the leftovers go into the fridge with a use-by date 3 days later. Above 4 portions the app suggests freezing some.
+Backend: migration V25 (recipes.owner_user_id, meal_feelings), POST/PUT/DELETE /api/recipes, GET /api/foods/{id}/swaps, PUT /api/feelings, GET /api/feelings, GET /api/feelings/insights, POST /api/meal-prep.
+Verification: mvn test 181 tests, 0 failures (11 new); npx vitest run 118 of 118; npm run build passed; browser runs at 1280 and 375 px without page errors or horizontal overflow.
+
+## Schritt 32: Funktionspaket 2 (eigene Rezepte, Lebensmittelnote und Alternativen, Hunger-Tagebuch, Meal Prep)
+Was:
+- Eigene Rezepte mit Zutatensuche und live berechneter Nährwerttabelle; bearbeiten, löschen (mit Bestätigung), Filter "Meine Rezepte". Eigene Rezepte sind privat.
+- Vereinfachte Note A–E pro 100 g (nicht der offizielle Nutri-Score) und bis zu drei besser bewertete Alternativen derselben Art im Erfassen-Fenster.
+- Hunger-Tagebuch: Sättigung und Energie (1–5) pro Mahlzeit; die Karte "Was dich satt macht" zeigt nach vier Bewertungen, welche Lebensmittel satt machen und welche nicht.
+- Meal Prep: 2–6 Portionen auf mehrere Tage planen, Zutaten auf die Einkaufsliste, Reste mit Verbrauchsdatum in den Kühlschrank; ab 5 Portionen Hinweis zum Einfrieren.
+Verifikation: mvn test 181 Tests, 0 Fehler; npx vitest run 118 von 118; npm run build bestanden; Browserlauf bei 1280 und 375 px ohne Fehler.

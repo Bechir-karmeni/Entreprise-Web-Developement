@@ -45,7 +45,11 @@ public class MealPlanService {
     /** Fills a slot, or replaces the recipe already in it. */
     @Transactional
     public MealPlanEntryResponse set(UUID userId, MealPlanSetRequest request) {
-        if (!recipes.existsById(request.recipeId())) {
+        // Starter recipes and the user's own; another user's private recipe counts as not found.
+        boolean visible = recipes.findById(request.recipeId())
+                .map(recipe -> recipe.getOwnerUserId() == null || recipe.getOwnerUserId().equals(userId))
+                .orElse(false);
+        if (!visible) {
             throw new ResourceNotFoundException("Recipe not found.");
         }
         MealPlanEntry entry = plans.findByUserIdAndPlanDateAndMealType(userId, request.date(), request.mealType())

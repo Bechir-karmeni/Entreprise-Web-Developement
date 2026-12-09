@@ -42,6 +42,8 @@ export const foodApi = {
     ),
   searchOnline: (query: string) => authedRequest<FoodItem[]>(`/foods/online?query=${encodeURIComponent(query)}`),
   createFood: (input: CustomFoodInput) => authedRequest<FoodItem>("/foods", { method: "POST", body: input }),
+  /** Up to three foods of the same kind with a better grade. */
+  swaps: (id: string) => authedRequest<FoodItem[]>(`/foods/${id}/swaps`),
   deleteFood: (id: string) => authedRequest<void>(`/foods/${id}`, { method: "DELETE" }),
   /** The user's starred foods, most recently starred first. */
   favorites: () => authedRequest<FoodItem[]>("/foods/favorites"),

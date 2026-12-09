@@ -17,6 +17,7 @@ function recipe(overrides: Partial<Recipe> & { ingredientNames?: string[] } = {}
     ingredients: ingredientNames.map((name, index) => ({ foodId: String(index), foodName: name, grams: 100, barcode: null })),
     allergens: rest.allergens ?? [],
     allergensKnown: rest.allergensKnown ?? true,
+    own: false,
   };
 }
 

@@ -14,7 +14,7 @@ import { logRecipePortions } from "../lib/recipeTracking";
 import { useI18n } from "../i18n/useI18n";
 import type { Recipe } from "../types/recipe";
 
-type Filter = "ALL" | "HIGH_PROTEIN" | "QUICK" | "VEGETARIAN" | "ALLERGEN_FREE" | "PERSONALISED";
+type Filter = "ALL" | "MINE" | "HIGH_PROTEIN" | "QUICK" | "VEGETARIAN" | "ALLERGEN_FREE" | "PERSONALISED";
 
 interface Notice {
   tone: "ok" | "error";
@@ -36,6 +36,8 @@ function matchesFilter(recipe: Recipe, filter: Filter, goal: Goal | null): boole
     case "ALLERGEN_FREE":
       // Only a recipe whose ingredients all have allergen data, and none of them lists an allergen.
       return recipe.allergensKnown && recipe.allergens.length === 0;
+    case "MINE":
+      return recipe.own;
     case "PERSONALISED":
       return goal !== null && fitsGoal(recipe, goal);
     default:
@@ -79,6 +81,7 @@ export default function RecipesPage() {
 
   const filters: { key: Filter; label: string }[] = [
     { key: "ALL", label: t.recipes.filterAll },
+    { key: "MINE", label: t.recipeEditor.filterMine },
     { key: "HIGH_PROTEIN", label: t.recipes.filterHighProtein },
     { key: "QUICK", label: t.recipes.filterQuick },
     { key: "VEGETARIAN", label: t.recipes.filterVegetarian },
@@ -90,7 +93,15 @@ export default function RecipesPage() {
   const visible = list.filter((recipe) => matchesFilter(recipe, filter, goal));
 
   return (
-    <AppShell title={t.recipes.title} subtitle={t.recipes.subtitle}>
+    <AppShell
+      title={t.recipes.title}
+      subtitle={t.recipes.subtitle}
+      actions={
+        <Link to="/recipes/new" className="btn-primary">
+          {t.recipeEditor.newButton}
+        </Link>
+      }
+    >
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label={t.recipes.filterLabel}>
         {filters.map((option) => {
           const active = filter === option.key;
@@ -132,9 +143,14 @@ export default function RecipesPage() {
       {recipes !== null && (
         <>
           {visible.length === 0 ? (
-            <p className="card p-6 text-sm text-ink-500">
-              {filter === "PERSONALISED" && goal === null ? t.recipes.personalisedNoProfile : t.recipes.empty}
-            </p>
+            <div className="card p-6 text-sm text-ink-500">
+              <p>{filter === "PERSONALISED" && goal === null ? t.recipes.personalisedNoProfile : filter === "MINE" ? t.recipeEditor.noneYet : t.recipes.empty}</p>
+              {filter === "MINE" && (
+                <Link to="/recipes/new" className="btn-primary mt-3 inline-flex">
+                  {t.recipeEditor.newButton}
+                </Link>
+              )}
+            </div>
           ) : (
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {visible.map((recipe) => (
@@ -175,6 +191,7 @@ function RecipeCard({ recipe, busy, onTrack }: { recipe: Recipe; busy: boolean; 
   return (
     <article className="card flex flex-col p-5 transition-colors duration-150 hover:border-ink-900/60 focus-within:border-ink-900/60">
       <div className="flex flex-wrap gap-1.5">
+        {recipe.own && <span className="rounded-sm bg-ink-900 px-2 py-0.5 text-xs font-medium text-white">{t.recipeEditor.yourRecipe}</span>}
         {recipe.tags.map((tag) => (
           <span key={tag} className="rounded-sm border border-line-strong px-2 py-0.5 text-xs font-medium text-brand-800">
             {tagLabels[tag] ?? tag}
