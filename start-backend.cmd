@@ -17,12 +17,12 @@ if not exist ".env" (
   goto :end
 )
 :haveenv
-rem "localhost" can reach another PostgreSQL on IPv6 (::1); 127.0.0.1 always reaches the Docker database.
-powershell -NoProfile -Command "$t=Get-Content .env -Raw; if ($t -match 'localhost:5432') { ($t -replace 'localhost:5432','127.0.0.1:5432') | Set-Content -NoNewline -Encoding ascii .env }"
+rem The project database uses port 5433, so another PostgreSQL on 5432 (for example on IPv6 ::1) cannot answer instead.
+powershell -NoProfile -Command "$t=Get-Content .env -Raw; $n=$t -replace '(localhost|127\.0\.0\.1):5432/','127.0.0.1:5433/'; if ($n -ne $t) { $n | Set-Content -NoNewline -Encoding ascii .env }"
 
 where docker >nul 2>nul
 if errorlevel 1 (
-  echo [INFO] Docker was not found. Using a PostgreSQL server on 127.0.0.1:5432 with the values from .env.
+  echo [INFO] Docker was not found. Using a PostgreSQL server with the DATABASE_URL from .env with the values from .env.
   goto :run
 )
 rem Docker Desktop must be running (the "docker" command alone is not enough).
@@ -65,6 +65,9 @@ set /a DBWAIT+=2
 if %DBWAIT% lss 60 goto :waitdb
 echo [WARNING] The database did not answer within 60 seconds. Trying to start the backend anyway.
 :dbready
+rem Give the database the password from .env (PostgreSQL keeps the password it was first created with).
+powershell -NoProfile -Command "$e=Get-Content .env; function v($k){ $l=$e | Where-Object { $_ -match ('^'+$k+'=') } | Select-Object -First 1; if ($l) { $l.Substring($k.Length+1).Trim() } else { '' } }; $q=[char]39; $sql='ALTER USER '+(v 'DATABASE_USERNAME')+' PASSWORD '+$q+((v 'DATABASE_PASSWORD').Replace([string]$q,[string]$q+$q))+$q+';'; docker compose exec -T postgres psql -q -U (v 'POSTGRES_USER') -d (v 'POSTGRES_DB') -c $sql" >nul
+if errorlevel 1 echo [WARNING] Could not set the database password from .env.
 
 :run
 rem Port 8080 must be free, otherwise an older backend keeps answering the website.
@@ -93,8 +96,7 @@ cd backend
 rem The output is also saved to backend.log, so check-setup.cmd can show the last lines.
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Set-Content -LiteralPath '..\backend.log' -Value '' -Encoding UTF8; & mvn spring-boot:run 2>&1 | ForEach-Object { $l = \"$_\"; $l; Add-Content -LiteralPath '..\backend.log' -Value $l -Encoding UTF8 }"
 echo.
-echo If you see "password authentication failed": the database was created earlier with another password.
-echo Reset it (this deletes the local data):  docker compose down -v   and run this file again.
+echo If it stopped with an error, run check-setup.cmd and send the result.
 
 :end
 endlocal
