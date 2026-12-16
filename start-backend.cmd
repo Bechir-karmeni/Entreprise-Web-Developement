@@ -17,10 +17,12 @@ if not exist ".env" (
   goto :end
 )
 :haveenv
+rem "localhost" can reach another PostgreSQL on IPv6 (::1); 127.0.0.1 always reaches the Docker database.
+powershell -NoProfile -Command "$t=Get-Content .env -Raw; if ($t -match 'localhost:5432') { ($t -replace 'localhost:5432','127.0.0.1:5432') | Set-Content -NoNewline -Encoding ascii .env }"
 
 where docker >nul 2>nul
 if errorlevel 1 (
-  echo [INFO] Docker was not found. Using a PostgreSQL server on localhost:5432 with the values from .env.
+  echo [INFO] Docker was not found. Using a PostgreSQL server on 127.0.0.1:5432 with the values from .env.
   goto :run
 )
 rem Docker Desktop must be running (the "docker" command alone is not enough).
