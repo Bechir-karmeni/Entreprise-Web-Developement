@@ -13,6 +13,7 @@ public record FriendsResponse(List<Request> incoming, List<Entry> leaderboard) {
     }
 
     /** One row of this week's leaderboard. friendshipId is null for the user's own row. */
-    public record Entry(UUID friendshipId, String firstName, boolean you, int weekXp, int streak, int level, String levelName) {
+    public record Entry(UUID friendshipId, String firstName, boolean you, int weekXp, int streak, int level, String levelName,
+                        String avatar) {
     }
 }

@@ -4,6 +4,8 @@ import { householdApi, type Household } from "../api/socialApi";
 import { useI18n } from "../i18n/useI18n";
 import { setHousehold, useHousehold } from "../lib/householdStore";
 import { useToast } from "./Toaster";
+import { Avatar } from "./Avatar";
+import { decodeAvatar } from "../lib/avatar";
 
 /** Settings section: create or join a household, share its code, see members, leave. */
 export function HouseholdSection() {
@@ -101,7 +103,8 @@ export function HouseholdSection() {
           <ul className="divide-y divide-line rounded-lg border border-line-strong" aria-label={h.members}>
             {household.members.map((member) => (
               <li key={member.userId} className="flex flex-wrap items-center gap-2 px-4 py-2 text-sm">
-                <span className="flex-1">
+                <span className="flex flex-1 items-center gap-2">
+                  <Avatar config={decodeAvatar(member.avatar, member.firstName)} size={28} className="rounded-full" />
                   {member.firstName}
                   {member.you && <span className="chip ml-2">{h.you}</span>}
                   {member.owner && <span className="chip ml-2">{h.owner}</span>}

@@ -12,6 +12,7 @@ import OnlineRecipePage from "./pages/OnlineRecipePage";
 import RecipeDetailPage from "./pages/RecipeDetailPage";
 import RecipeEditorPage from "./pages/RecipeEditorPage";
 import FriendsPage from "./pages/FriendsPage";
+import AvatarPage from "./pages/AvatarPage";
 import RecipesPage from "./pages/RecipesPage";
 import ShoppingListPage from "./pages/ShoppingListPage";
 import FridgePage from "./pages/FridgePage";
@@ -40,6 +41,7 @@ export default function App() {
       <Route path="/shopping-list" element={<ProtectedRoute><ShoppingListPage /></ProtectedRoute>} />
       <Route path="/fridge" element={<ProtectedRoute><FridgePage /></ProtectedRoute>} />
       <Route path="/achievements" element={<ProtectedRoute><AchievementsPage /></ProtectedRoute>} />
+      <Route path="/avatar" element={<ProtectedRoute><AvatarPage /></ProtectedRoute>} />
       <Route path="/friends" element={<ProtectedRoute><FriendsPage /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
       <Route path="/seasonal" element={<ProtectedRoute><SeasonalPage /></ProtectedRoute>} />

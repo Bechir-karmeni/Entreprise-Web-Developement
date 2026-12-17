@@ -563,3 +563,19 @@ Was:
 - Budget: Essensbudget pro Tag im Planer; günstigere Rezepte werden bevorzugt; geschätzte Kosten pro Portion und pro Tag.
 - Haushalt: gründen oder mit Code beitreten; Kühlschrank, Einkaufsliste und Essensplan werden geteilt, Tagebuch, Gewicht und Ziele bleiben privat.
 Verifikation: mvn test 187 Tests, 0 Fehler; npx vitest run 123 von 123; npm run build bestanden; Browserlauf mit zwei Konten bei 1280 und 375 px ohne Fehler.
+
+## Step 34: Avatars and the end-of-day review
+What:
+- Avatar builder (page "Your avatar", reachable from the dashboard and by clicking the picture in the menu): skin, hair style and colour, eyes, smile, beard, extras (glasses, cap, headband, earrings), shirt and background, each shown as a small preview, plus "Surprise me" and a mood preview. Drawn as SVG, saved on the server (only option numbers, checked by a pattern). Users who have not built one get a starting avatar made from their email. Friends and household members see each other's avatars.
+- Dashboard buddy (top of the dashboard): the avatar reacts to the day (happy, proud, hungry, worried) and says what to do next in a speech bubble; the breakfast / lunch / dinner chips open the log window for that meal; tapping the avatar makes it hop and gives a quick tip.
+- End-of-day review: as soon as breakfast, lunch and dinner are logged, on any page, a message pops up once per day (the day is stored on the server, so it also shows once across devices). A day on target with enough protein and fibre gets "Great job today"; clearly too little food gets "You need to eat more" with snack ideas, never praise, so the app does not reward under-eating (tested); a day well over the target gets a calm tip for tomorrow, never blame.
+- Fix: the household chip and settings now reload after another user signs in on the same tab.
+Backend: migration V27 (user_preferences.avatar, day_review_shown_on); avatars added to the friends leaderboard and household members.
+Verification: mvn test 188 tests, 0 failures; npx vitest run 133 of 133 (10 new); npm run build passed; browser run: build and save an avatar, two meals logged, dinner logged through the log window, the review popped up once and not again on the next page; 1280 and 375 px without page errors or horizontal overflow.
+
+## Schritt 34: Avatare und Tagesrückblick
+Was:
+- Avatar-Editor (Haut, Haare, Augen, Lächeln, Bart, Extras, Shirt, Hintergrund), gespeichert auf dem Server; sichtbar im Menü, im Dashboard und bei Freunden und im Haushalt.
+- Dashboard-Begleiter: Der Avatar reagiert auf den Tag, gibt Hinweise in einer Sprechblase und öffnet per Tipp das Erfassen der nächsten Mahlzeit.
+- Tagesrückblick: Sobald Frühstück, Mittag- und Abendessen erfasst sind, erscheint einmal am Tag eine Nachricht: Lob für einen guten Tag, „Du musst mehr essen“ bei deutlich zu wenig Essen, ein ruhiger Tipp bei deutlich zu viel.
+Verifikation: mvn test 188 Tests, 0 Fehler; npx vitest run 133 von 133; npm run build bestanden; Browserlauf bei 1280 und 375 px ohne Fehler.

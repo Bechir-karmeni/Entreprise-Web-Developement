@@ -31,6 +31,12 @@ public class UserPreference {
     @Column(name = "weekly_report", nullable = false)
     private boolean weeklyReport;
 
+    @Column(length = 120)
+    private String avatar;
+
+    @Column(name = "day_review_shown_on")
+    private LocalDate dayReviewShownOn;
+
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
@@ -49,6 +55,18 @@ public class UserPreference {
     public LocalDate getLunchTipDismissedOn() { return lunchTipDismissedOn; }
     public String getAllergens() { return allergens; }
     public boolean isWeeklyReport() { return weeklyReport; }
+    public String getAvatar() { return avatar; }
+    public LocalDate getDayReviewShownOn() { return dayReviewShownOn; }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
+        this.updatedAt = Instant.now();
+    }
+
+    public void setDayReviewShownOn(LocalDate day) {
+        this.dayReviewShownOn = day;
+        this.updatedAt = Instant.now();
+    }
 
     public void setAllergens(String allergens) {
         this.allergens = allergens;

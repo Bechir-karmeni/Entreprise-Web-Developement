@@ -16,6 +16,7 @@ import { ProfileForm } from "../components/ProfileForm";
 import { WaterCard } from "../components/WaterCard";
 import { UseSoonCard } from "../components/UseSoonCard";
 import { LevelCard } from "../components/LevelCard";
+import { DayBuddyCard } from "../components/DayBuddyCard";
 import { useAuth } from "../auth/useAuth";
 import { useFoodLogChanged } from "../lib/foodEvents";
 import { useI18n } from "../i18n/useI18n";
@@ -115,6 +116,14 @@ export default function DashboardPage() {
 
       {state.status === "noProfile" && (
         <ProfileForm onSaved={() => setReloadKey((current) => current + 1)} />
+      )}
+
+      {state.status === "ready" && !editing && (
+        <DayBuddyCard
+          totals={state.day?.totals ?? { calories: 0, proteinGrams: 0, carbsGrams: 0, fatGrams: 0, fiberGrams: 0 }}
+          targets={state.targets}
+          loggedMeals={(state.day?.entries ?? []).map((entry) => entry.mealType)}
+        />
       )}
 
       {state.status === "ready" && state.profile && editing && (

@@ -94,7 +94,7 @@ class Batch3ServicesTest {
         }
 
         HouseholdService service() {
-            return new HouseholdService(householdRepo, memberRepo, users, new AnalysisCooldown(CLOCK));
+            return new HouseholdService(householdRepo, memberRepo, users, new AnalysisCooldown(CLOCK), mock(com.dailytracker.nutrition.repository.UserPreferenceRepository.class));
         }
     }
 
@@ -158,13 +158,13 @@ class Batch3ServicesTest {
             saved.add(call.getArgument(0));
             return call.getArgument(0);
         });
-        FriendService service = new FriendService(friendships, users, mock(GamificationService.class), new AnalysisCooldown(CLOCK));
+        FriendService service = new FriendService(friendships, users, mock(GamificationService.class), new AnalysisCooldown(CLOCK), mock(com.dailytracker.nutrition.repository.UserPreferenceRepository.class));
 
         service.request(me.getId(), "Nobody@Example.com");
         verify(friendships, never()).save(any());
         assertThatThrownBy(() -> service.request(me.getId(), "anna@example.com")).isInstanceOf(InvalidRequestException.class);
 
-        FriendService fresh = new FriendService(friendships, users, mock(GamificationService.class), new AnalysisCooldown(CLOCK));
+        FriendService fresh = new FriendService(friendships, users, mock(GamificationService.class), new AnalysisCooldown(CLOCK), mock(com.dailytracker.nutrition.repository.UserPreferenceRepository.class));
         fresh.request(me.getId(), "ben@example.com");
         assertThat(saved).hasSize(1);
         assertThat(saved.get(0).getAddresseeId()).isEqualTo(ben.getId());
@@ -182,7 +182,7 @@ class Batch3ServicesTest {
         when(users.findByEmail("ben@example.com")).thenReturn(Optional.of(ben));
         when(friendships.findBetween(me.getId(), ben.getId())).thenReturn(List.of(theirs));
         when(friendships.findInvolving(me.getId())).thenReturn(List.of(theirs));
-        new FriendService(friendships, users, mock(GamificationService.class), new AnalysisCooldown(CLOCK)).request(me.getId(), "ben@example.com");
+        new FriendService(friendships, users, mock(GamificationService.class), new AnalysisCooldown(CLOCK), mock(com.dailytracker.nutrition.repository.UserPreferenceRepository.class)).request(me.getId(), "ben@example.com");
         assertThat(theirs.getStatus()).isEqualTo(Friendship.Status.ACCEPTED);
         verify(friendships, never()).save(any());
     }
@@ -190,9 +190,9 @@ class Batch3ServicesTest {
     @Test
     void leaderboardRanksByWeeklyXpThenStreak() {
         List<FriendsResponse.Entry> ranked = FriendService.rank(List.of(
-                new FriendsResponse.Entry(null, "Anna", true, 80, 3, 2, "SPROUT"),
-                new FriendsResponse.Entry(UUID.randomUUID(), "Ben", false, 120, 1, 1, "SEEDLING"),
-                new FriendsResponse.Entry(UUID.randomUUID(), "Cleo", false, 80, 5, 3, "SAPLING")));
+                new FriendsResponse.Entry(null, "Anna", true, 80, 3, 2, "SPROUT", null),
+                new FriendsResponse.Entry(UUID.randomUUID(), "Ben", false, 120, 1, 1, "SEEDLING", null),
+                new FriendsResponse.Entry(UUID.randomUUID(), "Cleo", false, 80, 5, 3, "SAPLING", null)));
         assertThat(ranked).extracting(FriendsResponse.Entry::firstName).containsExactly("Ben", "Cleo", "Anna");
     }
 

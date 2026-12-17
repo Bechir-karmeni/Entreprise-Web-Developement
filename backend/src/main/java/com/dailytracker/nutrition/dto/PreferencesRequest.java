@@ -12,6 +12,12 @@ public record PreferencesRequest(
         @Pattern(regexp = "en|de", message = "Language must be en or de.") String language,
         LocalDate lunchTipDismissedOn,
         @Size(max = 10) List<Allergen> allergens,
-        Boolean weeklyReport
+        Boolean weeklyReport,
+        /** Option numbers of the avatar, for example "skin=2;hair=5;". An empty string removes the avatar. */
+        @Size(max = 120) @Pattern(regexp = "([a-z]{1,12}=[0-9]{1,2};){0,12}", message = "The avatar could not be read.") String avatar,
+        LocalDate dayReviewShownOn
 ) {
+    public PreferencesRequest(String language, LocalDate lunchTipDismissedOn, List<Allergen> allergens, Boolean weeklyReport) {
+        this(language, lunchTipDismissedOn, allergens, weeklyReport, null, null);
+    }
 }

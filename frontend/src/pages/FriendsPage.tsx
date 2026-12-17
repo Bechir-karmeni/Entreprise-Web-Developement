@@ -5,6 +5,8 @@ import { useToast } from "../components/Toaster";
 import { ApiError } from "../api/http";
 import { friendsApi, type FriendsOverview } from "../api/socialApi";
 import { useI18n } from "../i18n/useI18n";
+import { Avatar } from "../components/Avatar";
+import { decodeAvatar } from "../lib/avatar";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -147,8 +149,11 @@ export default function FriendsPage() {
                   <tr key={entry.friendshipId ?? "me"} className={entry.you ? "bg-ink-50" : undefined}>
                     <td className="px-6 py-3 font-mono">{index + 1}</td>
                     <td className="py-3 pr-3">
-                      <span className="font-medium">{entry.firstName}</span>
-                      {entry.you && <span className="chip ml-2">{f.you}</span>}
+                      <span className="flex items-center gap-2">
+                        <Avatar config={decodeAvatar(entry.avatar, entry.firstName)} size={32} className="rounded-full" />
+                        <span className="font-medium">{entry.firstName}</span>
+                        {entry.you && <span className="chip">{f.you}</span>}
+                      </span>
                     </td>
                     <td className="py-3 pr-3 text-right font-mono">{entry.weekXp}</td>
                     <td className="py-3 pr-3 text-right font-mono max-sm:hidden">{f.days.replace("{count}", String(entry.streak))}</td>

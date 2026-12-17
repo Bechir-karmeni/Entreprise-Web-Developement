@@ -45,4 +45,21 @@ class PreferenceServiceTest {
         assertEquals("de", response.language());
         assertEquals(LocalDate.of(2026, 12, 1), response.lunchTipDismissedOn());
     }
+
+    @Test
+    void avatarAndReviewDayAreSavedAndAnEmptyAvatarRemovesIt() {
+        UserPreference saved = new UserPreference(USER);
+        when(repository.findById(USER)).thenReturn(Optional.of(saved));
+        when(repository.save(any(UserPreference.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        PreferenceService service = new PreferenceService(repository);
+
+        PreferencesResponse response = service.update(USER,
+                new PreferencesRequest(null, null, null, null, "skin=2;hair=5;", LocalDate.of(2026, 12, 17)));
+        assertEquals("skin=2;hair=5;", response.avatar());
+        assertEquals(LocalDate.of(2026, 12, 17), response.dayReviewShownOn());
+        assertEquals("en", response.language());
+
+        assertNull(service.update(USER, new PreferencesRequest(null, null, null, null, "", null)).avatar());
+        assertEquals(LocalDate.of(2026, 12, 17), saved.getDayReviewShownOn());
+    }
 }

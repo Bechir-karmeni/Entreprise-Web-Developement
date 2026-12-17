@@ -14,6 +14,8 @@ export interface LeaderboardEntry {
   streak: number;
   level: number;
   levelName: string;
+  /** The friend's avatar ("skin=2;hair=5;..."), or null when they have not built one. */
+  avatar: string | null;
 }
 
 export interface FriendsOverview {
@@ -26,6 +28,7 @@ export interface HouseholdMember {
   firstName: string;
   owner: boolean;
   you: boolean;
+  avatar: string | null;
 }
 
 export interface Household {

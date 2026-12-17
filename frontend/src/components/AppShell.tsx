@@ -3,6 +3,9 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { MealLogDialog } from "./MealLogDialog";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { LunchSuggestionHost } from "./LunchSuggestionHost";
+import { DayReviewHost } from "./DayReviewHost";
+import { Avatar } from "./Avatar";
+import { useMyAvatar } from "../lib/avatarStore";
 import { Wordmark } from "./BrandMark";
 import { LogMealContext } from "./logMealContext";
 import { LayoutDebug } from "./LayoutDebug";
@@ -212,6 +215,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
       {logOpen && <MealLogDialog initialMeal={logMeal} onClose={() => setLogOpen(false)} />}
       <AssistantButton label={t.assistant.open} onOpen={() => openAssistant()} />
       <LunchSuggestionHost />
+      <DayReviewHost />
       {import.meta.env.DEV && location.search.includes("debug") && <LayoutDebug />}
     </div>
   );
@@ -282,12 +286,13 @@ function TabLink({ item, label, active }: { item: NavItem; label: string; active
 }
 
 function UserBlock({ name, email, onLogout, logoutLabel, settingsLabel, compact = false }: { name: string; email: string; onLogout: () => void; logoutLabel: string; settingsLabel: string; compact?: boolean }) {
-  const initial = name.charAt(0).toUpperCase() || "?";
+  const { config } = useMyAvatar();
+  const { t } = useI18n();
   return (
     <div className={`flex items-center gap-3 ${compact ? "justify-center xl:justify-start" : ""}`}>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-ink-900/30 font-serif text-lg text-ink-900" aria-hidden="true">
-        {initial}
-      </span>
+      <Link to="/avatar" className="shrink-0 rounded-full" aria-label={t.buddy.editAvatar} title={t.buddy.editAvatar}>
+        <Avatar config={config} size={40} className="rounded-full transition-transform hover:scale-105" />
+      </Link>
       <div className={`min-w-0 flex-1 ${compact ? "max-xl:hidden" : ""}`}>
         <p className="truncate text-sm font-medium">{name}</p>
         <p className="truncate text-xs text-ink-500">{email}</p>

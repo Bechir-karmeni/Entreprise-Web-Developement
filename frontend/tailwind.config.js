@@ -140,6 +140,7 @@ export default {
         "toast-in": { from: { opacity: "0", transform: "translateY(8px)" }, to: { opacity: "1", transform: "translateY(0)" } },
         pop: { "0%": { transform: "scale(1)" }, "40%": { transform: "scale(1.06)" }, "100%": { transform: "scale(1)" } },
         shimmer: { from: { backgroundPosition: "-200% 0" }, to: { backgroundPosition: "200% 0" } },
+        hop: { "0%, 100%": { transform: "translateY(0) rotate(0)" }, "30%": { transform: "translateY(-10%) rotate(-4deg)" }, "60%": { transform: "translateY(0) rotate(3deg)" } },
       },
       animation: {
         "fade-in": "fade-in 240ms ease-out both",
@@ -148,6 +149,7 @@ export default {
         "toast-in": "toast-in 200ms ease-out both",
         pop: "pop 320ms ease-out",
         shimmer: "shimmer 1.6s linear infinite",
+        hop: "hop 600ms ease-out",
       },
     },
   },

@@ -8,6 +8,7 @@ import com.dailytracker.nutrition.entity.User;
 import com.dailytracker.nutrition.exception.InvalidRequestException;
 import com.dailytracker.nutrition.repository.HouseholdMemberRepository;
 import com.dailytracker.nutrition.repository.HouseholdRepository;
+import com.dailytracker.nutrition.repository.UserPreferenceRepository;
 import com.dailytracker.nutrition.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,10 +36,12 @@ public class HouseholdService implements HouseholdLookup {
     private final HouseholdMemberRepository members;
     private final UserRepository users;
     private final AnalysisCooldown cooldown;
+    private final UserPreferenceRepository preferences;
     private final SecureRandom random = new SecureRandom();
 
     public HouseholdService(HouseholdRepository households, HouseholdMemberRepository members, UserRepository users,
-                            AnalysisCooldown cooldown) {
+                            AnalysisCooldown cooldown, UserPreferenceRepository preferences) {
+        this.preferences = preferences;
         this.households = households;
         this.members = members;
         this.users = users;
@@ -153,10 +156,17 @@ public class HouseholdService implements HouseholdLookup {
         List<HouseholdMember> list = members.findByHouseholdIdOrderByJoinedAtAsc(household.getId());
         Map<UUID, User> byId = users.findAllById(list.stream().map(HouseholdMember::getUserId).toList()).stream()
                 .collect(Collectors.toMap(User::getId, Function.identity()));
+        Map<UUID, String> avatars = new java.util.HashMap<>();
+        preferences.findAllById(list.stream().map(HouseholdMember::getUserId).toList()).forEach(preference -> {
+            if (preference.getAvatar() != null) {
+                avatars.put(preference.getUserId(), preference.getAvatar());
+            }
+        });
         List<HouseholdResponse.Member> people = list.stream()
                 .map(member -> new HouseholdResponse.Member(member.getUserId(),
                         byId.containsKey(member.getUserId()) ? byId.get(member.getUserId()).getFirstName() : "?",
-                        member.getUserId().equals(household.getOwnerUserId()), member.getUserId().equals(userId)))
+                        member.getUserId().equals(household.getOwnerUserId()), member.getUserId().equals(userId),
+                        avatars.get(member.getUserId())))
                 .toList();
         return new HouseholdResponse(household.getName(), household.getInviteCode(),
                 household.getOwnerUserId().equals(userId), people);

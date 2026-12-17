@@ -7,6 +7,7 @@ import com.dailytracker.nutrition.entity.User;
 import com.dailytracker.nutrition.exception.InvalidRequestException;
 import com.dailytracker.nutrition.exception.ResourceNotFoundException;
 import com.dailytracker.nutrition.repository.FriendshipRepository;
+import com.dailytracker.nutrition.repository.UserPreferenceRepository;
 import com.dailytracker.nutrition.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,9 +33,11 @@ public class FriendService {
     private final UserRepository users;
     private final GamificationService gamification;
     private final AnalysisCooldown cooldown;
+    private final UserPreferenceRepository preferences;
 
     public FriendService(FriendshipRepository friendships, UserRepository users, GamificationService gamification,
-                         AnalysisCooldown cooldown) {
+                         AnalysisCooldown cooldown, UserPreferenceRepository preferences) {
+        this.preferences = preferences;
         this.friendships = friendships;
         this.users = users;
         this.gamification = gamification;
@@ -108,11 +111,21 @@ public class FriendService {
 
         List<FriendsResponse.Entry> board = new ArrayList<>();
         User me = users.findById(userId).orElseThrow(() -> new ResourceNotFoundException("User not found."));
-        board.add(entry(null, me, true));
-        all.stream()
+        List<Friendship> accepted = all.stream()
                 .filter(friendship -> friendship.getStatus() == Friendship.Status.ACCEPTED)
                 .filter(friendship -> byId.containsKey(friendship.other(userId)))
-                .forEach(friendship -> board.add(entry(friendship.getId(), byId.get(friendship.other(userId)), false)));
+                .toList();
+        List<UUID> people = new ArrayList<>(accepted.stream().map(friendship -> friendship.other(userId)).toList());
+        people.add(userId);
+        Map<UUID, String> avatars = new java.util.HashMap<>();
+        preferences.findAllById(people).forEach(preference -> {
+            if (preference.getAvatar() != null) {
+                avatars.put(preference.getUserId(), preference.getAvatar());
+            }
+        });
+        board.add(entry(null, me, true, avatars.get(userId)));
+        accepted.forEach(friendship -> board.add(entry(friendship.getId(), byId.get(friendship.other(userId)), false,
+                avatars.get(friendship.other(userId)))));
         return new FriendsResponse(incoming, rank(board));
     }
 
@@ -124,10 +137,10 @@ public class FriendService {
                 .toList();
     }
 
-    private FriendsResponse.Entry entry(UUID friendshipId, User user, boolean you) {
+    private FriendsResponse.Entry entry(UUID friendshipId, User user, boolean you, String avatar) {
         GamificationService.PublicStats stats = gamification.publicStats(user.getId());
         return new FriendsResponse.Entry(friendshipId, user.getFirstName(), you, stats.weekXp(), stats.streak(),
-                stats.level().number(), stats.level().name());
+                stats.level().number(), stats.level().name(), avatar);
     }
 
     private void requireRoom(UUID userId) {

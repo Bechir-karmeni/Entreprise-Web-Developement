@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+import { reviewDay } from "./dayReview";
+import type { MealType, NutrientTotals } from "../types/food";
+
+const TARGETS = { calories: 2000, proteinGrams: 100, fiberGrams: 30 };
+const ALL: MealType[] = ["BREAKFAST", "LUNCH", "DINNER"];
+
+function totals(calories: number, proteinGrams = 100, fiberGrams = 30): NutrientTotals {
+  return { calories, proteinGrams, carbsGrams: 0, fatGrams: 0, fiberGrams };
+}
+
+describe("reviewDay", () => {
+  it("praises a day on target with enough protein and fibre", () => {
+    const review = reviewDay(totals(2000), TARGETS, ALL, 21);
+    expect(review.verdict).toBe("great");
+    expect(review.wins).toEqual(["calories", "protein", "fiber"]);
+    expect(review.mood).toBe("proud");
+  });
+
+  it("asks for more food when far too little was eaten, even with good protein", () => {
+    const review = reviewDay(totals(1200, 110, 35), TARGETS, ALL, 21);
+    expect(review.verdict).toBe("eatMore");
+    expect(review.tips[0]).toBe("eatMore");
+    expect(review.wins).toEqual([]);
+    expect(review.mood).toBe("hungry");
+  });
+
+  it("gives a calm tip, not praise, for a day well over the target", () => {
+    const review = reviewDay(totals(2600, 100, 10), TARGETS, ALL, 21);
+    expect(review.verdict).toBe("over");
+    expect(review.tips).toEqual(["overTomorrow", "fiber"]);
+  });
+
+  it("calls a day good and names what to add when protein or fibre is short", () => {
+    const review = reviewDay(totals(1900, 60, 30), TARGETS, ALL, 21);
+    expect(review.verdict).toBe("good");
+    expect(review.wins).toEqual(["calories", "fiber"]);
+    expect(review.tips).toEqual(["protein"]);
+  });
+
+  it("does not judge before dinner, and points to the next meal", () => {
+    const review = reviewDay(totals(500), TARGETS, ["BREAKFAST"], 12);
+    expect(review.complete).toBe(false);
+    expect(review.verdict).toBeNull();
+    expect(review.nextMeal).toBe("LUNCH");
+    expect(review.nudge).toBe("lunch");
+  });
+
+  it("speaks up late in the evening when very little has been eaten", () => {
+    const review = reviewDay(totals(600), TARGETS, ["BREAKFAST", "LUNCH"], 21);
+    expect(review.nudge).toBe("eveningLow");
+    expect(review.mood).toBe("hungry");
+  });
+
+  it("snacks do not complete the day", () => {
+    expect(reviewDay(totals(2000), TARGETS, ["BREAKFAST", "LUNCH", "SNACK"], 18).complete).toBe(false);
+  });
+});

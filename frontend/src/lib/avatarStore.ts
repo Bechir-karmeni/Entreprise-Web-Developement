@@ -1,0 +1,50 @@
+import { useEffect, useSyncExternalStore } from "react";
+import { preferencesApi } from "../api/preferencesApi";
+import { useAuth } from "../auth/useAuth";
+import { decodeAvatar, encodeAvatar, type AvatarConfig } from "./avatar";
+
+/**
+ * The signed-in user's avatar, loaded once per login from the server and shared by the sidebar, the dashboard
+ * and the editor. Kept in memory only. Until the user saves one, a starting avatar is made from their email.
+ */
+let stored: string | null = null;
+let loadedFor: string | null = null;
+const listeners = new Set<() => void>();
+
+function emit() {
+  listeners.forEach((listener) => listener());
+}
+
+export function useMyAvatar(): { config: AvatarConfig; custom: boolean } {
+  const { user } = useAuth();
+  useEffect(() => {
+    if (!user || loadedFor === user.id) return;
+    loadedFor = user.id;
+    stored = null;
+    emit();
+    preferencesApi
+      .get()
+      .then((preferences) => {
+        stored = preferences.avatar ?? null;
+        emit();
+      })
+      .catch(() => {
+        loadedFor = null;
+      });
+  }, [user]);
+  const text = useSyncExternalStore(
+    (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    () => stored,
+  );
+  return { config: decodeAvatar(text, user?.email ?? ""), custom: text !== null };
+}
+
+/** Saves the avatar on the server and updates every place that shows it. */
+export async function saveMyAvatar(config: AvatarConfig): Promise<void> {
+  const saved = await preferencesApi.update({ avatar: encodeAvatar(config) });
+  stored = saved.avatar ?? null;
+  emit();
+}

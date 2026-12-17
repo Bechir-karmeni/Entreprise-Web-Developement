@@ -10,6 +10,10 @@ export interface Preferences {
   allergens: string[];
   /** Weekly email report every Monday (opt-in). */
   weeklyReport: boolean;
+  /** The avatar the user built ("skin=2;hair=5;..."), or null before they save one. */
+  avatar?: string | null;
+  /** Day (YYYY-MM-DD) the end-of-day review last popped up, so it shows once per day. */
+  dayReviewShownOn?: string | null;
 }
 
 export const preferencesApi = {
