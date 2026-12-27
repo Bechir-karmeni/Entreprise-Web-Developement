@@ -45,6 +45,17 @@ export function useMyAvatar(): { config: AvatarConfig; custom: boolean; loaded: 
   return { config: decodeAvatar(text, user?.email ?? ""), custom: text !== null, loaded: loaded && loadedFor === user?.id };
 }
 
+/** Set when a new user picks "Skip for now", so they are not sent back to the builder in this session. */
+let skipped = false;
+
+export function skipAvatarSetup() {
+  skipped = true;
+}
+
+export function avatarSetupSkipped(): boolean {
+  return skipped;
+}
+
 /** Saves the avatar on the server and updates every place that shows it. */
 export async function saveMyAvatar(config: AvatarConfig): Promise<void> {
   const saved = await preferencesApi.update({ avatar: encodeAvatar(config) });

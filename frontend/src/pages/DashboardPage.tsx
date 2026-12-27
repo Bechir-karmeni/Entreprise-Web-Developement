@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { PageSkeleton } from "../components/PageSkeleton";
 import { Link, useNavigate } from "react-router-dom";
-import { useMyAvatar } from "../lib/avatarStore";
+import { avatarSetupSkipped, useMyAvatar } from "../lib/avatarStore";
 import { Avatar } from "../components/Avatar";
 import { CalorieFigure } from "../components/CalorieFigure";
 import { useLogMeal } from "../components/logMealContext";
@@ -51,6 +51,11 @@ export default function DashboardPage() {
   const [editing, setEditing] = useState(false);
   const navigate = useNavigate();
   const avatar = useMyAvatar();
+  // New users build their avatar first (step 1), then set up their program (step 2).
+  const needsAvatarFirst = state.status === "noProfile" && avatar.loaded && !avatar.custom && !avatarSetupSkipped();
+  useEffect(() => {
+    if (needsAvatarFirst) navigate("/avatar?welcome=1", { replace: true });
+  }, [needsAvatarFirst, navigate]);
   useFoodLogChanged(() => setReloadKey((current) => current + 1));
 
   useEffect(() => {
@@ -118,8 +123,9 @@ export default function DashboardPage() {
         </p>
       )}
 
-      {state.status === "noProfile" && (
-        <ProfileForm onSaved={() => navigate(avatar.custom ? "/dashboard" : "/avatar?welcome=1")} />
+      {state.status === "noProfile" && !needsAvatarFirst && avatar.custom && <p className="eyebrow">{t.avatar.step2}</p>}
+      {state.status === "noProfile" && !needsAvatarFirst && (
+        <ProfileForm onSaved={() => setReloadKey((current) => current + 1)} />
       )}
 
       {state.status === "ready" && !editing && avatar.loaded && !avatar.custom && (

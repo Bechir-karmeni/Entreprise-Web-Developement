@@ -14,7 +14,7 @@ import {
   randomAvatar,
   type AvatarConfig,
 } from "../lib/avatar";
-import { saveMyAvatar, useMyAvatar } from "../lib/avatarStore";
+import { saveMyAvatar, skipAvatarSetup, useMyAvatar } from "../lib/avatarStore";
 
 type Part = keyof AvatarConfig;
 
@@ -115,7 +115,7 @@ export default function AvatarPage() {
           </div>
           {touched && <p className="text-xs text-ink-600">{a.unsaved}</p>}
           {welcome && !custom && (
-            <Link to="/dashboard" className="block text-sm text-ink-600 underline underline-offset-4 hover:text-ink-900">
+            <Link to="/dashboard" onClick={skipAvatarSetup} className="block text-sm text-ink-600 underline underline-offset-4 hover:text-ink-900">
               {a.later}
             </Link>
           )}
