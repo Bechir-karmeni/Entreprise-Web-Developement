@@ -405,6 +405,13 @@ export const de: Messages = {
     },
   },
   avatar: {
+    promptTitle: "Erstelle deinen eigenen Avatar",
+    promptText: "Wähle Gesicht, Haare, Extras und Farben deines Begleiters durch den Tag. Das dauert eine Minute.",
+    promptButton: "Meinen Avatar erstellen",
+    welcomeTitle: "Willkommen! Erstelle deinen Avatar",
+    welcomeText: "Gestalte die Figur, die dich begleitet: Sie reagiert auf deine Mahlzeiten und erscheint bei deinen Freunden. Du kannst sie jederzeit ändern.",
+    saveAndStart: "Speichern und loslegen",
+    later: "Später",
     title: "Dein Avatar",
     subtitle: "Gestalte die Figur, die dich begleitet. Sie erscheint im Dashboard, im Menü und bei deinen Freunden.",
     previewLabel: "Vorschau deines Avatars",

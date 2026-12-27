@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { AppShell } from "../components/AppShell";
 import { Avatar, type AvatarMood } from "../components/Avatar";
 import { useToast } from "../components/Toaster";
@@ -33,7 +34,10 @@ export default function AvatarPage() {
   const { t } = useI18n();
   const a = t.avatar;
   const toast = useToast();
-  const { config: saved } = useMyAvatar();
+  const { config: saved, custom } = useMyAvatar();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const welcome = params.get("welcome") === "1";
   const [draft, setDraft] = useState<AvatarConfig>(saved);
   const [touched, setTouched] = useState(false);
   const [mood, setMood] = useState<AvatarMood>("default");
@@ -57,6 +61,7 @@ export default function AvatarPage() {
       await saveMyAvatar(draft);
       setTouched(false);
       toast({ message: a.saved });
+      if (welcome) navigate("/dashboard");
     } catch (failure) {
       setError(failure instanceof ApiError ? failure.message : t.common.genericError);
     } finally {
@@ -67,7 +72,7 @@ export default function AvatarPage() {
   const optionLabels = a.options as Record<Part, string[]>;
 
   return (
-    <AppShell title={a.title} subtitle={a.subtitle}>
+    <AppShell title={welcome ? a.welcomeTitle : a.title} subtitle={welcome ? a.welcomeText : a.subtitle}>
       <div className="grid gap-4 lg:grid-cols-3">
         <aside className="card space-y-4 p-6 lg:sticky lg:top-4 lg:self-start">
           <div className="flex justify-center">
@@ -95,7 +100,7 @@ export default function AvatarPage() {
           {error && <p role="alert" className="alert-error">{error}</p>}
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-primary flex-1" disabled={saving} onClick={save}>
-              {saving ? t.common.loading : a.save}
+              {saving ? t.common.loading : welcome ? a.saveAndStart : a.save}
             </button>
             <button
               type="button"
@@ -109,6 +114,11 @@ export default function AvatarPage() {
             </button>
           </div>
           {touched && <p className="text-xs text-ink-600">{a.unsaved}</p>}
+          {welcome && !custom && (
+            <Link to="/dashboard" className="block text-sm text-ink-600 underline underline-offset-4 hover:text-ink-900">
+              {a.later}
+            </Link>
+          )}
         </aside>
 
         <div className="space-y-4 lg:col-span-2">

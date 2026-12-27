@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { PageSkeleton } from "../components/PageSkeleton";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useMyAvatar } from "../lib/avatarStore";
+import { Avatar } from "../components/Avatar";
 import { CalorieFigure } from "../components/CalorieFigure";
 import { useLogMeal } from "../components/logMealContext";
 import { ChatIcon, PlusIcon, SendIcon } from "../components/icons";
@@ -47,6 +49,8 @@ export default function DashboardPage() {
   const [today] = useState(() => new Date());
   const [reloadKey, setReloadKey] = useState(0);
   const [editing, setEditing] = useState(false);
+  const navigate = useNavigate();
+  const avatar = useMyAvatar();
   useFoodLogChanged(() => setReloadKey((current) => current + 1));
 
   useEffect(() => {
@@ -115,7 +119,18 @@ export default function DashboardPage() {
       )}
 
       {state.status === "noProfile" && (
-        <ProfileForm onSaved={() => setReloadKey((current) => current + 1)} />
+        <ProfileForm onSaved={() => navigate(avatar.custom ? "/dashboard" : "/avatar?welcome=1")} />
+      )}
+
+      {state.status === "ready" && !editing && avatar.loaded && !avatar.custom && (
+        <section className="card flex flex-wrap items-center gap-4 border-brand-700/40 p-5">
+          <Avatar config={avatar.config} size={56} className="rounded-full opacity-70" />
+          <div className="min-w-0 flex-1">
+            <p className="font-serif text-lg">{t.avatar.promptTitle}</p>
+            <p className="text-sm text-ink-600">{t.avatar.promptText}</p>
+          </div>
+          <Link to="/avatar?welcome=1" className="btn-primary">{t.avatar.promptButton}</Link>
+        </section>
       )}
 
       {state.status === "ready" && !editing && (

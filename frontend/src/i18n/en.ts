@@ -402,6 +402,13 @@ export const en = {
     },
   },
   avatar: {
+    promptTitle: "Create your own avatar",
+    promptText: "Pick the face, hair, extras and colours of the buddy who follows your day. It takes a minute.",
+    promptButton: "Create my avatar",
+    welcomeTitle: "Welcome! Create your avatar",
+    welcomeText: "Make the character who keeps you company: it reacts to your meals and shows up for your friends. You can change it any time.",
+    saveAndStart: "Save and start",
+    later: "Skip for now",
     title: "Your avatar",
     subtitle: "Build the character who keeps you company. It shows on your dashboard, in the menu and to your friends.",
     previewLabel: "Preview of your avatar",
