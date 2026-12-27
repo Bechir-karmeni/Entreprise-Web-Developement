@@ -61,9 +61,16 @@ export function DayBuddyCard({
           aria-label={b.tapLabel}
           title={b.tapLabel}
         >
-          {/* The key restarts the hop animation on every tap. */}
-          <Avatar key={hops} config={config} mood={review.mood} size={104} className={hops > 0 ? "animate-hop" : ""} />
+          <span className="relative block h-[124px] w-[124px]">
+            <ProgressRing percent={review.percent} mood={review.mood} />
+            {/* The key restarts the hop animation on every tap. */}
+            <Avatar key={hops} config={config} mood={review.mood} size={104} className={`absolute left-[10px] top-[10px] ${hops > 0 ? "animate-hop" : ""}`} />
+          </span>
         </button>
+        <p className="text-center text-xs" aria-live="polite">
+          <span className="font-medium">{b.moodNames[review.mood]}</span>
+          <span className="block max-w-[10rem] text-ink-600">{b.moodReasons[review.reason].replace("{percent}", String(review.percent))}</span>
+        </p>
         <Link to="/avatar" className="text-xs text-ink-600 underline underline-offset-4 hover:text-ink-900">
           {custom ? b.editAvatar : b.createAvatar}
         </Link>
@@ -122,5 +129,37 @@ export function DayBuddyCard({
 
       {showReview && <DayReviewDialog review={review} totals={totals} targets={targets} onClose={() => setShowReview(false)} />}
     </section>
+  );
+}
+
+const RING_TONE: Record<string, string> = {
+  happy: "#3e7a4c",
+  proud: "#3e7a4c",
+  hungry: "#c28a22",
+  concerned: "#c4472f",
+  sleepy: "#9a9a9a",
+  default: "#1c1a17",
+};
+
+/** Today's energy as a ring around the avatar; its colour follows the mood. Decorative: the numbers are in text. */
+function ProgressRing({ percent, mood }: { percent: number; mood: string }) {
+  const radius = 58;
+  const length = 2 * Math.PI * radius;
+  const filled = Math.min(100, Math.max(0, percent)) / 100;
+  return (
+    <svg viewBox="0 0 124 124" className="absolute inset-0 -rotate-90" aria-hidden="true">
+      <circle cx="62" cy="62" r={radius} fill="none" stroke="rgb(27 25 21 / 0.12)" strokeWidth="5" />
+      <circle
+        cx="62"
+        cy="62"
+        r={radius}
+        fill="none"
+        stroke={RING_TONE[mood] ?? RING_TONE.default}
+        strokeWidth="5"
+        strokeLinecap="round"
+        strokeDasharray={`${length * filled} ${length}`}
+        className="transition-[stroke-dasharray] duration-700"
+      />
+    </svg>
   );
 }

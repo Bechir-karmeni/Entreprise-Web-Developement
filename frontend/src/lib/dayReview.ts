@@ -11,6 +11,32 @@ export type Tip = "eatMore" | "protein" | "fiber" | "aBitMore" | "overTomorrow";
 /** What the buddy says before the day is complete. */
 export type Nudge = "breakfast" | "lunch" | "dinner" | "eveningLow" | "onTrack";
 
+/** Why the avatar looks the way it does right now. */
+export type MoodReason = "sleepy" | "waiting" | "behind" | "onPace" | "ahead" | "great" | "good" | "eatMore" | "over";
+
+/**
+ * The share of the day's energy a person has usually eaten by this hour: nothing before 8:00,
+ * then rising evenly to all of it by 21:00. Used to tell "behind" from "on pace" before the day is complete.
+ */
+export function expectedShare(hour: number): number {
+  return Math.min(1, Math.max(0, (hour - 8) / 13));
+}
+
+/**
+ * The avatar's mood from today's progress so far. Before all main meals are logged it compares what was eaten
+ * with what is usual by this hour; once the day is complete it follows the review.
+ */
+export function progressMood(ratio: number, hour: number, anyLogged: boolean): { mood: AvatarMood; reason: MoodReason } {
+  if (!anyLogged) {
+    return hour < 11 ? { mood: "sleepy", reason: "sleepy" } : { mood: "hungry", reason: "behind" };
+  }
+  if (ratio > 1.1) return { mood: "concerned", reason: "ahead" };
+  const expected = expectedShare(hour);
+  if (ratio < expected - 0.35) return { mood: "hungry", reason: "behind" };
+  if (ratio < expected - 0.15) return { mood: "default", reason: "waiting" };
+  return { mood: "happy", reason: "onPace" };
+}
+
 export interface DayReview {
   /** All main meals are logged, so the day can be judged. */
   complete: boolean;
@@ -23,6 +49,7 @@ export interface DayReview {
   /** Calories eaten as a share of the target, in whole percent. */
   percent: number;
   mood: AvatarMood;
+  reason: MoodReason;
 }
 
 /** Above this share of the protein or fibre target, that nutrient counts as a win. */
@@ -50,10 +77,10 @@ export function reviewDay(
   if (nextMeal !== null) {
     // Late in the evening with little eaten: say so even before dinner is logged.
     if (hour >= 20 && ratio < 0.5) {
-      return { ...base, complete: false, verdict: null, nudge: "eveningLow", mood: "hungry", tips: ["eatMore"] };
+      return { ...base, complete: false, verdict: null, nudge: "eveningLow", mood: "hungry", reason: "behind", tips: ["eatMore"] };
     }
     const nudge: Nudge = ratio >= 0.6 && nextMeal === "DINNER" ? "onTrack" : (nextMeal.toLowerCase() as Nudge);
-    return { ...base, complete: false, verdict: null, nudge, mood: ratio > 0 ? "happy" : "default" };
+    return { ...base, complete: false, verdict: null, nudge, ...progressMood(ratio, hour, logged.size > 0) };
   }
 
   const wins: Win[] = [];
@@ -61,13 +88,13 @@ export function reviewDay(
   if (ratio < 0.75) {
     tips.push("eatMore");
     if (!proteinOk) tips.push("protein");
-    return { ...base, complete: true, verdict: "eatMore", nudge: null, wins, tips, mood: "hungry" };
+    return { ...base, complete: true, verdict: "eatMore", nudge: null, wins, tips, mood: "hungry", reason: "eatMore" };
   }
   if (ratio > 1.2) {
     tips.push("overTomorrow");
     if (!fiberOk) tips.push("fiber");
     if (proteinOk) wins.push("protein");
-    return { ...base, complete: true, verdict: "over", nudge: null, wins, tips, mood: "concerned" };
+    return { ...base, complete: true, verdict: "over", nudge: null, wins, tips, mood: "concerned", reason: "over" };
   }
   const inRange = ratio >= 0.85 && ratio <= 1.15;
   if (inRange) wins.push("calories");
@@ -78,5 +105,5 @@ export function reviewDay(
   if (ratio < 0.85) tips.push("aBitMore");
   if (ratio > 1.15) tips.push("overTomorrow");
   const great = wins.length === 3;
-  return { ...base, complete: true, verdict: great ? "great" : "good", nudge: null, wins, tips, mood: great ? "proud" : "happy" };
+  return { ...base, complete: true, verdict: great ? "great" : "good", nudge: null, wins, tips, mood: great ? "proud" : "happy", reason: great ? "great" : "good" };
 }

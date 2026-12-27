@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { reviewDay } from "./dayReview";
+import { expectedShare, progressMood, reviewDay } from "./dayReview";
 import type { MealType, NutrientTotals } from "../types/food";
 
 const TARGETS = { calories: 2000, proteinGrams: 100, fiberGrams: 30 };
@@ -54,5 +54,30 @@ describe("reviewDay", () => {
 
   it("snacks do not complete the day", () => {
     expect(reviewDay(totals(2000), TARGETS, ["BREAKFAST", "LUNCH", "SNACK"], 18).complete).toBe(false);
+  });
+});
+
+describe("progressMood", () => {
+  it("is sleepy in the morning before anything is logged, hungry later on", () => {
+    expect(progressMood(0, 8, false)).toEqual({ mood: "sleepy", reason: "sleepy" });
+    expect(progressMood(0, 13, false)).toEqual({ mood: "hungry", reason: "behind" });
+  });
+
+  it("compares what was eaten with what is usual by this hour", () => {
+    // 14:00: usually about 46 % eaten.
+    expect(expectedShare(14)).toBeCloseTo(6 / 13);
+    expect(progressMood(0.45, 14, true).mood).toBe("happy");
+    expect(progressMood(0.25, 14, true)).toEqual({ mood: "default", reason: "waiting" });
+    expect(progressMood(0.05, 14, true)).toEqual({ mood: "hungry", reason: "behind" });
+  });
+
+  it("is worried when the target is already passed before the day is complete", () => {
+    expect(progressMood(1.2, 15, true)).toEqual({ mood: "concerned", reason: "ahead" });
+  });
+
+  it("feeds the review of an unfinished day", () => {
+    const review = reviewDay(totals(200), TARGETS, ["BREAKFAST"], 16);
+    expect(review.mood).toBe("hungry");
+    expect(review.reason).toBe("behind");
   });
 });

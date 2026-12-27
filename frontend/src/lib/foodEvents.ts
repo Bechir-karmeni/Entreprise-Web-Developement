@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const FOOD_LOG_CHANGED = "food-log-changed";
+export const FOOD_LOG_CHANGED = "food-log-changed";
 
 /** Tells every open page that the food log changed, so it can reload its numbers. */
 export function notifyFoodLogChanged(): void {

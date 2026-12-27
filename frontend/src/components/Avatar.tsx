@@ -13,7 +13,7 @@ import {
 } from "../lib/avatar";
 
 /** How the day is going, shown on the face. "default" keeps the expression the user picked. */
-export type AvatarMood = "default" | "happy" | "proud" | "hungry" | "concerned";
+export type AvatarMood = "default" | "happy" | "proud" | "hungry" | "concerned" | "sleepy";
 
 const INK = "#1c1a17";
 
@@ -47,8 +47,8 @@ export function Avatar({
   const hair = HAIR_STYLES[config.hair];
   const accessory = ACCESSORIES[config.accessory];
   const mouth =
-    mood === "happy" || mood === "proud" ? "grin" : mood === "hungry" ? "open" : mood === "concerned" ? "wavy" : MOUTHS[config.mouth];
-  const eyes = mood === "proud" ? "happy" : EYE_STYLES[config.eyes];
+    mood === "happy" || mood === "proud" ? "grin" : mood === "hungry" ? "open" : mood === "concerned" ? "wavy" : mood === "sleepy" ? "neutral" : MOUTHS[config.mouth];
+  const eyes = mood === "proud" ? "happy" : mood === "sleepy" ? "closed" : EYE_STYLES[config.eyes];
 
   return (
     <svg
@@ -167,7 +167,15 @@ function Brows({ mood, color }: { mood: AvatarMood; color: string }) {
   );
 }
 
-function Eyes({ style }: { style: (typeof EYE_STYLES)[number] }) {
+function Eyes({ style }: { style: (typeof EYE_STYLES)[number] | "closed" }) {
+  if (style === "closed") {
+    return (
+      <g fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round">
+        <path d="M46 58 Q50 61 54 58" />
+        <path d="M66 58 Q70 61 74 58" />
+      </g>
+    );
+  }
   if (style === "happy") {
     return (
       <g fill="none" stroke={INK} strokeWidth="2.4" strokeLinecap="round">

@@ -27,7 +27,7 @@ const SWATCHES: Partial<Record<Part, string[]>> = {
 };
 
 const PART_ORDER: Part[] = ["skin", "hair", "hairColor", "eyes", "mouth", "beard", "accessory", "shirt", "background"];
-const MOODS: AvatarMood[] = ["default", "happy", "proud", "hungry", "concerned"];
+const MOODS: AvatarMood[] = ["default", "sleepy", "happy", "proud", "hungry", "concerned"];
 
 /** Form pattern: build your avatar, with a live preview of how it reacts to your day. */
 export default function AvatarPage() {

@@ -6,6 +6,7 @@ import { LunchSuggestionHost } from "./LunchSuggestionHost";
 import { DayReviewHost } from "./DayReviewHost";
 import { Avatar } from "./Avatar";
 import { useMyAvatar } from "../lib/avatarStore";
+import { useTodayMood } from "../lib/todayMoodStore";
 import { Wordmark } from "./BrandMark";
 import { LogMealContext } from "./logMealContext";
 import { LayoutDebug } from "./LayoutDebug";
@@ -287,11 +288,13 @@ function TabLink({ item, label, active }: { item: NavItem; label: string; active
 
 function UserBlock({ name, email, onLogout, logoutLabel, settingsLabel, compact = false }: { name: string; email: string; onLogout: () => void; logoutLabel: string; settingsLabel: string; compact?: boolean }) {
   const { config } = useMyAvatar();
+  const today = useTodayMood();
   const { t } = useI18n();
+  const moodTitle = today ? `${t.buddy.moodNames[today.mood]}: ${t.buddy.moodReasons[today.reason].replace("{percent}", String(today.percent))}` : t.buddy.editAvatar;
   return (
     <div className={`flex items-center gap-3 ${compact ? "justify-center xl:justify-start" : ""}`}>
-      <Link to="/avatar" className="shrink-0 rounded-full" aria-label={t.buddy.editAvatar} title={t.buddy.editAvatar}>
-        <Avatar config={config} size={40} className="rounded-full transition-transform hover:scale-105" />
+      <Link to="/avatar" className="shrink-0 rounded-full" aria-label={`${t.buddy.editAvatar}. ${moodTitle}`} title={moodTitle}>
+        <Avatar config={config} mood={today?.mood ?? "default"} size={40} className="rounded-full transition-transform hover:scale-105" />
       </Link>
       <div className={`min-w-0 flex-1 ${compact ? "max-xl:hidden" : ""}`}>
         <p className="truncate text-sm font-medium">{name}</p>
