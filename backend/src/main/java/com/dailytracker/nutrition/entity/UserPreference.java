@@ -37,6 +37,12 @@ public class UserPreference {
     @Column(name = "day_review_shown_on")
     private LocalDate dayReviewShownOn;
 
+    @Column(nullable = false, length = 6)
+    private String theme = "light";
+
+    @Column(name = "tour_done", nullable = false)
+    private boolean tourDone;
+
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
@@ -57,6 +63,18 @@ public class UserPreference {
     public boolean isWeeklyReport() { return weeklyReport; }
     public String getAvatar() { return avatar; }
     public LocalDate getDayReviewShownOn() { return dayReviewShownOn; }
+    public String getTheme() { return theme; }
+    public boolean isTourDone() { return tourDone; }
+
+    public void setTheme(String theme) {
+        this.theme = theme;
+        this.updatedAt = Instant.now();
+    }
+
+    public void setTourDone(boolean tourDone) {
+        this.tourDone = tourDone;
+        this.updatedAt = Instant.now();
+    }
 
     public void setAvatar(String avatar) {
         this.avatar = avatar;

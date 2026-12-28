@@ -9,7 +9,7 @@ export type Verdict = "great" | "good" | "eatMore" | "over";
 export type Win = "calories" | "protein" | "fiber";
 export type Tip = "eatMore" | "protein" | "fiber" | "aBitMore" | "overTomorrow";
 /** What the buddy says before the day is complete. */
-export type Nudge = "breakfast" | "lunch" | "dinner" | "eveningLow" | "onTrack";
+export type Nudge = "breakfast" | "lunch" | "dinner" | "eveningLow" | "onTrack" | "ahead";
 
 /** Why the avatar looks the way it does right now. */
 export type MoodReason = "sleepy" | "waiting" | "behind" | "onPace" | "ahead" | "great" | "good" | "eatMore" | "over";
@@ -79,7 +79,8 @@ export function reviewDay(
     if (hour >= 20 && ratio < 0.5) {
       return { ...base, complete: false, verdict: null, nudge: "eveningLow", mood: "hungry", reason: "behind", tips: ["eatMore"] };
     }
-    const nudge: Nudge = ratio >= 0.6 && nextMeal === "DINNER" ? "onTrack" : (nextMeal.toLowerCase() as Nudge);
+    const nudge: Nudge =
+      ratio > 1.1 ? "ahead" : ratio >= 0.6 && nextMeal === "DINNER" ? "onTrack" : (nextMeal.toLowerCase() as Nudge);
     return { ...base, complete: false, verdict: null, nudge, ...progressMood(ratio, hour, logged.size > 0) };
   }
 

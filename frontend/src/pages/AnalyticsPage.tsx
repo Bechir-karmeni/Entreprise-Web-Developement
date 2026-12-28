@@ -120,9 +120,9 @@ function ReadyView({ targets, day }: { targets: TargetsResponse; day: DayLog | n
             <div className="mt-6 flex flex-col items-center gap-6 sm:flex-row">
               <Donut
                 segments={[
-                  { label: t.analytics.protein, value: proteinKcal, color: "#c4472f" },
-                  { label: t.analytics.carbs, value: carbsKcal, color: "#c28a22" },
-                  { label: t.analytics.fat, value: fatKcal, color: "#6f7a2c" },
+                  { label: t.analytics.protein, value: proteinKcal, color: "rgb(var(--c-protein))" },
+                  { label: t.analytics.carbs, value: carbsKcal, color: "rgb(var(--c-carbs))" },
+                  { label: t.analytics.fat, value: fatKcal, color: "rgb(var(--c-fat))" },
                 ]}
                 total={macroKcal}
               />
@@ -389,7 +389,7 @@ function Donut({ segments, total }: { segments: { label: string; value: number; 
   let offset = 0;
   return (
     <svg viewBox="0 0 160 160" className="h-44 w-44 shrink-0 -rotate-90" role="img" aria-label="Macro split">
-      <circle cx="80" cy="80" r={radius} fill="none" stroke="#ebe6da" strokeWidth="18" />
+      <circle cx="80" cy="80" r={radius} fill="none" className="stroke-ink-100" strokeWidth="18" />
       {segments.map((segment) => {
         const length = total > 0 ? (segment.value / total) * circumference : 0;
         const element = (
@@ -399,7 +399,7 @@ function Donut({ segments, total }: { segments: { label: string; value: number; 
             cy="80"
             r={radius}
             fill="none"
-            stroke={segment.color}
+            style={{ stroke: segment.color }}
             strokeWidth="18"
             strokeDasharray={`${length} ${circumference}`}
             strokeDashoffset={-offset}

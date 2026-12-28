@@ -62,4 +62,16 @@ class PreferenceServiceTest {
         assertNull(service.update(USER, new PreferencesRequest(null, null, null, null, "", null)).avatar());
         assertEquals(LocalDate.of(2026, 12, 17), saved.getDayReviewShownOn());
     }
+
+    @Test
+    void themeAndTourAreSaved() {
+        UserPreference saved = new UserPreference(USER);
+        when(repository.findById(USER)).thenReturn(Optional.of(saved));
+        when(repository.save(any(UserPreference.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        PreferenceService service = new PreferenceService(repository);
+        assertEquals("light", service.update(USER, new PreferencesRequest(null, null, null, null)).theme());
+        PreferencesResponse response = service.update(USER, new PreferencesRequest(null, null, null, null, null, null, "dark", true));
+        assertEquals("dark", response.theme());
+        assertEquals(true, response.tourDone());
+    }
 }

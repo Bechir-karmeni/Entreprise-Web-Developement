@@ -109,7 +109,7 @@ export function QuickAddFoodDialog({ onClose, onCreated }: QuickAddFoodDialogPro
   ];
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-ink-900/40 sm:items-center sm:p-6" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-black/50 sm:items-center sm:p-6" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"

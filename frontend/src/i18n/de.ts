@@ -383,6 +383,7 @@ export const de: Messages = {
       dinner: "Fast geschafft, {name}.",
       eveningLow: "Du musst etwas essen, {name}.",
       onTrack: "Du bist auf Kurs, {name}!",
+      ahead: "Du hast dein Ziel erreicht, {name}.",
     },
     nudge: {
       breakfast: "Starte mit einem Frühstück: Dann fällt der Rest des Tages leichter. Heute noch {kcal} kcal.",
@@ -390,6 +391,7 @@ export const de: Messages = {
       dinner: "Zwei Mahlzeiten erfasst. Erfasse dein Abendessen und ich sage dir, wie dein Tag war.",
       eveningLow: "Du hattest heute erst {percent} % der Energie, die dein Körper braucht. Bitte iss eine richtige Mahlzeit, z. B. Nudeln mit Gemüse oder ein Käsebrot.",
       onTrack: "Bisher {percent} % der heutigen Energie. Erfasse dein Abendessen und ich sage dir, wie dein Tag war.",
+      ahead: "Schon {percent} % der heutigen Energie. Ein leichtes Abendessen mit Gemüse und etwas Eiweiß rundet den Tag gut ab.",
     },
     headline: {
       great: "Super gemacht heute, {name}!",
@@ -453,6 +455,13 @@ export const de: Messages = {
       beard: ["Keiner", "Schnurrbart", "Vollbart"],
       accessory: ["Keine", "Brille", "Runde Brille", "Kappe", "Stirnband", "Ohrringe"],
     },
+  },
+  theme: {
+    label: "Aussehen",
+    title: "Farbschema",
+    options: { light: "Hell", dark: "Dunkel", system: "Wie mein Gerät" },
+    toDark: "Zum dunklen Modus wechseln",
+    toLight: "Zum hellen Modus wechseln",
   },
   seasonal: {
     title: "Saison",

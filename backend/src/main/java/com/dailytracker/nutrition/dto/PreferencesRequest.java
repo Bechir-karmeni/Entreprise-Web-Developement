@@ -15,9 +15,16 @@ public record PreferencesRequest(
         Boolean weeklyReport,
         /** Option numbers of the avatar, for example "skin=2;hair=5;". An empty string removes the avatar. */
         @Size(max = 120) @Pattern(regexp = "([a-z]{1,12}=[0-9]{1,2};){0,12}", message = "The avatar could not be read.") String avatar,
-        LocalDate dayReviewShownOn
+        LocalDate dayReviewShownOn,
+        @Pattern(regexp = "light|dark|system", message = "Theme must be light, dark or system.") String theme,
+        Boolean tourDone
 ) {
     public PreferencesRequest(String language, LocalDate lunchTipDismissedOn, List<Allergen> allergens, Boolean weeklyReport) {
-        this(language, lunchTipDismissedOn, allergens, weeklyReport, null, null);
+        this(language, lunchTipDismissedOn, allergens, weeklyReport, null, null, null, null);
+    }
+
+    public PreferencesRequest(String language, LocalDate lunchTipDismissedOn, List<Allergen> allergens, Boolean weeklyReport,
+                              String avatar, LocalDate dayReviewShownOn) {
+        this(language, lunchTipDismissedOn, allergens, weeklyReport, avatar, dayReviewShownOn, null, null);
     }
 }

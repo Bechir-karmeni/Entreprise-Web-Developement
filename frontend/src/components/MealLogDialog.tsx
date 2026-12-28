@@ -180,7 +180,7 @@ export function MealLogDialog({ onClose, initialMeal }: { onClose: () => void; i
   const dailyShare = targets && targets.calories > 0 ? Math.round((activeKcal / targets.calories) * 100) : 0;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-ink-900/40 sm:items-center sm:p-6" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-stretch justify-center bg-black/50 sm:items-center sm:p-6" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"

@@ -84,50 +84,25 @@ export default {
         black: "600",
       },
       colors: {
-        // Surfaces: paper canvas, slightly lighter sheets. "white" is warmed so every bg-white matches.
-        canvas: "#f2eee4",
-        white: "#fbf9f3",
-        line: "rgb(27 25 21 / 0.12)",
-        "line-strong": "rgb(27 25 21 / 0.24)",
+        // Every colour is a CSS variable (src/index.css), so the dark theme swaps them all at once.
+        canvas: "rgb(var(--c-canvas) / <alpha-value>)",
+        white: "rgb(var(--c-white) / <alpha-value>)",
+        line: "rgb(var(--c-line-rgb) / 0.12)",
+        "line-strong": "rgb(var(--c-line-rgb) / 0.24)",
         // brand = paprika, the one interactive accent (links, active nav, meters, focus).
-        brand: {
-          50: "#f7ede6",
-          100: "#efd9cc",
-          200: "#e2b39c",
-          300: "#d3896c",
-          400: "#c56844",
-          500: "#b4522d",
-          600: "#9d4424",
-          700: "#86391e",
-          800: "#6c2e19",
-          900: "#532414",
-        },
-        // ink = warm neutrals, from paper to printing ink.
-        ink: {
-          50: "#f6f3eb",
-          100: "#ebe6da",
-          200: "#dcd5c6",
-          300: "#c5bcaa",
-          400: "#958d7d",
-          500: "#6a6357",
-          600: "#504a40",
-          700: "#3a352e",
-          800: "#27231e",
-          900: "#1b1915",
-        },
+        brand: { 50: "rgb(var(--c-brand-50) / <alpha-value>)", 100: "rgb(var(--c-brand-100) / <alpha-value>)", 200: "rgb(var(--c-brand-200) / <alpha-value>)", 300: "rgb(var(--c-brand-300) / <alpha-value>)", 400: "rgb(var(--c-brand-400) / <alpha-value>)", 500: "rgb(var(--c-brand-500) / <alpha-value>)", 600: "rgb(var(--c-brand-600) / <alpha-value>)", 700: "rgb(var(--c-brand-700) / <alpha-value>)", 800: "rgb(var(--c-brand-800) / <alpha-value>)", 900: "rgb(var(--c-brand-900) / <alpha-value>)" },
+        // ink = warm neutrals, from paper to printing ink (inverted in the dark theme).
+        ink: { 50: "rgb(var(--c-ink-50) / <alpha-value>)", 100: "rgb(var(--c-ink-100) / <alpha-value>)", 200: "rgb(var(--c-ink-200) / <alpha-value>)", 300: "rgb(var(--c-ink-300) / <alpha-value>)", 400: "rgb(var(--c-ink-400) / <alpha-value>)", 500: "rgb(var(--c-ink-500) / <alpha-value>)", 600: "rgb(var(--c-ink-600) / <alpha-value>)", 700: "rgb(var(--c-ink-700) / <alpha-value>)", 800: "rgb(var(--c-ink-800) / <alpha-value>)", 900: "rgb(var(--c-ink-900) / <alpha-value>)" },
         // Food colours, one per nutrient, used the same way on every page.
-        protein: { DEFAULT: "#c4472f", soft: "#f3ddd5" }, // tomato
-        carbs: { DEFAULT: "#c28a22", soft: "#f2e5c6" }, // wheat
-        fat: { DEFAULT: "#6f7a2c", soft: "#e4e6cc" }, // olive
-        fiber: { DEFAULT: "#3e7a4c", soft: "#d6e6d6" }, // leaf
-        water: { DEFAULT: "#3a7898", soft: "#d5e5ee" }, // water
-        accent: {
-          50: "#f7f0dc",
-          100: "#efe2b8",
-          500: "#b8861b",
-          600: "#9a6f14",
-          700: "#7b5810",
-        },
+        protein: { DEFAULT: "rgb(var(--c-protein) / <alpha-value>)", soft: "rgb(var(--c-protein-soft) / <alpha-value>)" },
+        carbs: { DEFAULT: "rgb(var(--c-carbs) / <alpha-value>)", soft: "rgb(var(--c-carbs-soft) / <alpha-value>)" },
+        fat: { DEFAULT: "rgb(var(--c-fat) / <alpha-value>)", soft: "rgb(var(--c-fat-soft) / <alpha-value>)" },
+        fiber: { DEFAULT: "rgb(var(--c-fiber) / <alpha-value>)", soft: "rgb(var(--c-fiber-soft) / <alpha-value>)" },
+        water: { DEFAULT: "rgb(var(--c-water) / <alpha-value>)", soft: "rgb(var(--c-water-soft) / <alpha-value>)" },
+        accent: { 50: "rgb(var(--c-accent-50) / <alpha-value>)", 100: "rgb(var(--c-accent-100) / <alpha-value>)", 500: "rgb(var(--c-accent-500) / <alpha-value>)", 600: "rgb(var(--c-accent-600) / <alpha-value>)", 700: "rgb(var(--c-accent-700) / <alpha-value>)" },
+        // Error red, adjusted for the dark theme too.
+        red: { 50: "rgb(var(--c-red-50) / <alpha-value>)", 100: "rgb(var(--c-red-100) / <alpha-value>)", 400: "rgb(var(--c-red-400) / <alpha-value>)", 500: "rgb(var(--c-red-500) / <alpha-value>)", 600: "rgb(var(--c-red-600) / <alpha-value>)", 700: "rgb(var(--c-red-700) / <alpha-value>)", 800: "rgb(var(--c-red-800) / <alpha-value>)", 900: "rgb(var(--c-red-900) / <alpha-value>)" },
+        black: "#000000",
       },
       maxWidth: {
         page: "1280px",

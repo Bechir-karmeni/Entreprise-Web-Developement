@@ -187,10 +187,10 @@ function WeightChart({ entries }: { entries: WeightEntry[] }) {
   return (
     <svg viewBox={`0 0 ${width} ${height}`} className="mt-5 h-44 w-full" role="img" aria-label={t.weight.chartLabel}>
       {entries.length > 1 && (
-        <polyline points={points} fill="none" stroke="#86391e" strokeWidth={2.5} strokeLinejoin="round" />
+        <polyline points={points} fill="none" className="stroke-brand-700" strokeWidth={2.5} strokeLinejoin="round" />
       )}
       {entries.map((entry, index) => (
-        <circle key={entry.id} cx={x(index)} cy={y(entry.weightKg)} r={4} fill="#86391e">
+        <circle key={entry.id} cx={x(index)} cy={y(entry.weightKg)} r={4} className="fill-brand-700">
           <title>{`${entry.date}: ${entry.weightKg.toFixed(1)} kg`}</title>
         </circle>
       ))}

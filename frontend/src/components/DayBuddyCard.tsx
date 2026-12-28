@@ -133,12 +133,12 @@ export function DayBuddyCard({
 }
 
 const RING_TONE: Record<string, string> = {
-  happy: "#3e7a4c",
-  proud: "#3e7a4c",
-  hungry: "#c28a22",
-  concerned: "#c4472f",
-  sleepy: "#9a9a9a",
-  default: "#1c1a17",
+  happy: "rgb(var(--c-fiber))",
+  proud: "rgb(var(--c-fiber))",
+  hungry: "rgb(var(--c-carbs))",
+  concerned: "rgb(var(--c-protein))",
+  sleepy: "rgb(var(--c-ink-400))",
+  default: "rgb(var(--c-ink-900))",
 };
 
 /** Today's energy as a ring around the avatar; its colour follows the mood. Decorative: the numbers are in text. */
@@ -148,13 +148,13 @@ function ProgressRing({ percent, mood }: { percent: number; mood: string }) {
   const filled = Math.min(100, Math.max(0, percent)) / 100;
   return (
     <svg viewBox="0 0 124 124" className="absolute inset-0 -rotate-90" aria-hidden="true">
-      <circle cx="62" cy="62" r={radius} fill="none" stroke="rgb(27 25 21 / 0.12)" strokeWidth="5" />
+      <circle cx="62" cy="62" r={radius} fill="none" className="stroke-line" strokeWidth="5" />
       <circle
         cx="62"
         cy="62"
         r={radius}
         fill="none"
-        stroke={RING_TONE[mood] ?? RING_TONE.default}
+        style={{ stroke: RING_TONE[mood] ?? RING_TONE.default }}
         strokeWidth="5"
         strokeLinecap="round"
         strokeDasharray={`${length * filled} ${length}`}

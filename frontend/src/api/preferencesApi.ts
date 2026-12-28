@@ -14,6 +14,10 @@ export interface Preferences {
   avatar?: string | null;
   /** Day (YYYY-MM-DD) the end-of-day review last popped up, so it shows once per day. */
   dayReviewShownOn?: string | null;
+  /** Colour theme; "system" follows the device. */
+  theme?: "light" | "dark" | "system";
+  /** The first-visit tour was finished or skipped. */
+  tourDone?: boolean;
 }
 
 export const preferencesApi = {

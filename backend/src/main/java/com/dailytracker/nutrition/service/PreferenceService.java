@@ -26,7 +26,7 @@ public class PreferenceService {
     @Transactional(readOnly = true)
     public PreferencesResponse get(UUID userId) {
         return preferences.findById(userId).map(PreferenceService::toResponse)
-                .orElseGet(() -> new PreferencesResponse("en", null, List.of(), false, null, null));
+                .orElseGet(() -> new PreferencesResponse("en", null, List.of(), false, null, null, "light", false));
     }
 
     @Transactional
@@ -50,13 +50,19 @@ public class PreferenceService {
         if (request.dayReviewShownOn() != null) {
             preference.setDayReviewShownOn(request.dayReviewShownOn());
         }
+        if (request.theme() != null) {
+            preference.setTheme(request.theme());
+        }
+        if (request.tourDone() != null) {
+            preference.setTourDone(request.tourDone());
+        }
         return toResponse(preferences.save(preference));
     }
 
     private static PreferencesResponse toResponse(UserPreference preference) {
         return new PreferencesResponse(preference.getLanguage(), preference.getLunchTipDismissedOn(),
                 allergens(preference.getAllergens()), preference.isWeeklyReport(), preference.getAvatar(),
-                preference.getDayReviewShownOn());
+                preference.getDayReviewShownOn(), preference.getTheme(), preference.isTourDone());
     }
 
     /** The stored comma list as allergens; unknown names (from an older version) are skipped. */

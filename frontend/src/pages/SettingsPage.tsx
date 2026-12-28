@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AppShell } from "../components/AppShell";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import { saveTheme, useTheme, type Theme } from "../lib/themeStore";
 import { HouseholdSection } from "../components/HouseholdSection";
 import { useToast } from "../components/Toaster";
 import { ApiError } from "../api/http";
@@ -83,6 +84,8 @@ export default function SettingsPage() {
           <LanguageSwitcher />
         </div>
       </section>
+
+      <ThemeSection />
 
       <section className="card p-6">
         <p className="eyebrow">{s.allergiesLabel}</p>
@@ -169,5 +172,35 @@ export default function SettingsPage() {
 
       <HouseholdSection />
     </AppShell>
+  );
+}
+
+/** Light, dark, or follow the device. The change shows at once and is saved on the account. */
+function ThemeSection() {
+  const { t } = useI18n();
+  const theme = useTheme();
+  const toast = useToast();
+  const options: Theme[] = ["light", "dark", "system"];
+  return (
+    <section className="card p-6">
+      <p className="eyebrow">{t.theme.label}</p>
+      <h2 className="mt-1 font-serif text-xl font-normal">{t.theme.title}</h2>
+      <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label={t.theme.title}>
+        {options.map((option) => (
+          <button
+            key={option}
+            type="button"
+            role="radio"
+            aria-checked={theme === option}
+            onClick={() => saveTheme(option).catch(() => toast({ message: t.common.genericError }))}
+            className={`min-h-11 rounded-sm border px-4 text-sm ${
+              theme === option ? "border-ink-900 bg-ink-900 text-white" : "border-line-strong hover:bg-ink-100"
+            }`}
+          >
+            {t.theme.options[option]}
+          </button>
+        ))}
+      </div>
+    </section>
   );
 }

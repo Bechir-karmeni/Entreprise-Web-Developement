@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentType, type Reac
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { MealLogDialog } from "./MealLogDialog";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { ThemeToggle } from "./ThemeToggle";
 import { LunchSuggestionHost } from "./LunchSuggestionHost";
 import { DayReviewHost } from "./DayReviewHost";
 import { Avatar } from "./Avatar";
@@ -160,6 +161,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
           </Link>
           <div className="flex-1" />
           {topStat && <span className="num text-lg text-ink-800 max-sm:hidden">{topStat}</span>}
+          <ThemeToggle />
           <div className="max-md:hidden">
             <LanguageSwitcher />
           </div>
@@ -179,7 +181,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
             {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
           </div>
           <LogMealContext.Provider value={openLog}>
-            <div key={location.pathname} className="animate-fade-in space-y-6">
+            <div key={location.pathname} className="stagger space-y-6">
               {children}
             </div>
           </LogMealContext.Provider>
@@ -344,7 +346,7 @@ function MenuDrawer({ children, onClose, label, closeLabel }: { children: ReactN
 
   return (
     <div className="fixed inset-0 z-50 md:hidden">
-      <div className="absolute inset-0 bg-ink-900/30" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} aria-hidden="true" />
       <div ref={panelRef} role="dialog" aria-modal="true" aria-label={label} className="absolute inset-y-0 left-0 flex w-[min(20rem,86vw)] flex-col overflow-y-auto border-r border-ink-900/20 bg-canvas p-4 shadow-overlay">
         <div className="mb-4 flex items-center justify-between">
           <Wordmark />

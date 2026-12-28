@@ -240,7 +240,7 @@ function CalorieChart({ days, target }: { days: DayPoint[]; target: number }) {
       <p className="mt-1 text-xs text-ink-500">{p.calorieChartText}</p>
       <svg viewBox={`0 0 ${width} ${height}`} className="mt-5 h-48 w-full" role="img" aria-label={p.calorieChartTitle}>
         {target > 0 && (
-          <line x1={pad} x2={width - pad} y1={y(target)} y2={y(target)} stroke="#958d7d" strokeDasharray="6 4" strokeWidth={1.5} />
+          <line x1={pad} x2={width - pad} y1={y(target)} y2={y(target)} className="stroke-ink-400" strokeDasharray="6 4" strokeWidth={1.5} />
         )}
         {days.map((day, index) =>
           day.calories > 0 ? (
@@ -249,7 +249,7 @@ function CalorieChart({ days, target }: { days: DayPoint[]; target: number }) {
               cx={x(index)}
               cy={y(day.calories)}
               r={3.5}
-              fill={isOnTarget(day.calories, target) ? "#86391e" : "#b8861b"}
+              className={isOnTarget(day.calories, target) ? "fill-brand-700" : "fill-accent-500"}
             >
               <title>{`${formatDate(day.date)}: ${Math.round(day.calories).toLocaleString()} kcal`}</title>
             </circle>

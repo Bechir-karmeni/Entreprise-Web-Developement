@@ -380,6 +380,7 @@ export const en = {
       dinner: "Nearly there, {name}.",
       eveningLow: "You need to eat something, {name}.",
       onTrack: "You are on track, {name}!",
+      ahead: "You have reached your target, {name}.",
     },
     nudge: {
       breakfast: "Start with breakfast: it makes the rest of the day easier. {kcal} kcal to go today.",
@@ -387,6 +388,7 @@ export const en = {
       dinner: "Two meals logged. Log your dinner and I will tell you how your day went.",
       eveningLow: "You have had only {percent}% of the energy your body needs today. Please have a proper meal, for example pasta with vegetables or a sandwich with cheese.",
       onTrack: "{percent}% of today's energy so far. Log your dinner and I will tell you how your day went.",
+      ahead: "{percent}% of today's energy already. A light dinner with vegetables and some protein rounds the day off well.",
     },
     headline: {
       great: "Great job today, {name}!",
@@ -450,6 +452,13 @@ export const en = {
       beard: ["None", "Moustache", "Beard"],
       accessory: ["None", "Glasses", "Round glasses", "Cap", "Headband", "Earrings"],
     },
+  },
+  theme: {
+    label: "Look",
+    title: "Colour theme",
+    options: { light: "Light", dark: "Dark", system: "Like my device" },
+    toDark: "Switch to dark mode",
+    toLight: "Switch to light mode",
   },
   seasonal: {
     title: "In season",

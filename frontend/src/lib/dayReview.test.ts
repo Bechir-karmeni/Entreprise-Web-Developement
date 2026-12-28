@@ -52,6 +52,10 @@ describe("reviewDay", () => {
     expect(review.mood).toBe("hungry");
   });
 
+  it("does not call a day on track when the target is already passed", () => {
+    expect(reviewDay(totals(2400), TARGETS, ["BREAKFAST", "LUNCH"], 15).nudge).toBe("ahead");
+  });
+
   it("snacks do not complete the day", () => {
     expect(reviewDay(totals(2000), TARGETS, ["BREAKFAST", "LUNCH", "SNACK"], 18).complete).toBe(false);
   });

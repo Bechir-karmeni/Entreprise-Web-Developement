@@ -22,7 +22,7 @@ export function WaterGlass({ percent, onAdd, disabled, label }: { percent: numbe
           </clipPath>
         </defs>
         <g clipPath="url(#glass-inside)">
-          <rect x="0" y="0" width="64" height="100" fill="#fbf9f3" />
+          <rect x="0" y="0" width="64" height="100" className="fill-white" />
           <rect
             x="0"
             y={waterTop}
@@ -36,10 +36,10 @@ export function WaterGlass({ percent, onAdd, disabled, label }: { percent: numbe
             strokeWidth="1.5"
           />
         </g>
-        <path d="M10 10 L54 10 L48 92 L16 92 Z" fill="none" stroke="#1b1915" strokeWidth="2.5" strokeLinejoin="round" />
-        <line x1="13" y1="30" x2="20" y2="30" stroke="#1b1915" strokeOpacity="0.35" strokeWidth="1.5" />
-        <line x1="14.5" y1="51" x2="20" y2="51" stroke="#1b1915" strokeOpacity="0.35" strokeWidth="1.5" />
-        <line x1="16" y1="72" x2="20" y2="72" stroke="#1b1915" strokeOpacity="0.35" strokeWidth="1.5" />
+        <path d="M10 10 L54 10 L48 92 L16 92 Z" fill="none" className="stroke-ink-900" strokeWidth="2.5" strokeLinejoin="round" />
+        <line x1="13" y1="30" x2="20" y2="30" className="stroke-ink-900" strokeOpacity="0.35" strokeWidth="1.5" />
+        <line x1="14.5" y1="51" x2="20" y2="51" className="stroke-ink-900" strokeOpacity="0.35" strokeWidth="1.5" />
+        <line x1="16" y1="72" x2="20" y2="72" className="stroke-ink-900" strokeOpacity="0.35" strokeWidth="1.5" />
       </svg>
       <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-ink-900 text-sm text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         +

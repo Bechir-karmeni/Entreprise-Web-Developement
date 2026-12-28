@@ -9,10 +9,109 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light theme only: every surface below is designed for paper, so dark-mode systems get the same readable page. */
+/*
+ * Colour tokens as RGB channels, so Tailwind's opacity modifiers keep working (bg-ink-900/40).
+ * Light is the paper look; .dark on <html> switches every surface, text and food colour at once.
+ */
 :root {
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
+  --c-canvas: 242 238 228;
+  --c-white: 251 249 243;
+  --c-ink-50: 246 243 235;
+  --c-ink-100: 235 230 218;
+  --c-ink-200: 220 213 198;
+  --c-ink-300: 197 188 170;
+  --c-ink-400: 149 141 125;
+  --c-ink-500: 106 99 87;
+  --c-ink-600: 80 74 64;
+  --c-ink-700: 58 53 46;
+  --c-ink-800: 39 35 30;
+  --c-ink-900: 27 25 21;
+  --c-brand-50: 247 237 230;
+  --c-brand-100: 239 217 204;
+  --c-brand-200: 226 179 156;
+  --c-brand-300: 211 137 108;
+  --c-brand-400: 197 104 68;
+  --c-brand-500: 180 82 45;
+  --c-brand-600: 157 68 36;
+  --c-brand-700: 134 57 30;
+  --c-brand-800: 108 46 25;
+  --c-brand-900: 83 36 20;
+  --c-accent-50: 247 240 220;
+  --c-accent-100: 239 226 184;
+  --c-accent-500: 184 134 27;
+  --c-accent-600: 154 111 20;
+  --c-accent-700: 123 88 16;
+  --c-protein: 196 71 47;
+  --c-protein-soft: 243 221 213;
+  --c-carbs: 194 138 34;
+  --c-carbs-soft: 242 229 198;
+  --c-fat: 111 122 44;
+  --c-fat-soft: 228 230 204;
+  --c-fiber: 62 122 76;
+  --c-fiber-soft: 214 230 214;
+  --c-water: 58 120 152;
+  --c-water-soft: 213 229 238;
+  --c-red-50: 254 242 242;
+  --c-red-100: 254 226 226;
+  --c-red-400: 248 113 113;
+  --c-red-500: 239 68 68;
+  --c-red-600: 220 38 38;
+  --c-red-700: 185 28 28;
+  --c-red-800: 153 27 27;
+  --c-red-900: 127 29 29;
+  --c-line-rgb: 27 25 21;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --c-canvas: 21 19 15;
+  --c-white: 31 28 23;
+  --c-ink-50: 37 33 27;
+  --c-ink-100: 45 40 33;
+  --c-ink-200: 59 53 44;
+  --c-ink-300: 81 74 63;
+  --c-ink-400: 125 117 102;
+  --c-ink-500: 164 156 140;
+  --c-ink-600: 192 184 167;
+  --c-ink-700: 214 207 192;
+  --c-ink-800: 231 225 212;
+  --c-ink-900: 243 238 228;
+  --c-brand-50: 46 28 20;
+  --c-brand-100: 61 36 25;
+  --c-brand-200: 90 51 34;
+  --c-brand-300: 138 74 46;
+  --c-brand-400: 180 96 59;
+  --c-brand-500: 208 113 74;
+  --c-brand-600: 221 128 86;
+  --c-brand-700: 230 144 103;
+  --c-brand-800: 238 164 127;
+  --c-brand-900: 244 190 160;
+  --c-accent-50: 44 37 18;
+  --c-accent-100: 61 50 24;
+  --c-accent-500: 212 164 58;
+  --c-accent-600: 221 177 78;
+  --c-accent-700: 230 192 106;
+  --c-protein: 224 101 75;
+  --c-protein-soft: 59 34 28;
+  --c-carbs: 217 163 58;
+  --c-carbs-soft: 58 47 23;
+  --c-fat: 163 174 82;
+  --c-fat-soft: 44 47 25;
+  --c-fiber: 98 168 115;
+  --c-fiber-soft: 28 46 33;
+  --c-water: 90 156 191;
+  --c-water-soft: 25 43 53;
+  --c-red-50: 58 26 23;
+  --c-red-100: 74 31 27;
+  --c-red-400: 224 122 111;
+  --c-red-500: 232 106 92;
+  --c-red-600: 239 133 119;
+  --c-red-700: 240 137 124;
+  --c-red-800: 244 161 150;
+  --c-red-900: 248 188 179;
+  --c-line-rgb: 243 238 228;
 }
 
 @layer base {
@@ -117,7 +216,7 @@
   }
 
   .icon-btn {
-    @apply inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded text-ink-800 transition-colors hover:bg-ink-100;
+    @apply inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded text-ink-800 transition-[background-color,transform] duration-150 hover:bg-ink-100 active:scale-95;
   }
 
   .link {
@@ -179,8 +278,18 @@
 
   /* A card the whole of which is clickable: the border darkens on hover and focus. */
   .card-interactive {
-    @apply card cursor-pointer transition-colors duration-150 hover:border-ink-900/60 focus-within:border-ink-900/60;
+    @apply card cursor-pointer transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-ink-900/60 focus-within:border-ink-900/60 active:translate-y-0;
   }
+
+  /* Page sections rise in one after another when a page opens (instant with reduced motion). */
+  .stagger > * {
+    animation: rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .stagger > *:nth-child(2) { animation-delay: 50ms; }
+  .stagger > *:nth-child(3) { animation-delay: 100ms; }
+  .stagger > *:nth-child(4) { animation-delay: 150ms; }
+  .stagger > *:nth-child(5) { animation-delay: 200ms; }
+  .stagger > *:nth-child(n + 6) { animation-delay: 250ms; }
 
   /* Hover and focus label for chart bars and figures. */
   .tip {
@@ -189,7 +298,7 @@
 
   /* Placeholder shaped like the content while it loads. */
   .skeleton {
-    @apply animate-shimmer rounded bg-[linear-gradient(90deg,theme(colors.ink.100)_0%,theme(colors.ink.50)_50%,theme(colors.ink.100)_100%)] bg-[length:200%_100%];
+    @apply animate-shimmer rounded bg-[linear-gradient(90deg,rgb(var(--c-ink-100))_0%,rgb(var(--c-ink-50))_50%,rgb(var(--c-ink-100))_100%)] bg-[length:200%_100%];
   }
 
   .kbd {
@@ -199,5 +308,16 @@
   /* A list inside a card: hairlines between rows */
   .list-rows {
     @apply divide-y divide-line;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
