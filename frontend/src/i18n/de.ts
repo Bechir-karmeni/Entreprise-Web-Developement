@@ -522,6 +522,8 @@ export const de: Messages = {
     friends: "Freunde",
   },
   dashboard: {
+    openDay: "Diesen Tag öffnen",
+    openDetails: "Woher es kam",
     ofMealTarget: "von {target} kcal",
     weekLabel: "Diese Woche",
     weekTitle: "Letzte 7 Tage",
@@ -1102,6 +1104,8 @@ export const de: Messages = {
     micronutrientsText: "Übersicht der Mikronährstoffe für dieses Rezept. Demnächst verfügbar.",
   },
   today: {
+    less: "Weniger {name}",
+    more: "Mehr {name}",
     energySplit: "Woher die Kalorien kommen",
     energySplitEmpty: "Noch nichts erfasst",
     title: "Heute",

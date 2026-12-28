@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { PageSkeleton } from "../components/PageSkeleton";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { CalorieFigure } from "../components/CalorieFigure";
 import { MacroPlate } from "../components/MacroPlate";
 import { AnimatedNumber } from "../components/AnimatedNumber";
@@ -54,7 +54,12 @@ export default function TodayPage() {
   const { t } = useI18n();
   const toast = useToast();
   const todayIso = localDateIso(new Date());
-  const [date, setDate] = useState(todayIso);
+  // The week chart on the dashboard links here with ?date=YYYY-MM-DD; future dates fall back to today.
+  const [params] = useSearchParams();
+  const [date, setDate] = useState(() => {
+    const asked = params.get("date");
+    return asked && /^\d{4}-\d{2}-\d{2}$/.test(asked) && asked <= todayIso ? asked : todayIso;
+  });
   const [data, setData] = useState<TodayData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -486,6 +491,16 @@ function sortEntries(items: FoodLogEntry[], mode: SortMode): FoodLogEntry[] {
   return items;
 }
 
+/** One quick step for the − / + buttons: a piece at a time, otherwise about a quarter of the amount (at least 5 g). */
+export function amountStep(entry: Pick<FoodLogEntry, "amount" | "servingUnit">): number {
+  if (entry.servingUnit === "piece") return entry.amount >= 1 ? 1 : 0.5;
+  return Math.max(5, Math.round((entry.amount * 0.25) / 5) * 5);
+}
+
+function roundAmount(value: number): number {
+  return Math.round(value * 10) / 10;
+}
+
 /** One logged food in a meal: remove, duplicate, or change the amount eaten. */
 function EntryRow({
   entry,
@@ -524,9 +539,35 @@ function EntryRow({
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <p className="break-words font-medium">{entry.foodName}</p>
-          <p className="text-xs text-ink-500">
-            {entry.amount} {entry.servingUnit}
-          </p>
+          {entry.foodId ? (
+            <div className="mt-0.5 flex items-center gap-1 text-xs text-ink-600" role="group" aria-label={t.today.amountLabel}>
+              <button
+                type="button"
+                disabled={busy || entry.amount - amountStep(entry) <= 0}
+                onClick={() => onAmount(entry.id, roundAmount(entry.amount - amountStep(entry)))}
+                aria-label={t.today.less.replace("{name}", entry.foodName)}
+                className="flex h-9 w-9 items-center justify-center rounded-sm border border-line-strong hover:border-ink-900 disabled:opacity-40 md:h-7 md:w-7"
+              >
+                −
+              </button>
+              <span className="min-w-[4.5rem] text-center font-mono">
+                {entry.amount} {entry.servingUnit}
+              </span>
+              <button
+                type="button"
+                disabled={busy || entry.amount + amountStep(entry) > 5000}
+                onClick={() => onAmount(entry.id, roundAmount(entry.amount + amountStep(entry)))}
+                aria-label={t.today.more.replace("{name}", entry.foodName)}
+                className="flex h-9 w-9 items-center justify-center rounded-sm border border-line-strong hover:border-ink-900 disabled:opacity-40 md:h-7 md:w-7"
+              >
+                +
+              </button>
+            </div>
+          ) : (
+            <p className="text-xs text-ink-500">
+              {entry.amount} {entry.servingUnit}
+            </p>
+          )}
         </div>
         <span className="whitespace-nowrap font-semibold">{entry.calories} kcal</span>
       </div>

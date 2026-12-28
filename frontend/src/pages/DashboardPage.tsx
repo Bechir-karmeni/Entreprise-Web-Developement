@@ -318,8 +318,13 @@ function TodayCard({ targets, totals, className = "" }: { targets: TargetsRespon
               const left = Math.max(0, Math.round((nutrient.goal - nutrient.value) * 10) / 10);
               const tip = left > 0 ? t.dashboard.leftForGoal.replace("{amount}", `${left} g`) : t.dashboard.goalReached;
               return (
-                <li key={nutrient.key} tabIndex={0} aria-label={`${nutrient.label}: ${nutrient.value} / ${nutrient.goal} g. ${tip}`} className="group relative rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ink-900">
-                  <span className="tip">{tip}</span>
+                <li key={nutrient.key}>
+                  <Link
+                    to="/analytics"
+                    aria-label={`${nutrient.label}: ${nutrient.value} / ${nutrient.goal} g. ${tip}. ${t.dashboard.openDetails}`}
+                    className="group relative block rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ink-900"
+                  >
+                  <span className="tip">{tip} · {t.dashboard.openDetails}</span>
                   <div className="flex items-baseline justify-between gap-2 text-sm">
                     <span className="flex items-center gap-2">
                       <span className={`h-2 w-2 rounded-sm ${nutrient.bar}`} aria-hidden="true" />
@@ -335,6 +340,7 @@ function TodayCard({ targets, totals, className = "" }: { targets: TargetsRespon
                   <div className="meter mt-1.5 transition-[height] group-hover:h-2.5" aria-hidden="true">
                     <div className={`meter-fill ${nutrient.bar}`} style={{ width: `${Math.min(100, percent)}%` }} />
                   </div>
+                  </Link>
                 </li>
               );
             })}
@@ -454,20 +460,20 @@ function WeekStrip({
           const inRange = day.kcal >= target * 0.9 && day.kcal <= target * 1.1;
           const tone = day.kcal === 0 ? "bg-ink-200" : day.kcal > target * 1.1 ? "bg-red-700" : inRange ? "bg-fiber" : "bg-brand-500";
           return (
-            <div
+            <Link
               key={day.iso}
-              tabIndex={0}
-              aria-label={`${day.label}: ${day.kcal.toLocaleString()} kcal`}
-              className="group relative flex h-full flex-1 items-end rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ink-900"
+              to={`/today?date=${day.iso}`}
+              aria-label={`${day.label}: ${day.kcal.toLocaleString()} kcal. ${t.dashboard.openDay}`}
+              className="group relative flex h-full flex-1 cursor-pointer items-end rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ink-900"
             >
               <span className="tip">
-                {day.label} · {day.kcal.toLocaleString()} kcal
+                {day.label} · {day.kcal.toLocaleString()} kcal · {t.dashboard.openDay}
               </span>
               <div
                 className={`w-full origin-bottom animate-rise rounded-t-sm transition-[filter] group-hover:brightness-110 ${tone} ${day.isToday ? "outline outline-2 outline-offset-2 outline-ink-900" : ""}`}
                 style={{ height: `${Math.max(3, (day.kcal / scale) * 100)}%` }}
               />
-            </div>
+            </Link>
           );
         })}
       </div>

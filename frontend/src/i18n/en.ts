@@ -519,6 +519,8 @@ export const en = {
     friends: "Friends",
   },
   dashboard: {
+    openDay: "Open this day",
+    openDetails: "See where it came from",
     ofMealTarget: "of {target} kcal",
     weekLabel: "This week",
     weekTitle: "Last 7 days",
@@ -1099,6 +1101,8 @@ export const en = {
     micronutrientsText: "Micronutrient overview for this recipe. Coming soon.",
   },
   today: {
+    less: "Less {name}",
+    more: "More {name}",
     energySplit: "Where the calories came from",
     energySplitEmpty: "Nothing logged yet",
     title: "Today",
