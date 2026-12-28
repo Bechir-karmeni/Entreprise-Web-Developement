@@ -45,6 +45,8 @@ export const en = {
     cardText: "Questions about today, your week or your next meal, answered from your own data.",
   },
   fridgePage: {
+    swipeUsed: "Used ✓",
+    swipeWasted: "Thrown away",
     title: "Fridge",
     subtitle: "Use what you bought before it goes off. Fewer bins, more meals.",
     addLabel: "Add food",
@@ -478,6 +480,19 @@ export const en = {
       water: "Glug glug! +{ml} ml water.",
       waterGoal: "Water goal reached: {liters} l today!",
     },
+  },
+  palette: {
+    title: "Search and jump",
+    placeholder: "Type a page, an action or a food, e.g. banana",
+    groupActions: "Actions",
+    groupPages: "Pages",
+    groupFood: "Food",
+    logFood: "Log “{query}”",
+    ask: "Ask NutriDay: “{query}”",
+    openAssistant: "Ask NutriDay",
+    toggleTheme: "Switch light / dark mode",
+    empty: "Nothing found. Type at least 2 letters to search foods.",
+    hint: "↑ ↓ to move · Enter to open · Ctrl K to close",
   },
   seasonal: {
     title: "In season",
@@ -1101,6 +1116,7 @@ export const en = {
     micronutrientsText: "Micronutrient overview for this recipe. Coming soon.",
   },
   today: {
+    swipeRemove: "Remove",
     less: "Less {name}",
     more: "More {name}",
     energySplit: "Where the calories came from",

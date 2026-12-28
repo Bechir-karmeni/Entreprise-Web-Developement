@@ -48,6 +48,8 @@ export const de: Messages = {
     cardText: "Fragen zu heute, deiner Woche oder deiner nächsten Mahlzeit, beantwortet aus deinen eigenen Daten.",
   },
   fridgePage: {
+    swipeUsed: "Verbraucht ✓",
+    swipeWasted: "Weggeworfen",
     title: "Kühlschrank",
     subtitle: "Verbrauche, was du gekauft hast, bevor es schlecht wird. Weniger Müll, mehr Mahlzeiten.",
     addLabel: "Lebensmittel hinzufügen",
@@ -481,6 +483,19 @@ export const de: Messages = {
       water: "Gluck gluck! +{ml} ml Wasser.",
       waterGoal: "Wasserziel erreicht: {liters} l heute!",
     },
+  },
+  palette: {
+    title: "Suchen und springen",
+    placeholder: "Seite, Aktion oder Lebensmittel eingeben, z. B. Banane",
+    groupActions: "Aktionen",
+    groupPages: "Seiten",
+    groupFood: "Essen",
+    logFood: "„{query}“ erfassen",
+    ask: "NutriDay fragen: „{query}“",
+    openAssistant: "NutriDay fragen",
+    toggleTheme: "Hell / dunkel umschalten",
+    empty: "Nichts gefunden. Gib mindestens 2 Buchstaben ein, um Lebensmittel zu suchen.",
+    hint: "↑ ↓ bewegen · Enter öffnen · Strg K schließen",
   },
   seasonal: {
     title: "Saison",
@@ -1104,6 +1119,7 @@ export const de: Messages = {
     micronutrientsText: "Übersicht der Mikronährstoffe für dieses Rezept. Demnächst verfügbar.",
   },
   today: {
+    swipeRemove: "Entfernen",
     less: "Weniger {name}",
     more: "Mehr {name}",
     energySplit: "Woher die Kalorien kommen",

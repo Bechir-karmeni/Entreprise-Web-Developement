@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { MealLogDialog } from "./MealLogDialog";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
+import { CommandPalette, type PaletteItem } from "./CommandPalette";
+import { isDark, saveTheme } from "../lib/themeStore";
 import { LunchSuggestionHost } from "./LunchSuggestionHost";
 import { DayReviewHost } from "./DayReviewHost";
 import { ReactionHost } from "./ReactionHost";
@@ -17,6 +19,9 @@ import { useAssistant } from "./assistantContext";
 import type { MealType } from "../types/food";
 import {
   AppleIcon,
+  ChatIcon,
+  CommandIcon,
+  MoonIcon,
   BarChartIcon,
   BookIcon,
   CalendarIcon,
@@ -102,10 +107,42 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
   const openAssistant = useAssistant();
   const [logOpen, setLogOpen] = useState(false);
   const [logMeal, setLogMeal] = useState<MealType | undefined>(undefined);
+  const [logQuery, setLogQuery] = useState<string | undefined>(undefined);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const openLog = useCallback((meal?: MealType) => {
     setLogMeal(meal);
+    setLogQuery(undefined);
     setLogOpen(true);
   }, []);
+
+  // Ctrl+K / Cmd+K opens the command palette from anywhere, even while typing.
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+      }
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  const paletteItems: PaletteItem[] = [
+    { id: "log", label: t.common.logMeal, group: t.palette.groupActions, icon: PlusIcon, keywords: "add food eat essen", run: () => openLog() },
+    { id: "assistant", label: t.palette.openAssistant, group: t.palette.groupActions, icon: ChatIcon, keywords: "chat ai help", run: () => openAssistant() },
+    { id: "theme", label: t.palette.toggleTheme, group: t.palette.groupActions, icon: MoonIcon, keywords: "dark light theme dunkel hell", run: () => void saveTheme(isDark() ? "light" : "dark").catch(() => undefined) },
+    { id: "new-recipe", label: t.recipeEditor.newButton, group: t.palette.groupActions, icon: BookIcon, run: () => navigate("/recipes/new") },
+    ...NAV_GROUPS.flatMap((group) => group.items).map((item) => ({
+      id: `go-${item.key}`,
+      label: t.nav[item.key],
+      group: t.palette.groupPages,
+      icon: item.icon,
+      keywords: item.href,
+      run: () => navigate(item.href),
+    })),
+    { id: "go-avatar", label: t.avatar.title, group: t.palette.groupPages, keywords: "avatar", run: () => navigate("/avatar") },
+    { id: "go-settings", label: t.settings.title, group: t.palette.groupPages, icon: SettingsIcon, keywords: "settings einstellungen", run: () => navigate("/settings") },
+  ];
 
   // Keyboard: N opens "Log meal", / jumps to the first search field. Ignored while typing.
   useEffect(() => {
@@ -162,6 +199,9 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
           </Link>
           <div className="flex-1" />
           {topStat && <span className="num text-lg text-ink-800 max-sm:hidden">{topStat}</span>}
+          <button type="button" className="icon-btn" onClick={() => setPaletteOpen(true)} aria-label={t.palette.title} title={`${t.palette.title} (Ctrl K)`}>
+            <CommandIcon />
+          </button>
           <ThemeToggle />
           <div className="max-md:hidden">
             <LanguageSwitcher />
@@ -216,7 +256,19 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
         </MenuDrawer>
       )}
 
-      {logOpen && <MealLogDialog initialMeal={logMeal} onClose={() => setLogOpen(false)} />}
+      {logOpen && <MealLogDialog initialMeal={logMeal} initialQuery={logQuery} onClose={() => setLogOpen(false)} />}
+      {paletteOpen && (
+        <CommandPalette
+          items={paletteItems}
+          onClose={() => setPaletteOpen(false)}
+          onLogFood={(query) => {
+            setLogMeal(undefined);
+            setLogQuery(query);
+            setLogOpen(true);
+          }}
+          onAsk={(question) => openAssistant(question)}
+        />
+      )}
       <AssistantButton label={t.assistant.open} onOpen={() => openAssistant()} />
       <LunchSuggestionHost />
       <DayReviewHost />

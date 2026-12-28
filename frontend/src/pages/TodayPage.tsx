@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SwipeRow } from "../components/SwipeRow";
 import { PageSkeleton } from "../components/PageSkeleton";
 import { Link, useSearchParams } from "react-router-dom";
 import { CalorieFigure } from "../components/CalorieFigure";
@@ -535,7 +536,7 @@ function EntryRow({
   }
 
   return (
-    <li className="py-2 text-sm">
+    <SwipeRow disabled={busy} left={{ label: t.today.swipeRemove, tone: "bg-red-700", run: () => onRemove(entry.id) }} contentClassName="py-2 text-sm">
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <p className="break-words font-medium">{entry.foodName}</p>
@@ -623,7 +624,7 @@ function EntryRow({
           {error}
         </p>
       )}
-    </li>
+    </SwipeRow>
   );
 }
 

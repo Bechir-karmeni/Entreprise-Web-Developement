@@ -36,11 +36,11 @@ function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
-export function MealLogDialog({ onClose, initialMeal }: { onClose: () => void; initialMeal?: MealType }) {
+export function MealLogDialog({ onClose, initialMeal, initialQuery }: { onClose: () => void; initialMeal?: MealType; initialQuery?: string }) {
   const { t } = useI18n();
   const toast = useToast();
   const [meal, setMeal] = useState<MealType>(() => initialMeal ?? defaultMealFor(new Date().getHours()));
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
   const [results, setResults] = useState<FoodItem[] | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [selected, setSelected] = useState<SelectedItem[]>([]);

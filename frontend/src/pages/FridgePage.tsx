@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { SwipeRow } from "../components/SwipeRow";
 import { HouseholdChip } from "../components/HouseholdChip";
 import { Link } from "react-router-dom";
 import { AppShell } from "../components/AppShell";
@@ -353,7 +354,12 @@ function ItemRow({
   const dateId = `date-${item.id}`;
 
   return (
-    <li className="group relative flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3 transition-colors hover:bg-ink-50">
+    <SwipeRow
+      disabled={busy}
+      right={{ label: f.swipeUsed, tone: "bg-fiber", run: onUsed }}
+      left={{ label: f.swipeWasted, tone: "bg-protein", run: onWasted }}
+      contentClassName="group flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3 transition-colors hover:bg-ink-50"
+    >
       <span className={`absolute inset-y-0 left-0 w-1 ${STATUS_BAR[item.status]}`} aria-hidden="true" />
       <div className="min-w-0 flex-1 basis-48">
         <p className="font-medium">{capitalize(item.name)}</p>
@@ -386,7 +392,7 @@ function ItemRow({
           <CloseIcon className="h-4 w-4" />
         </button>
       </div>
-    </li>
+    </SwipeRow>
   );
 }
 
