@@ -5,6 +5,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 import { LunchSuggestionHost } from "./LunchSuggestionHost";
 import { DayReviewHost } from "./DayReviewHost";
+import { ReactionHost } from "./ReactionHost";
 import { Avatar } from "./Avatar";
 import { useMyAvatar } from "../lib/avatarStore";
 import { useTodayMood } from "../lib/todayMoodStore";
@@ -219,6 +220,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
       <AssistantButton label={t.assistant.open} onOpen={() => openAssistant()} />
       <LunchSuggestionHost />
       <DayReviewHost />
+      <ReactionHost />
       {import.meta.env.DEV && location.search.includes("debug") && <LayoutDebug />}
     </div>
   );

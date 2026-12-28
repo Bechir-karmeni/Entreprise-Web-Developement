@@ -37,6 +37,16 @@ export function progressMood(ratio: number, hour: number, anyLogged: boolean): {
   return { mood: "happy", reason: "onPace" };
 }
 
+/**
+ * The main meal to log next: the first one after the latest logged meal, so a skipped breakfast is not asked for
+ * in the afternoon. With nothing logged it follows the clock. Falls back to an earlier missing meal.
+ */
+export function nextMainMeal(logged: Set<MealType>, hour: number): MealType | null {
+  const last = Math.max(...MAIN_MEALS.map((meal, index) => (logged.has(meal) ? index : -1)));
+  if (last === -1) return hour < 11 ? "BREAKFAST" : hour < 16 ? "LUNCH" : "DINNER";
+  return MAIN_MEALS.slice(last + 1).find((meal) => !logged.has(meal)) ?? MAIN_MEALS.find((meal) => !logged.has(meal)) ?? null;
+}
+
 export interface DayReview {
   /** All main meals are logged, so the day can be judged. */
   complete: boolean;
@@ -67,14 +77,17 @@ export function reviewDay(
   hour: number,
 ): DayReview {
   const logged = new Set(loggedMeals);
-  const nextMeal = MAIN_MEALS.find((meal) => !logged.has(meal)) ?? null;
+  const loggedMain = MAIN_MEALS.filter((meal) => logged.has(meal));
+  // Complete once dinner is logged with at least one other main meal (a skipped breakfast still counts).
+  const complete = logged.has("DINNER") && loggedMain.length >= 2;
+  const nextMeal = complete ? null : nextMainMeal(logged, hour);
   const ratio = targets.calories > 0 ? totals.calories / targets.calories : 0;
   const percent = Math.round(ratio * 100);
   const proteinOk = targets.proteinGrams > 0 && totals.proteinGrams >= targets.proteinGrams * PROTEIN_OK;
   const fiberOk = targets.fiberGrams > 0 && totals.fiberGrams >= targets.fiberGrams * FIBER_OK;
   const base = { nextMeal, percent, wins: [] as Win[], tips: [] as Tip[] };
 
-  if (nextMeal !== null) {
+  if (!complete && nextMeal !== null) {
     // Late in the evening with little eaten: say so even before dinner is logged.
     if (hour >= 20 && ratio < 0.5) {
       return { ...base, complete: false, verdict: null, nudge: "eveningLow", mood: "hungry", reason: "behind", tips: ["eatMore"] };

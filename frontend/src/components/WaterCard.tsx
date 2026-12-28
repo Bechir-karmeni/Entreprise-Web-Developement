@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { waterApi } from "../api/waterApi";
 import { ApiError } from "../api/http";
+import { notifyWaterAdded } from "../lib/reactions";
 import { useI18n } from "../i18n/useI18n";
 import { MAX_DAILY_ML, WATER_PRESETS_ML, canAddWater, waterPercent } from "../lib/water";
 import type { WaterDay } from "../types/water";
@@ -43,6 +44,7 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
     try {
       const updated = await waterApi.add({ date, amountMl });
       setDay(updated);
+      notifyWaterAdded({ amountMl, totalMl: updated.entries.reduce((sum, entry) => sum + entry.amountMl, 0), goalMl: Math.round(goalLiters * 1000) });
       const added = updated.entries[updated.entries.length - 1];
       toast({
         message: t.toast.water.replace("{amount}", amountMl.toLocaleString()),

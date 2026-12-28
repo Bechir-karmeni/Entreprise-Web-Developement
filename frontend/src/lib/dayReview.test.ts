@@ -56,6 +56,17 @@ describe("reviewDay", () => {
     expect(reviewDay(totals(2400), TARGETS, ["BREAKFAST", "LUNCH"], 15).nudge).toBe("ahead");
   });
 
+  it("asks for the meal that fits the time, not a skipped breakfast", () => {
+    expect(reviewDay(totals(650), TARGETS, ["LUNCH"], 13).nextMeal).toBe("DINNER");
+    expect(reviewDay(totals(0), TARGETS, [], 13).nextMeal).toBe("LUNCH");
+    expect(reviewDay(totals(0), TARGETS, [], 8).nextMeal).toBe("BREAKFAST");
+  });
+
+  it("completes the day with lunch and dinner when breakfast was skipped", () => {
+    expect(reviewDay(totals(2000), TARGETS, ["LUNCH", "DINNER"], 20).complete).toBe(true);
+    expect(reviewDay(totals(900), TARGETS, ["DINNER"], 20).complete).toBe(false);
+  });
+
   it("snacks do not complete the day", () => {
     expect(reviewDay(totals(2000), TARGETS, ["BREAKFAST", "LUNCH", "SNACK"], 18).complete).toBe(false);
   });
