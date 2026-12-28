@@ -332,6 +332,7 @@ export const de: Messages = {
     stay: "Bleiben",
     left: "Erledigt. Du siehst wieder deinen eigenen Kühlschrank, deine Liste und deinen Plan.",
     sharedWith: "Geteilt mit {name} · {count} Personen",
+    sharedWithOne: "Haushalt {name} · bisher nur du",
   },
   budget: {
     label: "Essensbudget pro Tag (optional)",
@@ -496,6 +497,19 @@ export const de: Messages = {
     toggleTheme: "Hell / dunkel umschalten",
     empty: "Nichts gefunden. Gib mindestens 2 Buchstaben ein, um Lebensmittel zu suchen.",
     hint: "↑ ↓ bewegen · Enter öffnen · Strg K schließen",
+  },
+  tour: {
+    progress: "Schritt {step} von {total}",
+    skip: "Tour überspringen",
+    back: "Zurück",
+    next: "Weiter",
+    done: "Los geht's!",
+    steps: {
+      buddy: { title: "Das bin ich, dein Begleiter", text: "Ich reagiere auf deinen Tag: Tippe auf mich für Tipps und auf eine Mahlzeit unter mir, um sie zu erfassen." },
+      log: { title: "Erfasse, was du isst", text: "Durchsuche die Lebensmittel, gib Makros selbst ein oder wähle ein Restaurantgericht. Kurzbefehl: N." },
+      water: { title: "Trink genug Wasser", text: "Tippe auf eine Glasgröße, um Wasser hinzuzufügen. Ich jubele, wenn du dein Ziel erreichst." },
+      palette: { title: "Alles schnell finden", text: "Suche Seiten und Aktionen oder tippe ein Lebensmittel, um es zu erfassen. Kurzbefehl: Strg K." },
+    },
   },
   seasonal: {
     title: "Saison",

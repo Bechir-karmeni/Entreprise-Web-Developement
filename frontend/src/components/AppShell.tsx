@@ -199,14 +199,14 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
           </Link>
           <div className="flex-1" />
           {topStat && <span className="num text-lg text-ink-800 max-sm:hidden">{topStat}</span>}
-          <button type="button" className="icon-btn" onClick={() => setPaletteOpen(true)} aria-label={t.palette.title} title={`${t.palette.title} (Ctrl K)`}>
+          <button type="button" data-tour="palette" className="icon-btn" onClick={() => setPaletteOpen(true)} aria-label={t.palette.title} title={`${t.palette.title} (Ctrl K)`}>
             <CommandIcon />
           </button>
           <ThemeToggle />
           <div className="max-md:hidden">
             <LanguageSwitcher />
           </div>
-          <button type="button" onClick={() => openLog()} className="btn-primary max-md:hidden" title={t.shell.logShortcut}>
+          <button type="button" data-tour="log" onClick={() => openLog()} className="btn-primary max-md:hidden" title={t.shell.logShortcut}>
             <PlusIcon className="h-4 w-4" />
             {t.common.logMeal}
             <kbd className="kbd ml-1 max-lg:hidden">N</kbd>
@@ -236,7 +236,7 @@ export function AppShell({ title, subtitle, actions, topStat, children }: AppShe
             <TabLink key={item.key} item={item} label={item.key === "mealPlanner" ? t.shell.tabPlanner : t.nav[item.key]} active={isActive(item.href)} />
           ))}
           <li className="flex justify-center">
-            <button type="button" onClick={() => openLog()} className="flex h-12 w-12 items-center justify-center rounded bg-ink-900 text-white" aria-label={t.common.logMeal}>
+            <button type="button" data-tour="log" onClick={() => openLog()} className="flex h-12 w-12 items-center justify-center rounded bg-ink-900 text-white" aria-label={t.common.logMeal}>
               <PlusIcon className="h-6 w-6" />
             </button>
           </li>

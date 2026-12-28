@@ -103,7 +103,7 @@ export function CommandPalette({
             aria-controls="palette-list"
             aria-activedescendant={results[active] ? `palette-${results[active].id}` : undefined}
             aria-label={c.title}
-            className="min-h-14 flex-1 bg-transparent text-base text-ink-900 outline-none placeholder:text-ink-400"
+            className="min-h-14 flex-1 bg-transparent text-base text-ink-900 outline-none placeholder:text-ink-400 focus-visible:ring-0 focus-visible:ring-offset-0"
           />
           <kbd className="kbd max-sm:hidden">Esc</kbd>
         </div>

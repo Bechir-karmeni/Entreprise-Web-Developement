@@ -47,7 +47,13 @@ export function SwipeRow({
     const moveY = event.clientY - s.y;
     if (s.horizontal === null && Math.abs(moveX) + Math.abs(moveY) > 10) {
       s.horizontal = Math.abs(moveX) > Math.abs(moveY);
-      if (s.horizontal) (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+      if (s.horizontal) {
+        try {
+          (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+        } catch {
+          // Capture is a nicety (keeps the drag when the finger leaves the row); the swipe works without it.
+        }
+      }
     }
     if (!s.horizontal) return;
     const allowed = (moveX < 0 && left) || (moveX > 0 && right) ? moveX : 0;

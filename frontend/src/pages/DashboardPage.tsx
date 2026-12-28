@@ -19,6 +19,7 @@ import { WaterCard } from "../components/WaterCard";
 import { UseSoonCard } from "../components/UseSoonCard";
 import { LevelCard } from "../components/LevelCard";
 import { DayBuddyCard } from "../components/DayBuddyCard";
+import { TourHost } from "../components/TourHost";
 import { useAuth } from "../auth/useAuth";
 import { useFoodLogChanged } from "../lib/foodEvents";
 import { useI18n } from "../i18n/useI18n";
@@ -167,6 +168,7 @@ export default function DashboardPage() {
       )}
 
       <p className="text-xs text-ink-500">{t.common.estimateNote}</p>
+      <TourHost ready={state.status === "ready" && !editing} />
     </AppShell>
   );
 }

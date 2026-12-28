@@ -492,10 +492,10 @@ function sortEntries(items: FoodLogEntry[], mode: SortMode): FoodLogEntry[] {
   return items;
 }
 
-/** One quick step for the − / + buttons: a piece at a time, otherwise about a quarter of the amount (at least 5 g). */
-export function amountStep(entry: Pick<FoodLogEntry, "amount" | "servingUnit">): number {
-  if (entry.servingUnit === "piece") return entry.amount >= 1 ? 1 : 0.5;
-  return Math.max(5, Math.round((entry.amount * 0.25) / 5) * 5);
+/** One quick step for the − / + buttons: a piece at a time, otherwise 5 / 10 / 25 / 50 g (or ml) by size. */
+function amountStep(entry: Pick<FoodLogEntry, "amount" | "servingUnit">): number {
+  if (entry.servingUnit === "piece") return entry.amount > 1 ? 1 : 0.5;
+  return entry.amount <= 50 ? 5 : entry.amount <= 200 ? 10 : entry.amount <= 500 ? 25 : 50;
 }
 
 function roundAmount(value: number): number {

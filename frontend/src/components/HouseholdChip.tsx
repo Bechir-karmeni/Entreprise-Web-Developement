@@ -11,7 +11,7 @@ export function HouseholdChip() {
   return (
     <Link to="/settings#household" className="chip inline-flex items-center gap-1.5 self-start hover:border-ink-900">
       <UsersIcon className="h-3.5 w-3.5" />
-      {t.household.sharedWith.replace("{name}", household.name).replace("{count}", String(household.members.length))}
+      {(household.members.length === 1 ? t.household.sharedWithOne : t.household.sharedWith).replace("{name}", household.name).replace("{count}", String(household.members.length))}
     </Link>
   );
 }

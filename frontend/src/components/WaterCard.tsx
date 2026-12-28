@@ -80,7 +80,7 @@ export function WaterCard({ date, goalLiters }: { date: string; goalLiters: numb
   const limitReached = total >= MAX_DAILY_ML;
 
   return (
-    <section className="card p-5">
+    <section data-tour="water" className="card p-5">
       <div className="flex items-start gap-4">
         <WaterGlass
           percent={percent}

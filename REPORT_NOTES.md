@@ -579,3 +579,24 @@ Was:
 - Dashboard-Begleiter: Der Avatar reagiert auf den Tag, gibt Hinweise in einer Sprechblase und öffnet per Tipp das Erfassen der nächsten Mahlzeit.
 - Tagesrückblick: Sobald Frühstück, Mittag- und Abendessen erfasst sind, erscheint einmal am Tag eine Nachricht: Lob für einen guten Tag, „Du musst mehr essen“ bei deutlich zu wenig Essen, ein ruhiger Tipp bei deutlich zu viel.
 Verifikation: mvn test 188 Tests, 0 Fehler; npx vitest run 133 von 133; npm run build bestanden; Browserlauf bei 1280 und 375 px ohne Fehler.
+
+## Step 35: Avatar first, and a mood that follows the day
+What:
+- New users build their avatar first ("Step 1 of 2"), then set up their program ("Step 2 of 2"). Until an avatar is saved, the dashboard shows a "Create your own avatar" prompt.
+- The avatar's mood follows today's progress compared with the usual share of the day's energy by the time of day: sleepy before anything is logged in the morning, hungry when far behind, calm when a little behind, happy on pace, worried when the target is passed early; after dinner it follows the day review. The menu avatar shows the same mood, with the reason as a tooltip; the dashboard avatar has a progress ring and a mood caption.
+
+## Step 36: Interaction and design batch
+What:
+- Dark mode: every colour is a CSS variable with a light and a dark set; a sun/moon button in the header and "Light / Dark / Like my device" in Settings (saved on the account, migration V28). Charts, rings and dialogs follow the theme.
+- Page polish: sections rise in one after another, clickable cards lift on hover, buttons and icon buttons press in (all instant with reduced motion).
+- Avatar reactions: after food or water is logged the avatar pops up with a short message (first log, protein or fibre boost, protein goal, energy target, a calm note when over, water goal) and "+XP" floats up; a new level opens a celebration.
+- Drill-downs: week chart days open that day, nutrient rows open Analytics, logged foods get - / + buttons (5 / 10 / 25 / 50 g steps by size).
+- Ctrl+K command palette (and a search button): pages, actions (log a meal, ask NutriDay, switch theme, new recipe), "Log <food>" and "Ask NutriDay: <text>".
+- Swipe on touch screens: fridge items right = used, left = thrown away; logged foods left = remove (with undo).
+- First-visit tour: four steps with the avatar (buddy, log button, water, search), shown once per account (saved on the server).
+- Fixes: the next meal follows the clock (no breakfast prompt in the afternoon), a day with lunch and dinner counts as complete, no "on track" when the target is already passed, household chip wording for one member.
+Verification: mvn test 189 tests, 0 failures; npx vitest run 146 of 146; npm run build passed; browser runs: tour, palette, drill-down, steppers, swipe, reactions with XP, light and dark, English and German, 1280 and 375 px without page errors or horizontal overflow.
+
+## Schritt 36: Interaktion und Design
+Was: Dunkelmodus (Kopfzeile und Einstellungen), Einblend-Animationen und Rückmeldung bei Klicks, Avatar-Reaktionen mit „+XP“ und Level-Feier, klickbare Wochenbalken und Nährwerte, − / + für Mengen, Befehlspalette (Strg K), Wischgesten auf dem Handy, Einführungstour beim ersten Besuch.
+Verifikation: mvn test 189 Tests, 0 Fehler; npx vitest run 146 von 146; npm run build bestanden; Browserläufe hell und dunkel, Englisch und Deutsch, 1280 und 375 px ohne Fehler.

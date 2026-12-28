@@ -329,6 +329,7 @@ export const en = {
     stay: "Stay",
     left: "Done. You see your own fridge, list and plan again.",
     sharedWith: "Shared with {name} · {count} people",
+    sharedWithOne: "Household {name} · only you so far",
   },
   budget: {
     label: "Food budget per day (optional)",
@@ -493,6 +494,19 @@ export const en = {
     toggleTheme: "Switch light / dark mode",
     empty: "Nothing found. Type at least 2 letters to search foods.",
     hint: "↑ ↓ to move · Enter to open · Ctrl K to close",
+  },
+  tour: {
+    progress: "Step {step} of {total}",
+    skip: "Skip tour",
+    back: "Back",
+    next: "Next",
+    done: "Let's go!",
+    steps: {
+      buddy: { title: "This is me, your buddy", text: "I react to your day: tap me for tips, and tap a meal below me to log it." },
+      log: { title: "Log what you eat", text: "Search the food list, enter macros yourself or pick a restaurant dish. Shortcut: press N." },
+      water: { title: "Drink enough water", text: "Tap a glass size to add water. I cheer when you reach your goal." },
+      palette: { title: "Find anything fast", text: "Search pages and actions, or type a food to log it. Shortcut: Ctrl K." },
+    },
   },
   seasonal: {
     title: "In season",

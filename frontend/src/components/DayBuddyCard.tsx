@@ -52,7 +52,7 @@ export function DayBuddyCard({
   }
 
   return (
-    <section className="card flex flex-col gap-5 p-5 sm:flex-row sm:items-center" aria-label={b.cardLabel}>
+    <section data-tour="buddy" className="card flex flex-col gap-5 p-5 sm:flex-row sm:items-center" aria-label={b.cardLabel}>
       <div className="flex flex-col items-center gap-2">
         <button
           type="button"
